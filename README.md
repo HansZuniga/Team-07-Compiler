@@ -5,22 +5,67 @@ Profesor: René Adrián Dávila Pérez.
 
 Paquete: `unam.fi.compilers.g5.07`
 
-## Descripción
+## Objetivo del proyecto
 
-Compilador para un subconjunto de C, construido solo con la teoría vista en clase,
-sin generadores de parsers ni bibliotecas de análisis. Recibe un archivo de código
-fuente, lo analiza, genera código intermedio de tres direcciones y lo ejecuta para
-mostrar los resultados.
+Construir un compilador para un subconjunto definido de C que reciba un archivo de
+código fuente, lo analice (léxico, sintáctico y semántico), genere código intermedio
+de tres direcciones y lo ejecute para mostrar los resultados.
 
-## Fases del compilador
+## Tipo de proyecto elegido: compilador
+
+El enunciado permite construir un compilador, un intérprete o un ensamblador.
+Elegimos un **compilador** porque:
+
+- Continúa las fases construidas en las entregas anteriores
+  (Lexer → Parser & SDT → código intermedio).
+- Agrega la fase de síntesis que sigue en la teoría del curso: la generación de
+  código intermedio a partir del mismo esquema de traducción dirigida por la sintaxis.
+- Se construye solo con la teoría vista en clase, sin herramientas de caja negra.
+
+## Método de análisis sintáctico: Bottom-Up CLR(1)
+
+Se reutiliza el parser **CLR(1) (Canonical LR(1))** de la entrega Parser & SDT.
+Lo elegimos porque cada ítem LR(1) lleva su propio lookahead, lo que da mayor
+precisión que LR(0) y SLR(1): cada reducción se coloca solo bajo los símbolos
+que realmente pueden seguir, lo que permite manejar un subconjunto amplio de C
+sin conflictos (161 estados, 0 conflictos).
+
+## Lenguaje de implementación
+
+Python 3, sin generadores de parsers ni bibliotecas de análisis.
+
+## Reutilización de entregas anteriores
+
+- **Lexer** de la primera entrega: primera fase del compilador.
+- **Parser CLR(1), Parse Tree, SDT y tabla de símbolos** de la entrega Parser & SDT.
+
+Las fases reutilizadas se integran sin reconstruirse; las fases nuevas trabajan
+sobre el árbol ya validado por el SDT.
+
+## Arquitectura general
+
+```
+archivo .c → Lexer → Parser CLR(1) → SDT → Código intermedio → Linker → Ejecutor → resultados
+```
 
 | Fase | Módulo | Estado |
 |------|--------|--------|
 | Análisis léxico | `lexer.py` | Reutilizado de Parser & SDT |
 | Análisis sintáctico CLR(1) | `token_stream.py`, `clr1_parser.py` | Reutilizado de Parser & SDT |
 | Análisis semántico (SDT y tabla de símbolos) | `sdt.py` | Reutilizado de Parser & SDT |
-| Generación de código intermedio | `codegen.py` | En desarrollo |
-| Enlace y ejecución | `linker.py`, `executor.py` | En desarrollo |
+| Generación de código intermedio (tres direcciones) | `codegen.py` | En desarrollo |
+| Enlace (resolución de etiquetas) | `linker.py` | En desarrollo |
+| Ejecución y resultados | `executor.py` | En desarrollo |
+
+Estructura del paquete:
+
+```
+resources/   palabras reservadas, gramática y tabla ACTION/GOTO
+src/main/    módulos del compilador y CLI (main.py)
+tests/       pruebas unitarias y casos de extremo a extremo
+examples/    programas de ejemplo
+docs/        modelos del Model Designer
+```
 
 ## Equipo 07
 
