@@ -126,8 +126,8 @@ def test_every_valid_case_generates_a_parse_tree(parser, case):
     ]
 
 
-def test_there_are_ten_valid_cases():
-    assert len(VALID_CASES) == 10
+def test_there_are_eleven_valid_cases():
+    assert len(VALID_CASES) == 11
 
 
 # ---------------------------------------------------------------------------

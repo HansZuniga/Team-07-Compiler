@@ -1,4 +1,7 @@
-# unam.fi.compilers.g5.07 — Parser & SDT
+# unam.fi.compilers.g5.07 — Compiler
+
+> Base importada de [Team-07-Parser-SDT](https://github.com/HansZuniga/Team-07-Parser-SDT).
+> Los números de issue en este archivo se refieren a ese repositorio.
 
 ## Estructura
 
@@ -164,13 +167,13 @@ Las pruebas con la gramática completa se saltan (`skipped`) si
 
 ### Casos de prueba (issue #10)
 
-`tests/cases/` tiene 42 programas en las cuatro categorías del proyecto.
+`tests/cases/` tiene 43 programas en las cuatro categorías del proyecto.
 Cada caso es un `.c` y un `.expected` con la salida exacta que debe dar
 `main.py --file <caso> --sdt`; `descriptions.json` describe cada uno.
 
 | Carpeta | Categoría | Salida |
 |---------|-----------|--------|
-| `valid/` (10) | sintaxis y semántica válidas | `Parsing Success!` + `SDT Verified!` |
+| `valid/` (11) | sintaxis y semántica válidas | `Parsing Success!` + `SDT Verified!` |
 | `syntax/` (12) | sintaxis inválida | `Parsing error in line n` |
 | `semantic/` (13) | sintaxis válida, semántica inválida | `Parsing Success!` + `SDT error in line n` |
 | `lexical/` (7) | errores léxicos | `Lexical error in line n` |

@@ -4,7 +4,7 @@ Generado con `python tests/cases/run_cases.py --markdown`. Cada caso
 se ejecuta con el programa real (`main.py --file <caso> --sdt`) y su
 salida se compara con el archivo `.expected`.
 
-**42 de 42 casos correctos.**
+**43 de 43 casos correctos.**
 
 ## 1. Sintaxis y semántica válidas
 
@@ -20,6 +20,7 @@ salida se compara con el archivo `.expected`.
 | `08_document_example` | Ejemplo del documento de reglas SDT del equipo. | Parsing Success!<br>SDT Verified! | Parsing Success!<br>SDT Verified! | ✅ |
 | `09_empty_statements` | Sentencias vacías y bloques vacíos. | Parsing Success!<br>SDT Verified! | Parsing Success!<br>SDT Verified! | ✅ |
 | `10_full_program` | Programa completo con todo el subconjunto. | Parsing Success!<br>SDT Verified! | Parsing Success!<br>SDT Verified! | ✅ |
+| `11_unmatched_and_unary_plus` | else if y while con cuerpo Unmatched (p20, p21) y + unario (p41). | Parsing Success!<br>SDT Verified! | Parsing Success!<br>SDT Verified! | ✅ |
 
 ## 2. Sintaxis inválida
 

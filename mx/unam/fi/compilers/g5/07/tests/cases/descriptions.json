@@ -40,6 +40,10 @@
     "description": "Programa completo con todo el subconjunto."
   },
   {
+    "file": "valid/11_unmatched_and_unary_plus.c",
+    "description": "else if y while con cuerpo Unmatched (p20, p21) y + unario (p41)."
+  },
+  {
     "file": "syntax/01_missing_semicolon_declaration.c",
     "description": "Falta ';' al final de una declaración (línea 2)."
   },
