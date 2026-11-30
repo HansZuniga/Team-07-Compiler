@@ -8,19 +8,30 @@ Authors:
     - Zuniga Garcia Hans David
 
 Program description:
-Syntax-Directed Translation / semantic analysis (issue #8).
+Syntax-Directed Translation / semantic analysis.
 
-Runs after the CLR(1) parser accepts the program. It walks the parse tree
+Runs after the CLR(1) parser accepts the source. It walks the parse tree
 and applies, at every node, the semantic action of the production that
-built it (team document "4. Reglas SDT y tabla de simbolos"). It checks
-names and types only; it never runs the program.
+built it (Model Designer documents 04 and 06, productions p0-p70). It
+checks names and types only; it never runs the program.
+
+Two input modes
+---------------
+- Fragment: no unit is a function. Declarations and statements are checked
+  in source order; `return` must be assignable to int.
+- Program: at least one unit is a function. Only functions and global
+  declarations are allowed at the top level. The analysis has three passes:
+      1. register every function signature and global name,
+      2. check the global initializers (constant expressions only),
+      3. check every function body.
+  A function may therefore call another one defined later.
 
 Type policy
 -----------
-- Literals: INT -> int, FLOAT -> float, CHAR -> char, STRING -> string.
-- Declarable types: int, float, char. Numeric types: char, int, float.
-- Initialization, assignment and return accept identity or widening
-  char -> int -> float; narrowing and strings are rejected:
+- Literals: INT -> int, FLOAT -> float, CHAR -> char. A STRING is
+  recognized by the parser but always rejected here.
+- Initialization, assignment, argument and return accept identity or
+  widening char -> int -> float; narrowing is rejected:
 
       destination \\ source   char  int  float
       char                    yes   no   no
@@ -29,29 +40,40 @@ Type policy
 
 - + - * / need numbers; char is promoted to int; float if any operand is
   float, int otherwise. % needs char/int and gives int.
-- Comparisons (== != < <= > >=) and ! need numbers and give int.
-- Unary + and - need a number and give the promoted type.
-- if/while conditions must be numeric; return must be assignable to int.
+- Comparisons (== != < <= > >=) and ! give int.
+- Unary + and - give the promoted type.
+- An assignment is an expression; its type is the destination's type.
+- A call has the return type of the function.
 
 Error codes (the first error found is reported)
 -----------------------------------------------
-    SEM001  duplicate declaration in the same scope
-    SEM002  undeclared identifier
-    SEM003  incompatible assignment            (x = expr;)
+    SEM001  duplicate name in the same scope
+    SEM002  undeclared variable
+    SEM003  incompatible assignment or argument
     SEM004  incompatible initialization        (type x = expr;)
-    SEM005  invalid operand type for an operator
-    SEM006  non-numeric condition in if/while
-    SEM007  return value not compatible with int
+    SEM005  operand or type not allowed (strings, % with float)
+    SEM007  return value not compatible with the function
+    SEM008  a variable is read in its own initializer
+    SEM009  called name is not a visible function
+    SEM010  wrong number of arguments
+    SEM011  global initializer is not a constant expression
+    SEM012  statement outside a function in program mode
+    SEM013  invalid signature of main
 
-SEM001-SEM004 come from the team document; SEM005-SEM007 name the other
-checks the document requires.
+SEM004 and SEM007 are kept from the previous version; document 04 groups
+them under SEM003. SEM006 (non-numeric condition) no longer exists: the
+only non-numeric type was string, now rejected with SEM005.
 
 Scopes
 ------
-Every Block opens a new scope; the block of main is scope 0. Lookups go
-from the innermost open scope outwards. A name may be declared again in
-an inner scope (shadowing), not twice in the same one. Records of closed
-scopes are kept so the full symbol table can be shown at the end.
+The top level is scope 0. Every function opens a scope shared by its
+parameters and its outer block; every inner block opens another one.
+Lookups go from the innermost open scope outwards.
+
+Data kept for the code generator
+--------------------------------
+ParseNode has __slots__, so the attributes live in maps of SDTResult keyed
+by node: type_of, binding, block_scope and function_of.
 """
 
 INT = "int"
@@ -60,14 +82,24 @@ CHAR = "char"
 STRING = "string"
 
 DECLARABLE_TYPES = (CHAR, INT, FLOAT)
-NUMERIC_TYPES = frozenset(DECLARABLE_TYPES)
 INTEGRAL_TYPES = frozenset((CHAR, INT))
-MAIN_RETURN_TYPE = INT
+
+# Storage classes of a variable.
+GLOBAL = "global"
+LOCAL = "local"
+PARAM = "param"
+
+# Input modes.
+FRAGMENT_MODE = "fragment"
+PROGRAM_MODE = "program"
+FRAGMENT_RETURN_TYPE = INT
+
+MAIN_NAME = "main"
 
 # Widening order: a value can be stored in a type of equal or higher rank.
 _RANK = {CHAR: 0, INT: 1, FLOAT: 2}
 
-_LITERAL_TYPES = {"INT": INT, "FLOAT": FLOAT, "CHAR": CHAR, "STRING": STRING}
+_LITERAL_TYPES = {"INT": INT, "FLOAT": FLOAT, "CHAR": CHAR}
 
 
 def assignable(destination, source):
@@ -89,22 +121,28 @@ def promote(data_type):
 # ---------------------------------------------------------------------------
 
 class Symbol:
-    """One declared variable."""
+    """One declared variable or parameter."""
 
     __slots__ = (
-        "name", "data_type", "scope_id", "line", "column",
+        "name", "data_type", "scope_id", "line", "column", "storage",
         "has_initializer", "initializer_type", "initializer_lexeme",
     )
 
-    def __init__(self, name, data_type, scope_id, line, column):
+    def __init__(self, name, data_type, scope_id, line, column, storage=LOCAL):
         self.name = name
         self.data_type = data_type
         self.scope_id = scope_id
         self.line = line
         self.column = column
+        self.storage = storage
         self.has_initializer = False
         self.initializer_type = None
         self.initializer_lexeme = None
+
+    @property
+    def ir_name(self):
+        """Name in the three-address code: the scope makes it unique."""
+        return f"{self.name}_{self.scope_id + 1}"
 
     def __repr__(self):
         return (
@@ -113,18 +151,46 @@ class Symbol:
         )
 
 
+class FunctionSymbol:
+    """
+    Signature of one function. `node` is its Function parse node; `symbols`
+    are its parameter Symbols, filled when the body is analyzed.
+    """
+
+    __slots__ = (
+        "name", "return_type", "param_types", "node", "line", "column",
+        "symbols",
+    )
+
+    def __init__(self, name, return_type, param_types, node, line, column):
+        self.name = name
+        self.return_type = return_type
+        self.param_types = tuple(param_types)
+        self.node = node
+        self.line = line
+        self.column = column
+        self.symbols = []
+
+    def __repr__(self):
+        params = ", ".join(self.param_types)
+        return f"FunctionSymbol({self.return_type} {self.name}({params}))"
+
+
 class SymbolTable:
     """
-    Stack of open scopes plus the list of every symbol ever declared.
+    Stack of open scopes plus the list of every variable ever declared.
 
     `records` keeps declaration order and survives scope closing, so the
-    final table can be printed after the analysis.
+    final table can be printed after the analysis. `functions` maps every
+    function name to its signature; functions share the outermost
+    namespace with the global variables.
     """
 
     def __init__(self):
         self._open = []        # list of (scope_id, {name: Symbol})
         self._next_scope = 0
         self.records = []
+        self.functions = {}
 
     @property
     def current_scope(self):
@@ -150,8 +216,15 @@ class SymbolTable:
                 return symbols[name]
         return None
 
-    def declare(self, name, data_type, line, column):
-        symbol = Symbol(name, data_type, self.current_scope, line, column)
+    def lookup_function(self, name):
+        """Visible function, or None. A variable hides a function's name."""
+        if self.lookup(name) is not None:
+            return None
+        return self.functions.get(name)
+
+    def declare(self, name, data_type, line, column, storage=LOCAL):
+        symbol = Symbol(name, data_type, self.current_scope, line, column,
+                        storage)
         self._open[-1][1][name] = symbol
         self.records.append(symbol)
         return symbol
@@ -185,12 +258,28 @@ class SemanticError(Exception):
 
 
 class SDTResult:
-    """Outcome of a successful analysis."""
+    """
+    Outcome of a successful analysis.
+
+    mode         FRAGMENT_MODE or PROGRAM_MODE
+    units        top-level Decl, Stmt and Function nodes, in source order
+    symbols      SymbolTable with every record and function signature
+    type_of      expression node -> type
+    binding      ID leaf of a variable -> Symbol it refers to
+    block_scope  Block node -> scope id
+    function_of  Function node, or Primary node of a call -> FunctionSymbol
+    """
 
     message = "SDT Verified!"
 
     def __init__(self, symbols):
-        self.symbols = symbols     # SymbolTable with every record
+        self.symbols = symbols
+        self.mode = None
+        self.units = []
+        self.type_of = {}
+        self.binding = {}
+        self.block_scope = {}
+        self.function_of = {}
 
 
 class _Expr:
@@ -208,30 +297,47 @@ class _Expr:
 # Analyzer
 # ---------------------------------------------------------------------------
 
-# Production ids (team grammar, productions 0-50).
+# Production ids (team grammar, productions 0-70).
 _P_PROGRAM = 1
-_P_BLOCK = 2
-_P_ITEMS_MORE, _P_ITEMS_EMPTY = 3, 4
-_P_ITEM_DECL, _P_ITEM_STMT = 5, 6
-_P_DECL = 7
+_P_ITEM_DECL = 5
 _P_TYPES = {8: INT, 9: FLOAT, 10: CHAR}
-_P_INIT, _P_INIT_EMPTY = 11, 12
+_P_INIT = 11
 _P_IF_ELSE = (17, 20)
 _P_WHILE = (18, 21)
 _P_IF = 19
-_P_ASSIGN, _P_RETURN, _P_EMPTY = 22, 23, 24
+_P_EXPR_STMT, _P_RETURN, _P_EMPTY = 22, 23, 24
 _P_COMPARISON = (26, 27, 29, 30, 31, 32)
 _P_ARITHMETIC = (34, 35, 37, 38)
 _P_MODULO = 39
+_P_BINARY = frozenset(_P_COMPARISON + _P_ARITHMETIC + (_P_MODULO,))
 _P_SIGN = (41, 42)
 _P_NOT = 43
 _P_PRIMARY_ID = 45
-_P_LITERALS = (46, 47, 48, 49)
+_P_LITERALS = (46, 47, 48)
+_P_STRING = 49
 _P_PARENS = 50
-# Single-child productions that only pass through (statements or
-# expressions): 13-16, 25, 28, 33, 36, 40, 44.
+_P_CALLS = (64, 65)
+_P_WRAPPERS = frozenset(_P_SIGN + (_P_NOT, _P_PARENS))
+_P_ASSIGN = 70
+# Single-child productions that only pass through.
 _P_PASS_STMT = (13, 14, 15, 16)
 _P_PASS_EXPR = (25, 28, 33, 36, 40, 44)
+
+
+def flatten(node, list_symbol):
+    """
+    Elements of a left-recursive list, left to right, without recursion:
+        Units -> Units Unit | Unit          Items -> Items Item | epsilon
+        Params -> Params , Param | Param    Args -> Args , Expr | Expr
+    """
+    elements = []
+    while node.children:
+        elements.append(node.children[-1])
+        if node.children[0].symbol != list_symbol:
+            break
+        node = node.children[0]
+    elements.reverse()
+    return elements
 
 
 class SemanticAnalyzer:
@@ -244,68 +350,166 @@ class SemanticAnalyzer:
 
     def analyze(self, tree):
         self.symbols = SymbolTable()
+        self.result = SDTResult(self.symbols)
+        self._return_type = FRAGMENT_RETURN_TYPE
+        self._function_name = None      # None inside a fragment
+        self._initializing = None       # symbol whose initializer is checked
+        self._constant_only = False     # inside a global initializer
         try:
             self._program(tree)
         except SemanticError as error:
             error.symbols = self.symbols
             raise
-        return SDTResult(self.symbols)
+        return self.result
 
     # -- structure ---------------------------------------------------------
 
     def _program(self, node):
-        # 1  Program -> int main ( ) Block      (return type of main: int)
-        self._expect(node, _P_PROGRAM)
-        self._block(node.children[4])
+        # 1  Program -> Units        51/52  Units      53-55  Unit
+        if node.production is None or node.production.id != _P_PROGRAM:
+            raise ValueError(f"Expected production {_P_PROGRAM} at {node!r}")
+        units = [unit.children[0] for unit in flatten(node.children[0], "Units")]
+        self.result.units = units
+        self.symbols.open_scope()                            # scope 0
+        if any(unit.symbol == "Function" for unit in units):
+            self.result.mode = PROGRAM_MODE
+            self._program_units(units)
+        else:
+            self.result.mode = FRAGMENT_MODE
+            for unit in units:
+                if unit.symbol == "Decl":
+                    self._decl(unit)
+                else:
+                    self._stmt(unit)
+        self.symbols.close_scope()
+
+    def _program_units(self, units):
+        # Pass 1: signatures and global names.
+        global_decls = []
+        for unit in units:
+            if unit.symbol == "Function":
+                self._register_function(unit)
+            elif unit.symbol == "Decl":
+                global_decls.append((unit, self._declare(unit, GLOBAL)))
+            else:
+                self._fail("SEM012", "a statement must be inside a function",
+                           self._first_terminal(unit))
+        # Pass 2: global initializers.
+        self._constant_only = True
+        for unit, symbol in global_decls:
+            self._initialize(unit, symbol)
+        self._constant_only = False
+        # Pass 3: bodies.
+        for unit in units:
+            if unit.symbol == "Function":
+                self._function_body(unit)
+
+    def _register_function(self, node):
+        # 56  Function -> Type FunctionName ( ParamsOpt ) Block
+        # 57/58  FunctionName -> ID | main
+        return_type = _P_TYPES[node.children[0].production.id]
+        name_leaf = node.children[1].children[0]
+        name = name_leaf.lexeme
+        self._reject_duplicate(name, name_leaf)
+        param_types = [
+            _P_TYPES[param.children[0].production.id]
+            for param in self._params(node)
+        ]
+        if name == MAIN_NAME and (return_type != INT or param_types):
+            self._fail("SEM013", "main must be declared as int main()",
+                       name_leaf.terminal)
+        function = FunctionSymbol(name, return_type, param_types, node,
+                                  name_leaf.terminal.line,
+                                  name_leaf.terminal.column)
+        self.symbols.functions[name] = function
+        self.result.function_of[node] = function
+
+    @staticmethod
+    def _params(function_node):
+        # 59  ParamsOpt -> Params    60  ParamsOpt -> epsilon    61/62  Params
+        params_opt = function_node.children[3]
+        if not params_opt.children:
+            return []
+        return flatten(params_opt.children[0], "Params")
+
+    def _function_body(self, node):
+        function = self.result.function_of[node]
+        self._return_type = function.return_type
+        self._function_name = function.name
+        self.symbols.open_scope()     # shared by parameters and outer block
+        for param in self._params(node):
+            # 63  Param -> Type ID
+            id_node = param.children[1]
+            self._reject_duplicate(id_node.lexeme, id_node)
+            symbol = self.symbols.declare(
+                id_node.lexeme, _P_TYPES[param.children[0].production.id],
+                id_node.terminal.line, id_node.terminal.column, PARAM,
+            )
+            self.result.binding[id_node] = symbol
+            function.symbols.append(symbol)
+        self._block_items(node.children[5])
+        self.symbols.close_scope()
 
     def _block(self, node):
         # 2  Block -> { Items }   new scope, closed when the block ends
         self.symbols.open_scope()
-        self._items(node.children[1])
+        self._block_items(node)
         self.symbols.close_scope()
 
-    def _items(self, node):
+    def _block_items(self, node):
         # 3  Items -> Items Item     4  Items -> epsilon
-        # The list is left-recursive; walk it without recursion so long
-        # programs do not hit Python's recursion limit, then visit the
-        # items left to right (source order).
-        items = []
-        while node.production.id == _P_ITEMS_MORE:
-            items.append(node.children[1])
-            node = node.children[0]
-        for item in reversed(items):
-            self._item(item)
+        # 5  Item -> Decl            6  Item -> Stmt
+        self.result.block_scope[node] = self.symbols.current_scope
+        for item in flatten(node.children[1], "Items"):
+            child = item.children[0]
+            if item.production.id == _P_ITEM_DECL:
+                self._decl(child)
+            else:
+                self._stmt(child)
 
-    def _item(self, node):
-        # 5  Item -> Decl     6  Item -> Stmt
-        child = node.children[0]
-        if node.production.id == _P_ITEM_DECL:
-            self._decl(child)
-        else:
-            self._stmt(child)
+    # -- declarations ------------------------------------------------------
 
     def _decl(self, node):
-        # 7  Decl -> Type ID Init ;
-        type_node, id_node, init_node, _ = node.children
-        data_type = _P_TYPES[type_node.production.id]       # 8, 9, 10
-        name = id_node.lexeme
-        if self.symbols.lookup_current(name) is not None:
-            previous = self.symbols.lookup_current(name)
-            self._fail("SEM001", f"'{name}' is already declared in this scope "
-                       f"(line {previous.line})", id_node.terminal)
-        # Insert before checking the initializer: int x = x; is accepted.
+        self._initialize(node, self._declare(node, LOCAL))
+
+    def _declare(self, node, storage):
+        # 7  Decl -> Type ID Init ;      8-10  Type
+        type_node, id_node = node.children[0], node.children[1]
+        self._reject_duplicate(id_node.lexeme, id_node)
         symbol = self.symbols.declare(
-            name, data_type, id_node.terminal.line, id_node.terminal.column
+            id_node.lexeme, _P_TYPES[type_node.production.id],
+            id_node.terminal.line, id_node.terminal.column, storage,
         )
-        if init_node.production.id == _P_INIT:               # 11  Init -> = Expr
-            value = self._expr(init_node.children[1])
-            symbol.has_initializer = True
-            symbol.initializer_type = value.data_type
-            symbol.initializer_lexeme = value.literal_lexeme
-            if not assignable(data_type, value.data_type):
-                self._fail("SEM004", f"cannot initialize {data_type} "
-                           f"'{name}' with {value.data_type}", id_node.terminal)
-        # 12  Init -> epsilon: no initializer, nothing to check
+        self.result.binding[id_node] = symbol
+        return symbol
+
+    def _initialize(self, node, symbol):
+        # 11  Init -> = Expr         12  Init -> epsilon: nothing to check
+        id_node, init_node = node.children[1], node.children[2]
+        if init_node.production.id != _P_INIT:
+            return
+        # The new name is already visible and hides any outer one, but it
+        # has no value yet: reading it here is SEM008.
+        self._initializing = symbol
+        value = self._expr(init_node.children[1])
+        self._initializing = None
+        symbol.has_initializer = True
+        symbol.initializer_type = value.data_type
+        symbol.initializer_lexeme = value.literal_lexeme
+        if not assignable(symbol.data_type, value.data_type):
+            self._fail("SEM004", f"cannot initialize {symbol.data_type} "
+                       f"'{symbol.name}' with {value.data_type}",
+                       id_node.terminal)
+
+    def _reject_duplicate(self, name, leaf):
+        previous = self.symbols.lookup_current(name)
+        if previous is None and self.symbols.current_scope == 0:
+            previous = self.symbols.functions.get(name)
+        if previous is not None:
+            self._fail("SEM001", f"'{name}' is already declared in this scope "
+                       f"(line {previous.line})", leaf.terminal)
+
+    # -- statements --------------------------------------------------------
 
     def _stmt(self, node):
         # Iterative over pass-through chains (Stmt -> Matched -> Simple ...)
@@ -318,116 +522,176 @@ class SemanticAnalyzer:
         pid = node.production.id
         if pid in _P_IF_ELSE:
             # 17/20  if ( Expr ) Matched else Matched|Unmatched
-            self._condition(node.children[0], node.children[2])
+            self._expr(node.children[2])
             self._stmt(node.children[4])
             self._stmt(node.children[6])
         elif pid in _P_WHILE or pid == _P_IF:
             # 18/21  while ( Expr ) body     19  if ( Expr ) Stmt
-            self._condition(node.children[0], node.children[2])
+            self._expr(node.children[2])
             self._stmt(node.children[4])
-        elif pid == _P_ASSIGN:
-            self._assign(node)
+        elif pid == _P_EXPR_STMT:
+            self._expr(node.children[0])                     # 22  Expr ;
         elif pid == _P_RETURN:
             # 23  Simple -> return Expr ;
             value = self._expr(node.children[1])
-            if not assignable(MAIN_RETURN_TYPE, value.data_type):
-                self._fail("SEM007", f"main returns int, not {value.data_type}",
-                           node.children[0].terminal)
-        elif pid == _P_EMPTY:
-            pass                                             # 24  Simple -> ;
-        else:
+            if not assignable(self._return_type, value.data_type):
+                owner = self._function_name or "the fragment"
+                self._fail("SEM007", f"{owner} returns {self._return_type}, "
+                           f"not {value.data_type}", node.children[0].terminal)
+        elif pid != _P_EMPTY:                                # 24  Simple -> ;
             raise ValueError(f"Unexpected statement production {pid}")
-
-    def _assign(self, node):
-        # 22  Simple -> ID = Expr ;
-        id_node, _, expr_node, _ = node.children
-        symbol = self._lookup(id_node)
-        value = self._expr(expr_node)
-        if not assignable(symbol.data_type, value.data_type):
-            self._fail("SEM003", f"cannot assign {value.data_type} to "
-                       f"{symbol.data_type} '{symbol.name}'", id_node.terminal)
-
-    def _condition(self, keyword_node, expr_node):
-        value = self._expr(expr_node)
-        if value.data_type not in NUMERIC_TYPES:
-            self._fail("SEM006", f"condition of '{keyword_node.lexeme}' must be "
-                       f"numeric, not {value.data_type}", keyword_node.terminal)
 
     # -- expressions -------------------------------------------------------
 
     def _expr(self, node):
-        # Pass-through chains (Expr -> Equality -> ... -> Primary) are walked
-        # without recursion; they propagate data_type and literal_lexeme.
-        while node.production is not None and node.production.id in _P_PASS_EXPR:
-            node = node.children[0]
+        # Pass-through chains (Expr -> Equality -> ... -> Primary), the left
+        # side of binary operators, unary operators and parentheses are
+        # walked with an explicit stack, so a long sum or many nested
+        # parentheses do not hit Python's recursion limit.
+        pending = []
+        while True:
+            chain = []
+            while node.production.id in _P_PASS_EXPR:
+                chain.append(node)
+                node = node.children[0]
+            chain.append(node)
+            if node.production.id in _P_BINARY:
+                next_node = node.children[0]
+            elif node.production.id in _P_WRAPPERS:
+                next_node = node.children[1]
+            else:
+                break
+            pending.append(chain)
+            node = next_node
+        value = self._operand(node)
+        self._note(chain, value)
+        while pending:
+            chain = pending.pop()
+            node = chain[-1]
+            if node.production.id in _P_BINARY:
+                _, operator, right_node = node.children
+                value = self._binary(node.production.id, value, operator,
+                                     self._expr(right_node))
+            else:
+                value = self._wrapper(node, value)
+            self._note(chain, value)
+        return value
+
+    def _note(self, nodes, value):
+        for node in nodes:
+            self.result.type_of[node] = value.data_type
+
+    def _operand(self, node):
         pid = node.production.id
 
         if pid in _P_LITERALS:
-            # 46-49  Primary -> INT | FLOAT | CHAR | STRING
+            # 46-48  Primary -> INT | FLOAT | CHAR
             leaf = node.children[0]
             return _Expr(_LITERAL_TYPES[leaf.symbol], leaf.terminal, leaf.lexeme)
+
+        if pid == _P_STRING:
+            # 49  Primary -> STRING
+            self._fail("SEM005", "strings cannot be used in expressions",
+                       node.children[0].terminal)
 
         if pid == _P_PRIMARY_ID:
             # 45  Primary -> ID
             leaf = node.children[0]
-            symbol = self._lookup(leaf)
+            symbol = self._variable(leaf)
+            if symbol is self._initializing:
+                self._fail("SEM008", f"'{symbol.name}' is read in its own "
+                           "initializer", leaf.terminal)
             return _Expr(symbol.data_type, leaf.terminal)
 
-        if pid == _P_PARENS:
+        if pid in _P_CALLS:
+            return self._call(node)
+        if pid == _P_ASSIGN:
+            return self._assign(node)
+        raise ValueError(f"Unexpected expression production {pid}")
+
+    @staticmethod
+    def _wrapper(node, inner):
+        first = node.children[0].terminal
+        if node.production.id == _P_PARENS:
             # 50  Primary -> ( Expr )   no new scope
-            inner = self._expr(node.children[1])
-            return _Expr(inner.data_type, node.children[0].terminal,
-                         inner.literal_lexeme)
+            return _Expr(inner.data_type, first, inner.literal_lexeme)
+        # 41/42  Unary -> + Unary | - Unary     43  Unary -> ! Unary
+        if node.production.id == _P_NOT:
+            return _Expr(INT, first)
+        return _Expr(promote(inner.data_type), first)
 
-        if pid in _P_SIGN or pid == _P_NOT:
-            # 41/42  Unary -> + Unary | - Unary     43  Unary -> ! Unary
-            operator = node.children[0]
-            operand = self._expr(node.children[1])
-            self._require(operand, NUMERIC_TYPES, operator, "a number")
-            result = INT if pid == _P_NOT else promote(operand.data_type)
-            return _Expr(result, operator.terminal)
-
-        # Binary operators: left op right
-        left_node, operator, right_node = node.children
-        left = self._expr(left_node)
-        right = self._expr(right_node)
-
+    def _binary(self, pid, left, operator, right):
         if pid == _P_MODULO:
             # 39  Mul -> Mul % Unary     char/int only, result int
-            self._require(left, INTEGRAL_TYPES, operator, "char or int")
-            self._require(right, INTEGRAL_TYPES, operator, "char or int")
+            for value in (left, right):
+                if value.data_type not in INTEGRAL_TYPES:
+                    self._fail("SEM005", f"operator '{operator.lexeme}' needs "
+                               f"char or int, not {value.data_type}",
+                               operator.terminal)
             return _Expr(INT, left.terminal)
-
-        self._require(left, NUMERIC_TYPES, operator, "a number")
-        self._require(right, NUMERIC_TYPES, operator, "a number")
-
         if pid in _P_COMPARISON:
             # 26, 27, 29-32  equality and relations: result int
             return _Expr(INT, left.terminal)
-        if pid in _P_ARITHMETIC:
-            # 34, 35, 37, 38  + - * /
-            result = FLOAT if FLOAT in (left.data_type, right.data_type) else INT
-            return _Expr(result, left.terminal)
-        raise ValueError(f"Unexpected expression production {pid}")
+        # 34, 35, 37, 38  + - * /
+        result = FLOAT if FLOAT in (left.data_type, right.data_type) else INT
+        return _Expr(result, left.terminal)
+
+    def _assign(self, node):
+        # 70  Expr -> ID = Expr      the target is written, not read
+        id_node, _, value_node = node.children
+        symbol = self._variable(id_node)
+        value = self._expr(value_node)
+        if not assignable(symbol.data_type, value.data_type):
+            self._fail("SEM003", f"cannot assign {value.data_type} to "
+                       f"{symbol.data_type} '{symbol.name}'", id_node.terminal)
+        return _Expr(symbol.data_type, id_node.terminal)
+
+    def _call(self, node):
+        # 64  Primary -> ID ( ArgsOpt )      65  Primary -> main ( ArgsOpt )
+        name_leaf, _, args_opt, _ = node.children
+        name = name_leaf.lexeme
+        self._reject_if_constant(name_leaf)
+        function = self.symbols.lookup_function(name)
+        if function is None:
+            self._fail("SEM009", f"'{name}' is not a visible function",
+                       name_leaf.terminal)
+        # 66  ArgsOpt -> Args     67  ArgsOpt -> epsilon     68/69  Args
+        args = flatten(args_opt.children[0], "Args") if args_opt.children else []
+        wanted = function.param_types
+        if len(args) != len(wanted):
+            self._fail("SEM010", f"'{name}' needs {len(wanted)} argument(s), "
+                       f"not {len(args)}", name_leaf.terminal)
+        for position, (arg, data_type) in enumerate(zip(args, wanted), 1):
+            value = self._expr(arg)
+            if not assignable(data_type, value.data_type):
+                self._fail("SEM003", f"argument {position} of '{name}' must be "
+                           f"{data_type}, not {value.data_type}", value.terminal)
+        self.result.function_of[node] = function
+        return _Expr(function.return_type, name_leaf.terminal)
 
     # -- helpers -----------------------------------------------------------
 
-    def _lookup(self, id_node):
+    def _variable(self, id_node):
+        """Visible variable named by the leaf; also records the binding."""
+        self._reject_if_constant(id_node)
         symbol = self.symbols.lookup(id_node.lexeme)
         if symbol is None:
-            self._fail("SEM002", f"'{id_node.lexeme}' is not declared",
+            self._fail("SEM002", f"'{id_node.lexeme}' is not a declared variable",
                        id_node.terminal)
+        self.result.binding[id_node] = symbol
         return symbol
 
-    def _require(self, value, allowed, operator_node, wanted):
-        if value.data_type not in allowed:
-            self._fail("SEM005", f"operator '{operator_node.lexeme}' needs "
-                       f"{wanted}, not {value.data_type}", operator_node.terminal)
+    def _reject_if_constant(self, leaf):
+        """Names, calls and assignments are not constant expressions."""
+        if self._constant_only:
+            self._fail("SEM011", "a global initializer must be a constant "
+                       "expression", leaf.terminal)
 
     @staticmethod
-    def _expect(node, production_id):
-        if node.production is None or node.production.id != production_id:
-            raise ValueError(f"Expected production {production_id} at {node!r}")
+    def _first_terminal(node):
+        while not node.is_terminal:
+            node = node.children[0]
+        return node.terminal
 
     @staticmethod
     def _fail(code, description, terminal):

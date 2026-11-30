@@ -15,7 +15,7 @@ Two groups:
        state 1:  x -> s2   $ -> acc
        state 2:  x -> r1   $ -> r1
 
-2. The team grammar and ACTION/GOTO table (productions 0-50, states 0-160)
+2. The team grammar and ACTION/GOTO table (productions 0-70, states 0-300)
    from resources/parser/. These tests are skipped if those files are not
    in the repository yet.
 """
@@ -160,7 +160,7 @@ def test_missing_table_file_is_reported(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# Team grammar (productions 0-50, states 0-160)
+# Team grammar (productions 0-70, states 0-300)
 # ---------------------------------------------------------------------------
 
 team_table = pytest.mark.skipif(
@@ -203,9 +203,9 @@ int main() {
 
 @team_table
 def test_team_table_loads(parser):
-    assert len(parser.table.productions) == 51
-    assert len(parser.table.action) == 1305
-    assert len(parser.table.goto) == 221
+    assert len(parser.table.productions) == 71
+    assert len(parser.table.action) == 3210
+    assert len(parser.table.goto) == 570
 
 
 @team_table
@@ -218,6 +218,10 @@ def test_team_table_loads(parser):
         'int main() { char s; s = "hola"; }',
         "int main() { if (1) if (2) ; else ; }",   # dangling else
         "int main() { while (1) if (0) ; }",
+        "int main() { } int x;",                   # global after main
+        "int main() {\n  foo(1);\n}",              # call: checked by the SDT
+        "int x = 10;",                             # fragment
+        "int f(int a, float b) { return a = a + 1; }",
     ],
 )
 def test_valid_programs_are_accepted(parser, source):
@@ -243,10 +247,12 @@ def test_tree_root_and_leaves_follow_the_source(parser):
 def test_operator_precedence_in_the_tree(parser):
     # 1 + 2 * 3: the '*' must be below the '+' (Add -> Add + Mul).
     tree = parse(parser, "int main() { return 1 + 2 * 3; }").tree
-    simple = tree.children[4].children[1].children[1]   # Block/Items/Item
-    while simple.symbol != "Simple":
-        simple = simple.children[0]
-    add = simple.children[1].children[0].children[0].children[0]
+    stack, add = [tree], None
+    while add is None:
+        node = stack.pop()
+        if node.symbol == "Add" and len(node.children) == 3:
+            add = node
+        stack.extend(reversed(node.children))
     assert add.symbol == "Add"
     assert [c.symbol for c in add.children] == ["Add", "+", "Mul"]
     assert [c.symbol for c in add.children[2].children] == ["Mul", "*", "Unary"]
@@ -289,10 +295,14 @@ def test_unexpected_token_at_start_of_line_is_reported_on_that_line(parser):
         ("int main() {\n  int = 3;\n}", 2),
         ("int main() {\n  if x > 0) x = 1;\n}", 2),
         ("int main() {\n  x += 1;\n}", 2),
-        ("int main() {\n  foo(1);\n}", 2),
+        ("int main() {\n  foo(1;\n}", 2),
+        ("int main(void) { }", 1),
+        ("int f(int a);", 1),                # no prototypes
+        ("int main() { int f() { } }", 1),   # no nested functions
+        ("(a + 1) = 3;", 1),                 # the target must be an ID
         ("main() { }", 1),
         ("int main() {\n  return 0;\n", 2),     # missing '}' at end of file
-        ("int main() { } int x;", 1),
+        ("int main() { } int x", 1),
         ("", 1),
     ],
 )

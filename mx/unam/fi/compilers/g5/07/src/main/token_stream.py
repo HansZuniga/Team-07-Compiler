@@ -25,10 +25,10 @@ SDT module still have the lexeme, line and column for error messages and
 semantic attributes.
 
 Token -> terminal mapping (terminal names from the team's CLR(1) grammar,
-productions 0-50, issue #2)
+productions 0-70)
 -------------------------
     KEYWORD      'int'      ->  int        (the keyword itself)
-    IDENTIFIER   'main'     ->  main       (Program -> int main ( ) Block)
+    IDENTIFIER   'main'     ->  main       (FunctionName, calls)
     IDENTIFIER   'x'        ->  ID
     CONSTANT     '10'       ->  INT        (integer constant)
     CONSTANT     '3.5'      ->  FLOAT      (decimal constant)

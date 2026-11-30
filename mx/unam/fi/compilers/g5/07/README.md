@@ -45,9 +45,9 @@ Cada `Terminal` conserva el token original (lexema, línea, columna) para los
 mensajes de error del parser y para el SDT.
 
 > Los nombres de los terminales son los de la gramática CLR(1) del equipo
-> (producciones 0-50, issue #2). `main` sigue siendo `IDENTIFIER` en el
+> (producciones 0-70). `main` sigue siendo `IDENTIFIER` en el
 > lexer (en C no es palabra reservada); solo su terminal es `main`, porque
-> la gramática lo espera en `int main ( ) Block`. El lexer reconoce además
+> la gramática lo distingue en `FunctionName` y en las llamadas. El lexer reconoce además
 > los operadores `%` y `!` que usa la gramática.
 
 ```python
@@ -99,10 +99,15 @@ except ParseError as error:
 
 `sdt.py` recorre el árbol que entrega el parser y aplica en cada nodo la
 acción semántica de su producción, según el documento del equipo
-"4. Reglas SDT y tabla de símbolos". Solo revisa nombres y tipos; no
+"04. Reglas semánticas y tabla de símbolos". Solo revisa nombres y tipos; no
 ejecuta el programa.
 
-- **Ámbitos:** cada `Block` abre uno (el de `main` es el 0). Se busca del
+- **Modos:** un archivo sin funciones es un *fragmento* y se revisa en
+  orden. Si hay alguna función es un *programa*: solo admite funciones y
+  globales, y se revisa en tres pases (firmas y globales, inicializadores
+  globales, cuerpos), así que una función puede llamar a otra posterior.
+- **Ámbitos:** el nivel superior es el 0; cada función abre uno que
+  comparten sus parámetros y su bloque exterior. Se busca del
   más interno al más externo; se permite sombrear en un bloque interior,
   pero no declarar dos veces en el mismo. La tabla conserva todos los
   registros aunque el bloque ya se haya cerrado.
@@ -116,8 +121,9 @@ ejecuta el programa.
 | float            | sí   | sí  | sí    |
 
 - `+ - * /` piden números (char sube a int; float si hay algún float);
-  `%` solo char/int; comparaciones y `!` dan int; las condiciones de
-  `if`/`while` deben ser numéricas; `return` debe ser compatible con int.
+  `%` solo char/int; comparaciones y `!` dan int; `return` debe ser
+  compatible con el tipo de la función (int en un fragmento). La asignación
+  es una expresión con el tipo de su destino.
 
 Se reporta el primer error, con la línea del token responsable:
 
@@ -125,14 +131,19 @@ Se reporta el primer error, con la línea del token responsable:
 |--------|-------|---------|
 | SEM001 | declaración duplicada en el mismo ámbito | `int x; int x;` |
 | SEM002 | identificador no declarado | `y = 1;` |
-| SEM003 | asignación incompatible | `char c; c = c + 1;` |
-| SEM004 | inicialización incompatible | `int x = "hello";` |
-| SEM005 | tipo inválido para un operador | `float f; int m = f % 2;` |
-| SEM006 | condición no numérica | `if ("a") ;` |
-| SEM007 | `return` no compatible con int | `return 2.5;` |
+| SEM003 | asignación o argumento incompatible | `char c; c = c + 1;` |
+| SEM004 | inicialización incompatible | `int x = 2.5;` |
+| SEM005 | cadena u operando no permitido | `float f; int m = f % 2;` |
+| SEM007 | `return` no compatible con la función | `return 2.5;` |
+| SEM008 | variable leída en su propio inicializador | `int x = x;` |
+| SEM009 | el nombre llamado no es una función visible | `foo(1);` |
+| SEM010 | cantidad de argumentos incorrecta | `f(1, 2)` si recibe uno |
+| SEM011 | inicializador global no constante | `int g = f();` |
+| SEM012 | sentencia fuera de una función | `x = 1;` junto a `main` |
+| SEM013 | firma de `main` inválida | `float main()` |
 
-SEM001-SEM004 vienen del documento del equipo; SEM005-SEM007 nombran las
-demás revisiones que pide ese documento.
+El documento agrupa SEM004 y SEM007 en SEM003; aquí se conservan. SEM006
+desapareció: las cadenas ya se rechazan con SEM005.
 
 ```
 Parsing Success!
