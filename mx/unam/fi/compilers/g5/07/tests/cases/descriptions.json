@@ -170,5 +170,191 @@
   {
     "file": "lexical/07_before_semantic_error.c",
     "description": "Hay error semántico (línea 2) y léxico (línea 3): el parser y el SDT nunca corren."
+  },
+  {
+    "file": "execution/01_fragment_decl.c",
+    "description": "Fragmento sin return: termina en 0."
+  },
+  {
+    "file": "execution/02_fragment_assign.c",
+    "description": "Fragmento: 10+2 = 12."
+  },
+  {
+    "file": "execution/03_global_main.c",
+    "description": "main lee la global x = 10."
+  },
+  {
+    "file": "execution/04_function_params.c",
+    "description": "Parámetros: 2+3 = 5."
+  },
+  {
+    "file": "execution/05_professor_function.c",
+    "description": "Ejemplo del profesor, entrada function con a=4: 4+1 = 5.",
+    "options": [
+      "--entry",
+      "function",
+      "--args",
+      "[4]"
+    ]
+  },
+  {
+    "file": "execution/06_forward_call.c",
+    "description": "Llamada a una función definida después: 3*2 = 6."
+  },
+  {
+    "file": "execution/07_recursion.c",
+    "description": "Recursión: 5*4*3*2*1 = 120; cada llamada conserva su n."
+  },
+  {
+    "file": "execution/08_global_shadow.c",
+    "description": "Global, parámetro y local llamados x: f(2) = 3 y 3+2 = 5."
+  },
+  {
+    "file": "execution/09_float_call.c",
+    "description": "El argumento 7 se amplía a float: 7/2 = 3.5, entonces devuelve 1."
+  },
+  {
+    "file": "execution/10_global_write.c",
+    "description": "Dos llamadas cambian la misma global: 1 -> 2 -> 3."
+  },
+  {
+    "file": "execution/11_nested_calls.c",
+    "description": "Llamadas anidadas: 1+2 = 3, 3+4 = 7, 3+7 = 10."
+  },
+  {
+    "file": "execution/12_left_value_snapshot.c",
+    "description": "El operando izquierdo se guarda antes de la asignación: 1+2 = 3."
+  },
+  {
+    "file": "execution/13_argument_snapshot.c",
+    "description": "El primer argumento se guarda antes de la asignación: 1+2 = 3."
+  },
+  {
+    "file": "execution/14_widen_char.c",
+    "description": "char 'a' = 97, ampliado a int."
+  },
+  {
+    "file": "execution/15_empty_main.c",
+    "description": "main vacío devuelve 0."
+  },
+  {
+    "file": "execution/16_while.c",
+    "description": "while: 0+1+2+3 = 6."
+  },
+  {
+    "file": "execution/17_dangling.c",
+    "description": "El else pertenece al if interior: x = 2."
+  },
+  {
+    "file": "execution/18_default_global.c",
+    "description": "Global sin inicializador: 0."
+  },
+  {
+    "file": "execution/19_early_return.c",
+    "description": "El código después de return no se ejecuta: 3."
+  },
+  {
+    "file": "execution/20_global_const.c",
+    "description": "Global constante: 2+3*4 = 14."
+  },
+  {
+    "file": "execution/21_negative_div.c",
+    "description": "Trunca hacia cero: -7/3 = -2, -7%3 = -1, suma -3."
+  },
+  {
+    "file": "execution/38_unmatched_control.c",
+    "description": "else if y while con if sin else: x llega a 3."
+  },
+  {
+    "file": "execution/39_all_operators.c",
+    "description": "Comparaciones 6, !0 1, 8-3-1 = 4, 2*3 = 6, 7/3 = 2, 7%3 = 1: 20."
+  },
+  {
+    "file": "execution/42_left_associativity.c",
+    "description": "Asociatividad izquierda: (8-3)-1 = 4, no 8-(3-1) = 6."
+  },
+  {
+    "file": "execution/43_while_zero_iterations.c",
+    "description": "El cuerpo nunca se ejecuta: x sigue en 5."
+  },
+  {
+    "file": "execution/44_nested_while.c",
+    "description": "3 vueltas por 4 vueltas = 12; j vuelve a 0 en cada declaración."
+  },
+  {
+    "file": "execution/45_block_shadowing.c",
+    "description": "La x del bloque (6) no cambia la x exterior: 1."
+  },
+  {
+    "file": "execution/46_without_initializer.c",
+    "description": "Sin inicializador valen cero: 0 + 1 + 0 = 1; incluye sentencia vacía."
+  },
+  {
+    "file": "execution/47_division_signs.c",
+    "description": "7/-3 = -2, 7%-3 = 1, -7/-3 = 2: -200 + 10 + 2 = -188."
+  },
+  {
+    "file": "execution/48_widening_chain.c",
+    "description": "char 'A' = 65 -> int 65 -> float 65.0; 65.0/2 = 32.5, comparación 1."
+  },
+  {
+    "file": "execution/49_unary_operators.c",
+    "description": "5 + 3 - 0 + 1 = 9."
+  },
+  {
+    "file": "execution/50_else_if.c",
+    "description": "Se toma la segunda rama: 20."
+  },
+  {
+    "file": "execution/51_branch_not_taken.c",
+    "description": "La división entre cero no se ejecuta: 4."
+  },
+  {
+    "file": "runtime/30_runtime_callee.c",
+    "description": "La línea es la de / en la función llamada, no la de la llamada."
+  },
+  {
+    "file": "runtime/31_infinite.c",
+    "description": "Ciclo sin fin con límite de 200 instrucciones.",
+    "options": [
+      "--max-instructions",
+      "200"
+    ]
+  },
+  {
+    "file": "runtime/32_call_depth.c",
+    "description": "Recursión sin caso base con límite de 8 marcos.",
+    "options": [
+      "--max-frames",
+      "8"
+    ]
+  },
+  {
+    "file": "runtime/33_modzero.c",
+    "description": "Módulo entre cero."
+  },
+  {
+    "file": "runtime/35_library_no_entry.c",
+    "description": "Sin main ni función de entrada elegida."
+  },
+  {
+    "file": "runtime/40_main_call.c",
+    "description": "main se llama a sí misma con límite de 8 marcos.",
+    "options": [
+      "--max-frames",
+      "8"
+    ]
+  },
+  {
+    "file": "runtime/41_nonfinite.c",
+    "description": "Los cuadrados sucesivos salen del rango de float."
+  },
+  {
+    "file": "runtime/52_negative_zero.c",
+    "description": "-0.0 también es cero; la línea es la del operador /."
+  },
+  {
+    "file": "runtime/53_global_initializer.c",
+    "description": "Falla al inicializar la global, antes de main."
   }
 ]

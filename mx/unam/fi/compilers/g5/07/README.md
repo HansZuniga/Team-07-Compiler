@@ -229,11 +229,15 @@ python -m pytest tests
 Las pruebas con la gramática completa se saltan (`skipped`) si
 `resources/parser/` todavía no tiene los archivos del Model Designer.
 
-### Casos de prueba (issue #10)
+### Casos de prueba
 
-`tests/cases/` tiene 43 programas en las cuatro categorías del proyecto.
-Cada caso es un `.c` y un `.expected` con la salida exacta que debe dar
-`main.py --file <caso> --sdt`; `descriptions.json` describe cada uno.
+`tests/cases/` tiene 85 programas en seis categorías. Cada caso es un `.c` y
+un `.expected` con la salida exacta que debe dar `main.py --file <caso>` con
+`--sdt`, o con `--run` en `execution/` y `runtime/`. `descriptions.json`
+describe cada uno y guarda sus opciones si necesita otras.
+
+Los casos 01 a 41 de `execution/` y `runtime/` y sus resultados son los del
+documento 08 del Model Designer; los demás se calcularon a mano.
 
 | Carpeta | Categoría | Salida |
 |---------|-----------|--------|
@@ -241,6 +245,8 @@ Cada caso es un `.c` y un `.expected` con la salida exacta que debe dar
 | `syntax/` (10) | sintaxis inválida | `Parsing error in line n` |
 | `semantic/` (14) | sintaxis válida, semántica inválida | `Parsing Success!` + `SDT error in line n` |
 | `lexical/` (7) | errores léxicos | `Lexical error in line n` |
+| `execution/` (33) | ejecución correcta | `Return value: n` |
+| `runtime/` (9) | errores de ejecución | `Runtime error in line n` + código |
 
 ```bash
 python tests/cases/run_cases.py              # esperado vs. obtenido

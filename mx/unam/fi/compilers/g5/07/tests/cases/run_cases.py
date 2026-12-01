@@ -1,7 +1,7 @@
 """
 Runs every test case of tests/cases/ through the real program
-(src/main/main.py --file <case> --sdt) and compares its output with the
-case's .expected file (issue #10).
+(src/main/main.py --file <case>) and compares its output with the case's
+.expected file. The execution and runtime cases use --run; the others --sdt.
 
     python tests/cases/run_cases.py              # summary in the terminal
     python tests/cases/run_cases.py --markdown   # also writes RESULTS.md
@@ -9,7 +9,8 @@ case's .expected file (issue #10).
 Each case is a pair:
     <category>/<name>.c         C-subset source
     <category>/<name>.expected  exact expected output
-and descriptions.json holds a one-line description of every case.
+and descriptions.json holds a one-line description of every case and, if
+it needs them, extra "options" (entry function, arguments or limits).
 """
 
 import json
@@ -26,7 +27,10 @@ CATEGORIES = [
     ("syntax", "2. Sintaxis inválida"),
     ("semantic", "3. Sintaxis válida, semántica inválida"),
     ("lexical", "4. Errores léxicos"),
+    ("execution", "5. Ejecución correcta"),
+    ("runtime", "6. Errores de ejecución"),
 ]
+RUN_CATEGORIES = ("execution", "runtime")
 
 
 def case_files():
@@ -43,6 +47,17 @@ def descriptions():
         return {entry["file"]: entry["description"] for entry in json.load(file)}
 
 
+def options(case):
+    """Command line options of a case."""
+    if case.parent.name not in RUN_CATEGORIES:
+        return ["--sdt"]
+    with open(CASES_DIR / "descriptions.json", encoding="utf-8") as file:
+        for entry in json.load(file):
+            if entry["file"] == relative(case):
+                return ["--run", *entry.get("options", [])]
+    return ["--run"]
+
+
 def expected_output(case):
     return case.with_suffix(".expected").read_text(encoding="utf-8").splitlines()
 
@@ -50,7 +65,7 @@ def expected_output(case):
 def actual_output(case):
     """Run the real program on `case` and return its output lines."""
     completed = subprocess.run(
-        [sys.executable, str(MAIN), "--file", str(case), "--sdt"],
+        [sys.executable, str(MAIN), "--file", str(case), *options(case)],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -79,11 +94,13 @@ def markdown(rows):
     info = descriptions()
     passed = sum(ok for *_, ok in rows)
     lines = [
-        "# Resultados de los casos de prueba (issue #10)",
+        "# Resultados de los casos de prueba",
         "",
         "Generado con `python tests/cases/run_cases.py --markdown`. Cada caso",
-        "se ejecuta con el programa real (`main.py --file <caso> --sdt`) y su",
-        "salida se compara con el archivo `.expected`.",
+        "se ejecuta con el programa real (`main.py --file <caso>` y `--sdt`, o",
+        "`--run` en las categorías 5 y 6) y su salida se compara con el archivo",
+        "`.expected`. Los casos 01 a 41 de las categorías 5 y 6 y sus resultados",
+        "son los del documento 08 del Model Designer.",
         "",
         f"**{passed} de {len(rows)} casos correctos.**",
     ]
