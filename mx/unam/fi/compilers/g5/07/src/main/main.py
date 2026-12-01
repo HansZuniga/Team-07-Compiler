@@ -1,5 +1,6 @@
 """
-Entry point for the Team 07 lexical analyzer and CLR(1) parser.
+Entry point of the Team 07 compiler: lexer, CLR(1) parser, SDT, three-address
+code, linker and executor.
 
 Usage
 -----
@@ -31,6 +32,27 @@ error in line n), optionally with the symbol table:
     python main.py --file program.c --sdt
     python main.py --file program.c --symbols
 
+Compile and execute (also: the three-address code, every executed
+instruction, or the final value of the variables):
+
+    python main.py --file program.c --run
+    python main.py --file program.c --tac
+    python main.py --file program.c --run --tac
+    python main.py --file program.c --exec-trace
+    python main.py --file program.c --vars
+
+A file without main needs an entry function; its arguments are a JSON list:
+
+    python main.py --file library.c --run --entry function --args '[4]'
+
+Every phase stops at its first error and only that error is shown. A
+runtime error also shows its code:
+
+    Parsing Success!
+    SDT Verified!
+    Runtime error in line 3
+    RUN001: Division by zero.
+
 With no arguments, it runs the professor's reading example:
 
     printf("This is an example");
@@ -38,11 +60,18 @@ With no arguments, it runs the professor's reading example:
 """
 
 import argparse
+import json
+import sys
 from pathlib import Path
 
 from lexer import Lexer
 from token_stream import LexicalError, build_terminals
 from clr1_parser import ParseError, Parser, TableError
+from codegen import CodeGenerator
+from executor import (
+    DEFAULT_FRAME_LIMIT, DEFAULT_INSTRUCTION_LIMIT, ExecutionError, Executor,
+)
+from linker import LinkError, Linker
 from sdt import SemanticAnalyzer, SemanticError
 
 RESOURCES_DIR = Path(__file__).resolve().parents[2] / "resources"
@@ -115,8 +144,18 @@ def print_symbols(symbols) -> None:
     print()
 
 
-def run_parser(lexer: Lexer, trace: bool, tree: bool,
-               sdt: bool = False, symbols: bool = False) -> None:
+def print_variables(symbols, result) -> None:
+    values = {**result.globals, **result.variables}
+    print(f"{'NAME':<12} {'TYPE':<7} {'SCOPE':<6} VALUE")
+    print("-" * 40)
+    for symbol in symbols.records:
+        if symbol.ir_name in values:
+            print(f"{symbol.name:<12} {symbol.data_type:<7} "
+                  f"{symbol.scope_id:<6} {values[symbol.ir_name]}")
+
+
+def run_phases(lexer: Lexer, args) -> None:
+    """Parser, SDT and code phases, up to the last one `args` asks for."""
     try:
         terminals = build_terminals(lexer.tokens, lexer.errors)
     except LexicalError as error:
@@ -130,40 +169,113 @@ def run_parser(lexer: Lexer, trace: bool, tree: bool,
         return
 
     try:
-        result = parser.parse(terminals, trace=trace)
+        result = parser.parse(terminals, trace=args.trace)
     except ParseError as error:
-        if trace:
+        if args.trace:
             print_trace(error.steps)
             print(error.details())
         print(error)
         return
 
-    if trace:
+    if args.trace:
         print_trace(result.steps)
-    if tree:
+    if args.tree:
         print(result.tree.pretty())
         print()
     print(result.message)
 
-    if not (sdt or symbols):
+    execute = args.run or args.exec_trace or args.vars
+    if not (args.sdt or args.symbols or args.tac or execute):
         return
+    program = None
     try:
         analysis = SemanticAnalyzer().analyze(result.tree)
+        if args.tac or execute:
+            program = CodeGenerator().generate(analysis)
     except SemanticError as error:
-        if symbols:
+        if args.symbols:
             print()
             print_symbols(error.symbols)
             print(error.details())
         print(error)
         return
-    if symbols:
+    except RecursionError:
+        print("Compiler limit exceeded: the program is nested too deeply")
+        return
+    if args.symbols:
         print()
         print_symbols(analysis.symbols)
     print(analysis.message)
 
+    if args.tac:
+        print()
+        print(program.listing())
+    if execute:
+        run_program(program, analysis.symbols, args)
+
+
+def run_program(program, symbols, args) -> None:
+    """Link and execute the three-address code."""
+    try:
+        linked = Linker().link(program)
+    except LinkError as error:
+        print(error)
+        print(error.details())
+        return
+
+    def print_step(number, region, address, _):
+        # Shown as in the --tac listing: row numbers and labels.
+        function = program.functions.get(region)
+        code = program.global_init if function is None else function.code
+        print(f"{number:<7} {region:<16} {address + 1:<5} {code[address]}")
+
+    if args.exec_trace:
+        print()
+        print(f"{'STEP':<7} {'FUNCTION':<16} {'ROW':<5} INSTRUCTION")
+        print("-" * 60)
+    executor = Executor(linked, args.max_instructions, args.max_frames,
+                        print_step if args.exec_trace else None)
+    result = error = None
+    try:
+        result = executor.run(args.entry, args.args)
+    except ExecutionError as execution_error:
+        error = execution_error
+    if args.vars and result is not None:
+        print()
+        print_variables(symbols, result)
+    if args.tac or args.exec_trace or args.vars:
+        print()
+    if error is not None:
+        print(error)
+        print(error.details())
+    else:
+        print(result.message)
+
+
+def json_list(text):
+    try:
+        values = json.loads(text)
+    except (ValueError, RecursionError):
+        values = None
+    if not isinstance(values, list):
+        raise argparse.ArgumentTypeError("it must be a JSON list, like [4, 2.5]")
+    return values
+
+
+def limit(text):
+    if not (text.isascii() and text.isdigit()):
+        raise argparse.ArgumentTypeError("it must be a non-negative integer")
+    return int(text)
+
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Team 07 lexical analyzer and CLR(1) parser")
+    # int has no fixed width: allow reading and printing very long numbers,
+    # and never fail because the terminal cannot show a character.
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
+    sys.stdout.reconfigure(errors="backslashreplace")
+
+    parser = argparse.ArgumentParser(description="Team 07 compiler")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--file", help="path to a source file to scan")
     group.add_argument("--text", help="literal source text to scan")
@@ -197,21 +309,70 @@ def main() -> None:
         action="store_true",
         help="run parser + SDT and show the symbol table",
     )
+    parser.add_argument(
+        "--run",
+        action="store_true",
+        help="compile and execute the program",
+    )
+    parser.add_argument(
+        "--tac",
+        action="store_true",
+        help="show the three-address code (add --run to execute it too)",
+    )
+    parser.add_argument(
+        "--exec-trace",
+        action="store_true",
+        help="execute and show every executed instruction",
+    )
+    parser.add_argument(
+        "--vars",
+        action="store_true",
+        help="execute and show the final value of the variables",
+    )
+    parser.add_argument(
+        "--entry",
+        metavar="FUNCTION",
+        help="function to execute (default: main)",
+    )
+    parser.add_argument(
+        "--args",
+        type=json_list,
+        default=[],
+        metavar="JSON",
+        help="arguments of the entry function, as a JSON list",
+    )
+    parser.add_argument(
+        "--max-instructions",
+        type=limit,
+        default=DEFAULT_INSTRUCTION_LIMIT,
+        metavar="N",
+        help="instruction limit (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--max-frames",
+        type=limit,
+        default=DEFAULT_FRAME_LIMIT,
+        metavar="N",
+        help="call frame limit (default: %(default)s)",
+    )
     args = parser.parse_args()
 
     keywords_path = RESOURCES_DIR / "keywords.txt"
     lexer = Lexer(keywords_path=keywords_path)
 
-    if args.file:
-        lexer.tokenize_file(args.file)
-    elif args.text:
-        lexer.tokenize(args.text)
-    else:
-        lexer.tokenize_file(DEFAULT_EXAMPLE)
+    try:
+        if args.file is not None:
+            lexer.tokenize_file(args.file)
+        elif args.text is not None:
+            lexer.tokenize(args.text)
+        else:
+            lexer.tokenize_file(DEFAULT_EXAMPLE)
+    except (OSError, UnicodeDecodeError) as error:
+        parser.error(f"cannot read the source file: {error}")
 
-    if args.parse or args.trace or args.tree or args.sdt or args.symbols:
-        run_parser(lexer, trace=args.trace, tree=args.tree,
-                   sdt=args.sdt, symbols=args.symbols)
+    if (args.parse or args.trace or args.tree or args.sdt or args.symbols
+            or args.run or args.tac or args.exec_trace or args.vars):
+        run_phases(lexer, args)
     elif args.terminals:
         print_terminals(lexer)
     else:

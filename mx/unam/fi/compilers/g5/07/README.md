@@ -15,9 +15,12 @@
 │   ├── token_stream.py       # Puente lexer -> parser: tokens a terminales + $
 │   ├── clr1_parser.py        # Motor CLR(1): shift/reduce/goto/accept, árbol y traza
 │   ├── sdt.py                # SDT: tabla de símbolos, ámbitos y tipos
+│   ├── tac.py                # Cuádruplas y contenedor del código de tres direcciones
+│   ├── codegen.py            # Generador de código intermedio
+│   ├── linker.py             # Etiquetas -> direcciones
+│   ├── executor.py           # Máquina virtual
 │   └── main.py               # CLI
-├── examples/
-│   └── example_profesor.c
+├── examples/                 # programas de ejemplo
 └── tests/                    # pytest
     └── cases/                # programas de prueba + salida esperada (#10)
 ```
@@ -150,6 +153,50 @@ Parsing Success!
 SDT Verified!            # o: SDT error in line n
 ```
 
+## Código intermedio
+
+`codegen.py` recorre el árbol ya verificado por el SDT y emite cuádruplas
+`(op, arg1, arg2, result)` con su línea fuente, según los documentos "05.
+Modelo de código de tres direcciones" y "06. Esquema de traducción por
+producción". Usa los tipos y las declaraciones que guardó el SDT; no vuelve a
+buscar nombres.
+
+- Cada variable se llama `nombre_(ámbito+1)`: `x_1` es global, `x_2` ya es
+  otra `x`. Los temporales son `t1, t2, ...` y las etiquetas `L1, L2, ...`.
+- El operando izquierdo y cada argumento se copian a un temporal antes de
+  evaluar lo que sigue, para que una asignación posterior no los cambie.
+- `char -> int` no emite nada; la conversión a `float` emite `itof`.
+- Los globales se reservan con cero y después se inicializan en
+  `global_init`; una local sin inicializador recibe cero.
+- Una función cuyo final se puede alcanzar termina con `return` cero.
+
+## Linker y ejecutor
+
+`linker.py` cambia la etiqueta de cada salto por su dirección dentro de la
+misma función y revisa las referencias (`LINK001` etiqueta duplicada,
+`LINK002` destino inexistente, `LINK003` función inexistente).
+
+`executor.py` ejecuta `global_init` y después la función de entrada (`main`,
+el fragmento, o la que se elija). Cada llamada crea un marco en una pila
+propia. La división entera trunca hacia cero y el residuo lleva el signo del
+dividendo, como en C.
+
+| Código | Error de ejecución |
+|--------|--------------------|
+| RUN001 | división entre cero |
+| RUN002 | módulo entre cero |
+| RUN003 | límite de instrucciones (100000 por defecto) |
+| RUN004 | reservado: toda variable empieza en cero |
+| RUN005 | valor `float` no finito |
+| RUN006 | límite de marcos (64 por defecto) |
+| RUN007 | sin función de entrada, o argumentos inválidos |
+
+```
+Parsing Success!
+SDT Verified!
+Return value: 14         # o: Runtime error in line n + RUN001: Division by zero.
+```
+
 ## Uso
 
 Desde `src/main/`:
@@ -163,6 +210,12 @@ python main.py --file programa.c --trace        # pasos shift/reduce
 python main.py --file programa.c --tree         # árbol de parseo
 python main.py --file programa.c --sdt          # parser + SDT
 python main.py --file programa.c --symbols      # parser + SDT + tabla de símbolos
+python main.py --file programa.c --run          # compila y ejecuta
+python main.py --file programa.c --tac          # código intermedio (sin ejecutar)
+python main.py --file programa.c --exec-trace   # ejecuta y muestra cada instrucción
+python main.py --file programa.c --vars         # ejecuta y muestra las variables
+python main.py --file biblioteca.c --run --entry function --args "[4]"
+python main.py --file programa.c --run --max-instructions 200 --max-frames 8
 ```
 
 ## Pruebas
@@ -176,18 +229,24 @@ python -m pytest tests
 Las pruebas con la gramática completa se saltan (`skipped`) si
 `resources/parser/` todavía no tiene los archivos del Model Designer.
 
-### Casos de prueba (issue #10)
+### Casos de prueba
 
-`tests/cases/` tiene 43 programas en las cuatro categorías del proyecto.
-Cada caso es un `.c` y un `.expected` con la salida exacta que debe dar
-`main.py --file <caso> --sdt`; `descriptions.json` describe cada uno.
+`tests/cases/` tiene 85 programas en seis categorías. Cada caso es un `.c` y
+un `.expected` con la salida exacta que debe dar `main.py --file <caso>` con
+`--sdt`, o con `--run` en `execution/` y `runtime/`. `descriptions.json`
+describe cada uno y guarda sus opciones si necesita otras.
+
+Los casos 01 a 41 de `execution/` y `runtime/` y sus resultados son los del
+documento 08 del Model Designer; los demás se calcularon a mano.
 
 | Carpeta | Categoría | Salida |
 |---------|-----------|--------|
-| `valid/` (11) | sintaxis y semántica válidas | `Parsing Success!` + `SDT Verified!` |
-| `syntax/` (12) | sintaxis inválida | `Parsing error in line n` |
-| `semantic/` (13) | sintaxis válida, semántica inválida | `Parsing Success!` + `SDT error in line n` |
+| `valid/` (12) | sintaxis y semántica válidas | `Parsing Success!` + `SDT Verified!` |
+| `syntax/` (10) | sintaxis inválida | `Parsing error in line n` |
+| `semantic/` (14) | sintaxis válida, semántica inválida | `Parsing Success!` + `SDT error in line n` |
 | `lexical/` (7) | errores léxicos | `Lexical error in line n` |
+| `execution/` (33) | ejecución correcta | `Return value: n` |
+| `runtime/` (9) | errores de ejecución | `Runtime error in line n` + código |
 
 ```bash
 python tests/cases/run_cases.py              # esperado vs. obtenido

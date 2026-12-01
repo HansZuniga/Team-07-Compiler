@@ -1,10 +1,12 @@
-# Resultados de los casos de prueba (issue #10)
+# Resultados de los casos de prueba
 
 Generado con `python tests/cases/run_cases.py --markdown`. Cada caso
-se ejecuta con el programa real (`main.py --file <caso> --sdt`) y su
-salida se compara con el archivo `.expected`.
+se ejecuta con el programa real (`main.py --file <caso>` y `--sdt`, o
+`--run` en las categorías 5 y 6) y su salida se compara con el archivo
+`.expected`. Los casos 01 a 41 de las categorías 5 y 6 y sus resultados
+son los del documento 08 del Model Designer.
 
-**43 de 43 casos correctos.**
+**85 de 85 casos correctos.**
 
 ## 1. Sintaxis y semántica válidas
 
@@ -68,3 +70,55 @@ salida se compara con el archivo `.expected`.
 | `05_logical_and` | '&&' no está en el subconjunto: '&' es error léxico. | Lexical error in line 3 | Lexical error in line 3 | ✅ |
 | `06_before_syntax_error` | Hay error de sintaxis (línea 2) y léxico (línea 4): el léxico detiene todo antes del parser. | Lexical error in line 4 | Lexical error in line 4 | ✅ |
 | `07_before_semantic_error` | Hay error semántico (línea 2) y léxico (línea 3): el parser y el SDT nunca corren. | Lexical error in line 3 | Lexical error in line 3 | ✅ |
+
+## 5. Ejecución correcta
+
+| Caso | Descripción | Salida esperada | Salida obtenida | OK |
+|------|-------------|-----------------|-----------------|----|
+| `01_fragment_decl` | Fragmento sin return: termina en 0. | Parsing Success!<br>SDT Verified!<br>Return value: 0 | Parsing Success!<br>SDT Verified!<br>Return value: 0 | ✅ |
+| `02_fragment_assign` | Fragmento: 10+2 = 12. | Parsing Success!<br>SDT Verified!<br>Return value: 12 | Parsing Success!<br>SDT Verified!<br>Return value: 12 | ✅ |
+| `03_global_main` | main lee la global x = 10. | Parsing Success!<br>SDT Verified!<br>Return value: 10 | Parsing Success!<br>SDT Verified!<br>Return value: 10 | ✅ |
+| `04_function_params` | Parámetros: 2+3 = 5. | Parsing Success!<br>SDT Verified!<br>Return value: 5 | Parsing Success!<br>SDT Verified!<br>Return value: 5 | ✅ |
+| `05_professor_function` | Ejemplo del profesor, entrada function con a=4: 4+1 = 5. | Parsing Success!<br>SDT Verified!<br>Return value: 5 | Parsing Success!<br>SDT Verified!<br>Return value: 5 | ✅ |
+| `06_forward_call` | Llamada a una función definida después: 3*2 = 6. | Parsing Success!<br>SDT Verified!<br>Return value: 6 | Parsing Success!<br>SDT Verified!<br>Return value: 6 | ✅ |
+| `07_recursion` | Recursión: 5*4*3*2*1 = 120; cada llamada conserva su n. | Parsing Success!<br>SDT Verified!<br>Return value: 120 | Parsing Success!<br>SDT Verified!<br>Return value: 120 | ✅ |
+| `08_global_shadow` | Global, parámetro y local llamados x: f(2) = 3 y 3+2 = 5. | Parsing Success!<br>SDT Verified!<br>Return value: 5 | Parsing Success!<br>SDT Verified!<br>Return value: 5 | ✅ |
+| `09_float_call` | El argumento 7 se amplía a float: 7/2 = 3.5, entonces devuelve 1. | Parsing Success!<br>SDT Verified!<br>Return value: 1 | Parsing Success!<br>SDT Verified!<br>Return value: 1 | ✅ |
+| `10_global_write` | Dos llamadas cambian la misma global: 1 -> 2 -> 3. | Parsing Success!<br>SDT Verified!<br>Return value: 3 | Parsing Success!<br>SDT Verified!<br>Return value: 3 | ✅ |
+| `11_nested_calls` | Llamadas anidadas: 1+2 = 3, 3+4 = 7, 3+7 = 10. | Parsing Success!<br>SDT Verified!<br>Return value: 10 | Parsing Success!<br>SDT Verified!<br>Return value: 10 | ✅ |
+| `12_left_value_snapshot` | El operando izquierdo se guarda antes de la asignación: 1+2 = 3. | Parsing Success!<br>SDT Verified!<br>Return value: 3 | Parsing Success!<br>SDT Verified!<br>Return value: 3 | ✅ |
+| `13_argument_snapshot` | El primer argumento se guarda antes de la asignación: 1+2 = 3. | Parsing Success!<br>SDT Verified!<br>Return value: 3 | Parsing Success!<br>SDT Verified!<br>Return value: 3 | ✅ |
+| `14_widen_char` | char 'a' = 97, ampliado a int. | Parsing Success!<br>SDT Verified!<br>Return value: 97 | Parsing Success!<br>SDT Verified!<br>Return value: 97 | ✅ |
+| `15_empty_main` | main vacío devuelve 0. | Parsing Success!<br>SDT Verified!<br>Return value: 0 | Parsing Success!<br>SDT Verified!<br>Return value: 0 | ✅ |
+| `16_while` | while: 0+1+2+3 = 6. | Parsing Success!<br>SDT Verified!<br>Return value: 6 | Parsing Success!<br>SDT Verified!<br>Return value: 6 | ✅ |
+| `17_dangling` | El else pertenece al if interior: x = 2. | Parsing Success!<br>SDT Verified!<br>Return value: 2 | Parsing Success!<br>SDT Verified!<br>Return value: 2 | ✅ |
+| `18_default_global` | Global sin inicializador: 0. | Parsing Success!<br>SDT Verified!<br>Return value: 0 | Parsing Success!<br>SDT Verified!<br>Return value: 0 | ✅ |
+| `19_early_return` | El código después de return no se ejecuta: 3. | Parsing Success!<br>SDT Verified!<br>Return value: 3 | Parsing Success!<br>SDT Verified!<br>Return value: 3 | ✅ |
+| `20_global_const` | Global constante: 2+3*4 = 14. | Parsing Success!<br>SDT Verified!<br>Return value: 14 | Parsing Success!<br>SDT Verified!<br>Return value: 14 | ✅ |
+| `21_negative_div` | Trunca hacia cero: -7/3 = -2, -7%3 = -1, suma -3. | Parsing Success!<br>SDT Verified!<br>Return value: -3 | Parsing Success!<br>SDT Verified!<br>Return value: -3 | ✅ |
+| `38_unmatched_control` | else if y while con if sin else: x llega a 3. | Parsing Success!<br>SDT Verified!<br>Return value: 3 | Parsing Success!<br>SDT Verified!<br>Return value: 3 | ✅ |
+| `39_all_operators` | Comparaciones 6, !0 1, 8-3-1 = 4, 2*3 = 6, 7/3 = 2, 7%3 = 1: 20. | Parsing Success!<br>SDT Verified!<br>Return value: 20 | Parsing Success!<br>SDT Verified!<br>Return value: 20 | ✅ |
+| `42_left_associativity` | Asociatividad izquierda: (8-3)-1 = 4, no 8-(3-1) = 6. | Parsing Success!<br>SDT Verified!<br>Return value: 4 | Parsing Success!<br>SDT Verified!<br>Return value: 4 | ✅ |
+| `43_while_zero_iterations` | El cuerpo nunca se ejecuta: x sigue en 5. | Parsing Success!<br>SDT Verified!<br>Return value: 5 | Parsing Success!<br>SDT Verified!<br>Return value: 5 | ✅ |
+| `44_nested_while` | 3 vueltas por 4 vueltas = 12; j vuelve a 0 en cada declaración. | Parsing Success!<br>SDT Verified!<br>Return value: 12 | Parsing Success!<br>SDT Verified!<br>Return value: 12 | ✅ |
+| `45_block_shadowing` | La x del bloque (6) no cambia la x exterior: 1. | Parsing Success!<br>SDT Verified!<br>Return value: 1 | Parsing Success!<br>SDT Verified!<br>Return value: 1 | ✅ |
+| `46_without_initializer` | Sin inicializador valen cero: 0 + 1 + 0 = 1; incluye sentencia vacía. | Parsing Success!<br>SDT Verified!<br>Return value: 1 | Parsing Success!<br>SDT Verified!<br>Return value: 1 | ✅ |
+| `47_division_signs` | 7/-3 = -2, 7%-3 = 1, -7/-3 = 2: -200 + 10 + 2 = -188. | Parsing Success!<br>SDT Verified!<br>Return value: -188 | Parsing Success!<br>SDT Verified!<br>Return value: -188 | ✅ |
+| `48_widening_chain` | char 'A' = 65 -> int 65 -> float 65.0; 65.0/2 = 32.5, comparación 1. | Parsing Success!<br>SDT Verified!<br>Return value: 1 | Parsing Success!<br>SDT Verified!<br>Return value: 1 | ✅ |
+| `49_unary_operators` | 5 + 3 - 0 + 1 = 9. | Parsing Success!<br>SDT Verified!<br>Return value: 9 | Parsing Success!<br>SDT Verified!<br>Return value: 9 | ✅ |
+| `50_else_if` | Se toma la segunda rama: 20. | Parsing Success!<br>SDT Verified!<br>Return value: 20 | Parsing Success!<br>SDT Verified!<br>Return value: 20 | ✅ |
+| `51_branch_not_taken` | La división entre cero no se ejecuta: 4. | Parsing Success!<br>SDT Verified!<br>Return value: 4 | Parsing Success!<br>SDT Verified!<br>Return value: 4 | ✅ |
+
+## 6. Errores de ejecución
+
+| Caso | Descripción | Salida esperada | Salida obtenida | OK |
+|------|-------------|-----------------|-----------------|----|
+| `30_runtime_callee` | La línea es la de / en la función llamada, no la de la llamada. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 2<br>RUN001: Division by zero. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 2<br>RUN001: Division by zero. | ✅ |
+| `31_infinite` | Ciclo sin fin con límite de 200 instrucciones. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 2<br>RUN003: Instruction limit exceeded (200). | Parsing Success!<br>SDT Verified!<br>Runtime error in line 2<br>RUN003: Instruction limit exceeded (200). | ✅ |
+| `32_call_depth` | Recursión sin caso base con límite de 8 marcos. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 1<br>RUN006: Call frame limit exceeded (8). | Parsing Success!<br>SDT Verified!<br>Runtime error in line 1<br>RUN006: Call frame limit exceeded (8). | ✅ |
+| `33_modzero` | Módulo entre cero. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 2<br>RUN002: Modulo by zero. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 2<br>RUN002: Modulo by zero. | ✅ |
+| `35_library_no_entry` | Sin main ni función de entrada elegida. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 1<br>RUN007: There is no main function; select an entry. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 1<br>RUN007: There is no main function; select an entry. | ✅ |
+| `40_main_call` | main se llama a sí misma con límite de 8 marcos. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 1<br>RUN006: Call frame limit exceeded (8). | Parsing Success!<br>SDT Verified!<br>Runtime error in line 1<br>RUN006: Call frame limit exceeded (8). | ✅ |
+| `41_nonfinite` | Los cuadrados sucesivos salen del rango de float. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 3<br>RUN005: Float value is not finite. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 3<br>RUN005: Float value is not finite. | ✅ |
+| `52_negative_zero` | -0.0 también es cero; la línea es la del operador /. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 3<br>RUN001: Division by zero. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 3<br>RUN001: Division by zero. | ✅ |
+| `53_global_initializer` | Falla al inicializar la global, antes de main. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 2<br>RUN001: Division by zero. | Parsing Success!<br>SDT Verified!<br>Runtime error in line 2<br>RUN001: Division by zero. | ✅ |
