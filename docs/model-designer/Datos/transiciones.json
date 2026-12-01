@@ -1,3652 +1,8547 @@
 [
   {
-    "state": 0,
-    "symbol": "Program",
+    "source": 0,
+    "symbol": "!",
     "target": 1
   },
   {
-    "state": 0,
-    "symbol": "int",
+    "source": 0,
+    "symbol": "(",
     "target": 2
   },
   {
-    "state": 2,
-    "symbol": "main",
+    "source": 0,
+    "symbol": "+",
     "target": 3
   },
   {
-    "state": 3,
-    "symbol": "(",
+    "source": 0,
+    "symbol": "-",
     "target": 4
   },
   {
-    "state": 4,
-    "symbol": ")",
+    "source": 0,
+    "symbol": ";",
     "target": 5
   },
   {
-    "state": 5,
-    "symbol": "Block",
+    "source": 0,
+    "symbol": "Add",
     "target": 6
   },
   {
-    "state": 5,
-    "symbol": "{",
+    "source": 0,
+    "symbol": "Block",
     "target": 7
   },
   {
-    "state": 7,
-    "symbol": "Items",
+    "source": 0,
+    "symbol": "CHAR",
     "target": 8
   },
   {
-    "state": 8,
-    "symbol": ";",
+    "source": 0,
+    "symbol": "Decl",
     "target": 9
   },
   {
-    "state": 8,
-    "symbol": "Block",
+    "source": 0,
+    "symbol": "Equality",
     "target": 10
   },
   {
-    "state": 8,
-    "symbol": "Decl",
+    "source": 0,
+    "symbol": "Expr",
     "target": 11
   },
   {
-    "state": 8,
-    "symbol": "ID",
+    "source": 0,
+    "symbol": "FLOAT",
     "target": 12
   },
   {
-    "state": 8,
-    "symbol": "Item",
+    "source": 0,
+    "symbol": "Function",
     "target": 13
   },
   {
-    "state": 8,
-    "symbol": "Matched",
+    "source": 0,
+    "symbol": "ID",
     "target": 14
   },
   {
-    "state": 8,
-    "symbol": "Simple",
+    "source": 0,
+    "symbol": "INT",
     "target": 15
   },
   {
-    "state": 8,
-    "symbol": "Stmt",
+    "source": 0,
+    "symbol": "Matched",
     "target": 16
   },
   {
-    "state": 8,
-    "symbol": "Type",
+    "source": 0,
+    "symbol": "Mul",
     "target": 17
   },
   {
-    "state": 8,
-    "symbol": "Unmatched",
+    "source": 0,
+    "symbol": "Primary",
     "target": 18
   },
   {
-    "state": 8,
-    "symbol": "char",
+    "source": 0,
+    "symbol": "Program",
     "target": 19
   },
   {
-    "state": 8,
-    "symbol": "float",
+    "source": 0,
+    "symbol": "Relation",
     "target": 20
   },
   {
-    "state": 8,
-    "symbol": "if",
+    "source": 0,
+    "symbol": "STRING",
     "target": 21
   },
   {
-    "state": 8,
-    "symbol": "int",
+    "source": 0,
+    "symbol": "Simple",
     "target": 22
   },
   {
-    "state": 8,
-    "symbol": "return",
+    "source": 0,
+    "symbol": "Stmt",
     "target": 23
   },
   {
-    "state": 8,
-    "symbol": "while",
+    "source": 0,
+    "symbol": "Type",
     "target": 24
   },
   {
-    "state": 8,
-    "symbol": "{",
+    "source": 0,
+    "symbol": "Unary",
     "target": 25
   },
   {
-    "state": 8,
-    "symbol": "}",
+    "source": 0,
+    "symbol": "Unit",
     "target": 26
   },
   {
-    "state": 12,
-    "symbol": "=",
+    "source": 0,
+    "symbol": "Units",
     "target": 27
   },
   {
-    "state": 17,
-    "symbol": "ID",
+    "source": 0,
+    "symbol": "Unmatched",
     "target": 28
   },
   {
-    "state": 21,
-    "symbol": "(",
+    "source": 0,
+    "symbol": "char",
     "target": 29
   },
   {
-    "state": 23,
-    "symbol": "!",
+    "source": 0,
+    "symbol": "float",
     "target": 30
   },
   {
-    "state": 23,
-    "symbol": "(",
+    "source": 0,
+    "symbol": "if",
     "target": 31
   },
   {
-    "state": 23,
-    "symbol": "+",
+    "source": 0,
+    "symbol": "int",
     "target": 32
   },
   {
-    "state": 23,
-    "symbol": "-",
+    "source": 0,
+    "symbol": "main",
     "target": 33
   },
   {
-    "state": 23,
-    "symbol": "Add",
+    "source": 0,
+    "symbol": "return",
     "target": 34
   },
   {
-    "state": 23,
-    "symbol": "CHAR",
+    "source": 0,
+    "symbol": "while",
     "target": 35
   },
   {
-    "state": 23,
-    "symbol": "Equality",
+    "source": 0,
+    "symbol": "{",
     "target": 36
   },
   {
-    "state": 23,
-    "symbol": "Expr",
+    "source": 1,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 1,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 1,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 1,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 1,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 1,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 1,
+    "symbol": "ID",
     "target": 37
   },
   {
-    "state": 23,
-    "symbol": "FLOAT",
+    "source": 1,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 1,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 1,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 1,
+    "symbol": "Unary",
     "target": 38
   },
   {
-    "state": 23,
-    "symbol": "ID",
+    "source": 1,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 2,
+    "symbol": "!",
     "target": 39
   },
   {
-    "state": 23,
-    "symbol": "INT",
+    "source": 2,
+    "symbol": "(",
     "target": 40
   },
   {
-    "state": 23,
-    "symbol": "Mul",
+    "source": 2,
+    "symbol": "+",
     "target": 41
   },
   {
-    "state": 23,
-    "symbol": "Primary",
+    "source": 2,
+    "symbol": "-",
     "target": 42
   },
   {
-    "state": 23,
-    "symbol": "Relation",
+    "source": 2,
+    "symbol": "Add",
     "target": 43
   },
   {
-    "state": 23,
-    "symbol": "STRING",
+    "source": 2,
+    "symbol": "CHAR",
     "target": 44
   },
   {
-    "state": 23,
-    "symbol": "Unary",
+    "source": 2,
+    "symbol": "Equality",
     "target": 45
   },
   {
-    "state": 24,
-    "symbol": "(",
+    "source": 2,
+    "symbol": "Expr",
     "target": 46
   },
   {
-    "state": 25,
-    "symbol": "Items",
+    "source": 2,
+    "symbol": "FLOAT",
     "target": 47
   },
   {
-    "state": 27,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 27,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 27,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 27,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 27,
-    "symbol": "Add",
-    "target": 34
-  },
-  {
-    "state": 27,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 27,
-    "symbol": "Equality",
-    "target": 36
-  },
-  {
-    "state": 27,
-    "symbol": "Expr",
+    "source": 2,
+    "symbol": "ID",
     "target": 48
   },
   {
-    "state": 27,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 27,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 27,
+    "source": 2,
     "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 27,
-    "symbol": "Mul",
-    "target": 41
-  },
-  {
-    "state": 27,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 27,
-    "symbol": "Relation",
-    "target": 43
-  },
-  {
-    "state": 27,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 27,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 28,
-    "symbol": "=",
     "target": 49
   },
   {
-    "state": 28,
-    "symbol": "Init",
+    "source": 2,
+    "symbol": "Mul",
     "target": 50
   },
   {
-    "state": 29,
-    "symbol": "!",
+    "source": 2,
+    "symbol": "Primary",
     "target": 51
   },
   {
-    "state": 29,
-    "symbol": "(",
+    "source": 2,
+    "symbol": "Relation",
     "target": 52
   },
   {
-    "state": 29,
-    "symbol": "+",
+    "source": 2,
+    "symbol": "STRING",
     "target": 53
   },
   {
-    "state": 29,
-    "symbol": "-",
+    "source": 2,
+    "symbol": "Unary",
     "target": 54
   },
   {
-    "state": 29,
-    "symbol": "Add",
+    "source": 2,
+    "symbol": "main",
     "target": 55
   },
   {
-    "state": 29,
+    "source": 3,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 3,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 3,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 3,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 3,
     "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 3,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 3,
+    "symbol": "ID",
+    "target": 37
+  },
+  {
+    "source": 3,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 3,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 3,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 3,
+    "symbol": "Unary",
     "target": 56
   },
   {
-    "state": 29,
-    "symbol": "Equality",
+    "source": 3,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 4,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 4,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 4,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 4,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 4,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 4,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 4,
+    "symbol": "ID",
+    "target": 37
+  },
+  {
+    "source": 4,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 4,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 4,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 4,
+    "symbol": "Unary",
     "target": 57
   },
   {
-    "state": 29,
-    "symbol": "Expr",
+    "source": 4,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 6,
+    "symbol": "+",
     "target": 58
   },
   {
-    "state": 29,
-    "symbol": "FLOAT",
+    "source": 6,
+    "symbol": "-",
     "target": 59
   },
   {
-    "state": 29,
-    "symbol": "ID",
+    "source": 10,
+    "symbol": "!=",
     "target": 60
   },
   {
-    "state": 29,
-    "symbol": "INT",
+    "source": 10,
+    "symbol": "==",
     "target": 61
   },
   {
-    "state": 29,
-    "symbol": "Mul",
+    "source": 11,
+    "symbol": ";",
     "target": 62
   },
   {
-    "state": 29,
-    "symbol": "Primary",
+    "source": 14,
+    "symbol": "(",
     "target": 63
   },
   {
-    "state": 29,
-    "symbol": "Relation",
+    "source": 14,
+    "symbol": "=",
     "target": 64
   },
   {
-    "state": 29,
-    "symbol": "STRING",
+    "source": 17,
+    "symbol": "%",
     "target": 65
   },
   {
-    "state": 29,
-    "symbol": "Unary",
+    "source": 17,
+    "symbol": "*",
     "target": 66
   },
   {
-    "state": 30,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 30,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 30,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 30,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 30,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 30,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 30,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 30,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 30,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 30,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 30,
-    "symbol": "Unary",
+    "source": 17,
+    "symbol": "/",
     "target": 67
   },
   {
-    "state": 31,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 31,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 31,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 31,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 31,
-    "symbol": "Add",
-    "target": 55
-  },
-  {
-    "state": 31,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 31,
-    "symbol": "Equality",
-    "target": 57
-  },
-  {
-    "state": 31,
-    "symbol": "Expr",
+    "source": 20,
+    "symbol": "<",
     "target": 68
   },
   {
-    "state": 31,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 31,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 31,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 31,
-    "symbol": "Mul",
-    "target": 62
-  },
-  {
-    "state": 31,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 31,
-    "symbol": "Relation",
-    "target": 64
-  },
-  {
-    "state": 31,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 31,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 32,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 32,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 32,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 32,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 32,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 32,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 32,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 32,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 32,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 32,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 32,
-    "symbol": "Unary",
+    "source": 20,
+    "symbol": "<=",
     "target": 69
   },
   {
-    "state": 33,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 33,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 33,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 33,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 33,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 33,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 33,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 33,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 33,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 33,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 33,
-    "symbol": "Unary",
+    "source": 20,
+    "symbol": ">",
     "target": 70
   },
   {
-    "state": 34,
-    "symbol": "+",
+    "source": 20,
+    "symbol": ">=",
     "target": 71
   },
   {
-    "state": 34,
-    "symbol": "-",
+    "source": 24,
+    "symbol": "FunctionName",
     "target": 72
   },
   {
-    "state": 36,
-    "symbol": "!=",
+    "source": 24,
+    "symbol": "ID",
     "target": 73
   },
   {
-    "state": 36,
-    "symbol": "==",
+    "source": 24,
+    "symbol": "main",
     "target": 74
   },
   {
-    "state": 37,
+    "source": 27,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 27,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 27,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 27,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 27,
     "symbol": ";",
+    "target": 5
+  },
+  {
+    "source": 27,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 27,
+    "symbol": "Block",
+    "target": 7
+  },
+  {
+    "source": 27,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 27,
+    "symbol": "Decl",
+    "target": 9
+  },
+  {
+    "source": 27,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 27,
+    "symbol": "Expr",
+    "target": 11
+  },
+  {
+    "source": 27,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 27,
+    "symbol": "Function",
+    "target": 13
+  },
+  {
+    "source": 27,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 27,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 27,
+    "symbol": "Matched",
+    "target": 16
+  },
+  {
+    "source": 27,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 27,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 27,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 27,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 27,
+    "symbol": "Simple",
+    "target": 22
+  },
+  {
+    "source": 27,
+    "symbol": "Stmt",
+    "target": 23
+  },
+  {
+    "source": 27,
+    "symbol": "Type",
+    "target": 24
+  },
+  {
+    "source": 27,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 27,
+    "symbol": "Unit",
     "target": 75
   },
   {
-    "state": 41,
-    "symbol": "%",
+    "source": 27,
+    "symbol": "Unmatched",
+    "target": 28
+  },
+  {
+    "source": 27,
+    "symbol": "char",
+    "target": 29
+  },
+  {
+    "source": 27,
+    "symbol": "float",
+    "target": 30
+  },
+  {
+    "source": 27,
+    "symbol": "if",
+    "target": 31
+  },
+  {
+    "source": 27,
+    "symbol": "int",
+    "target": 32
+  },
+  {
+    "source": 27,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 27,
+    "symbol": "return",
+    "target": 34
+  },
+  {
+    "source": 27,
+    "symbol": "while",
+    "target": 35
+  },
+  {
+    "source": 27,
+    "symbol": "{",
+    "target": 36
+  },
+  {
+    "source": 31,
+    "symbol": "(",
     "target": 76
   },
   {
-    "state": 41,
-    "symbol": "*",
+    "source": 33,
+    "symbol": "(",
     "target": 77
   },
   {
-    "state": 41,
-    "symbol": "/",
+    "source": 34,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 34,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 34,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 34,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 34,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 34,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 34,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 34,
+    "symbol": "Expr",
     "target": 78
   },
   {
-    "state": 43,
-    "symbol": "<",
+    "source": 34,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 34,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 34,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 34,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 34,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 34,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 34,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 34,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 34,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 35,
+    "symbol": "(",
     "target": 79
   },
   {
-    "state": 43,
-    "symbol": "<=",
+    "source": 36,
+    "symbol": "Items",
     "target": 80
   },
   {
-    "state": 43,
-    "symbol": ">",
+    "source": 37,
+    "symbol": "(",
+    "target": 63
+  },
+  {
+    "source": 39,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 39,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 39,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 39,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 39,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 39,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 39,
+    "symbol": "ID",
     "target": 81
   },
   {
-    "state": 43,
-    "symbol": ">=",
-    "target": 82
+    "source": 39,
+    "symbol": "INT",
+    "target": 49
   },
   {
-    "state": 46,
-    "symbol": "!",
+    "source": 39,
+    "symbol": "Primary",
     "target": 51
   },
   {
-    "state": 46,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 46,
-    "symbol": "+",
+    "source": 39,
+    "symbol": "STRING",
     "target": 53
   },
   {
-    "state": 46,
-    "symbol": "-",
-    "target": 54
+    "source": 39,
+    "symbol": "Unary",
+    "target": 82
   },
   {
-    "state": 46,
-    "symbol": "Add",
+    "source": 39,
+    "symbol": "main",
     "target": 55
   },
   {
-    "state": 46,
+    "source": 40,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 40,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 40,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 40,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 40,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 40,
     "symbol": "CHAR",
-    "target": 56
+    "target": 44
   },
   {
-    "state": 46,
+    "source": 40,
     "symbol": "Equality",
-    "target": 57
+    "target": 45
   },
   {
-    "state": 46,
+    "source": 40,
     "symbol": "Expr",
     "target": 83
   },
   {
-    "state": 46,
+    "source": 40,
     "symbol": "FLOAT",
-    "target": 59
+    "target": 47
   },
   {
-    "state": 46,
+    "source": 40,
     "symbol": "ID",
-    "target": 60
+    "target": 48
   },
   {
-    "state": 46,
+    "source": 40,
     "symbol": "INT",
-    "target": 61
+    "target": 49
   },
   {
-    "state": 46,
+    "source": 40,
     "symbol": "Mul",
-    "target": 62
+    "target": 50
   },
   {
-    "state": 46,
+    "source": 40,
     "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 46,
-    "symbol": "Relation",
-    "target": 64
-  },
-  {
-    "state": 46,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 46,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 47,
-    "symbol": ";",
-    "target": 9
-  },
-  {
-    "state": 47,
-    "symbol": "Block",
-    "target": 10
-  },
-  {
-    "state": 47,
-    "symbol": "Decl",
-    "target": 11
-  },
-  {
-    "state": 47,
-    "symbol": "ID",
-    "target": 12
-  },
-  {
-    "state": 47,
-    "symbol": "Item",
-    "target": 13
-  },
-  {
-    "state": 47,
-    "symbol": "Matched",
-    "target": 14
-  },
-  {
-    "state": 47,
-    "symbol": "Simple",
-    "target": 15
-  },
-  {
-    "state": 47,
-    "symbol": "Stmt",
-    "target": 16
-  },
-  {
-    "state": 47,
-    "symbol": "Type",
-    "target": 17
-  },
-  {
-    "state": 47,
-    "symbol": "Unmatched",
-    "target": 18
-  },
-  {
-    "state": 47,
-    "symbol": "char",
-    "target": 19
-  },
-  {
-    "state": 47,
-    "symbol": "float",
-    "target": 20
-  },
-  {
-    "state": 47,
-    "symbol": "if",
-    "target": 21
-  },
-  {
-    "state": 47,
-    "symbol": "int",
-    "target": 22
-  },
-  {
-    "state": 47,
-    "symbol": "return",
-    "target": 23
-  },
-  {
-    "state": 47,
-    "symbol": "while",
-    "target": 24
-  },
-  {
-    "state": 47,
-    "symbol": "{",
-    "target": 25
-  },
-  {
-    "state": 47,
-    "symbol": "}",
-    "target": 84
-  },
-  {
-    "state": 48,
-    "symbol": ";",
-    "target": 85
-  },
-  {
-    "state": 49,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 49,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 49,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 49,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 49,
-    "symbol": "Add",
-    "target": 34
-  },
-  {
-    "state": 49,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 49,
-    "symbol": "Equality",
-    "target": 36
-  },
-  {
-    "state": 49,
-    "symbol": "Expr",
-    "target": 86
-  },
-  {
-    "state": 49,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 49,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 49,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 49,
-    "symbol": "Mul",
-    "target": 41
-  },
-  {
-    "state": 49,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 49,
-    "symbol": "Relation",
-    "target": 43
-  },
-  {
-    "state": 49,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 49,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 50,
-    "symbol": ";",
-    "target": 87
-  },
-  {
-    "state": 51,
-    "symbol": "!",
     "target": 51
   },
   {
-    "state": 51,
-    "symbol": "(",
+    "source": 40,
+    "symbol": "Relation",
     "target": 52
   },
   {
-    "state": 51,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 51,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 51,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 51,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 51,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 51,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 51,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 51,
+    "source": 40,
     "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 51,
-    "symbol": "Unary",
-    "target": 88
-  },
-  {
-    "state": 52,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 52,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 52,
-    "symbol": "+",
     "target": 53
   },
   {
-    "state": 52,
-    "symbol": "-",
+    "source": 40,
+    "symbol": "Unary",
     "target": 54
   },
   {
-    "state": 52,
-    "symbol": "Add",
+    "source": 40,
+    "symbol": "main",
     "target": 55
   },
   {
-    "state": 52,
+    "source": 41,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 41,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 41,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 41,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 41,
     "symbol": "CHAR",
-    "target": 56
+    "target": 44
   },
   {
-    "state": 52,
-    "symbol": "Equality",
-    "target": 57
+    "source": 41,
+    "symbol": "FLOAT",
+    "target": 47
   },
   {
-    "state": 52,
-    "symbol": "Expr",
+    "source": 41,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 41,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 41,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 41,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 41,
+    "symbol": "Unary",
+    "target": 84
+  },
+  {
+    "source": 41,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 42,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 42,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 42,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 42,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 42,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 42,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 42,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 42,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 42,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 42,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 42,
+    "symbol": "Unary",
+    "target": 85
+  },
+  {
+    "source": 42,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 43,
+    "symbol": "+",
+    "target": 86
+  },
+  {
+    "source": 43,
+    "symbol": "-",
+    "target": 87
+  },
+  {
+    "source": 45,
+    "symbol": "!=",
+    "target": 88
+  },
+  {
+    "source": 45,
+    "symbol": "==",
     "target": 89
   },
   {
-    "state": 52,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 52,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 52,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 52,
-    "symbol": "Mul",
-    "target": 62
-  },
-  {
-    "state": 52,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 52,
-    "symbol": "Relation",
-    "target": 64
-  },
-  {
-    "state": 52,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 52,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 53,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 53,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 53,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 53,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 53,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 53,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 53,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 53,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 53,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 53,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 53,
-    "symbol": "Unary",
+    "source": 46,
+    "symbol": ")",
     "target": 90
   },
   {
-    "state": 54,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 54,
+    "source": 48,
     "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 54,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 54,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 54,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 54,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 54,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 54,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 54,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 54,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 54,
-    "symbol": "Unary",
     "target": 91
   },
   {
-    "state": 55,
-    "symbol": "+",
+    "source": 48,
+    "symbol": "=",
     "target": 92
   },
   {
-    "state": 55,
-    "symbol": "-",
+    "source": 50,
+    "symbol": "%",
     "target": 93
   },
   {
-    "state": 57,
-    "symbol": "!=",
+    "source": 50,
+    "symbol": "*",
     "target": 94
   },
   {
-    "state": 57,
-    "symbol": "==",
+    "source": 50,
+    "symbol": "/",
     "target": 95
   },
   {
-    "state": 58,
-    "symbol": ")",
+    "source": 52,
+    "symbol": "<",
     "target": 96
   },
   {
-    "state": 62,
-    "symbol": "%",
+    "source": 52,
+    "symbol": "<=",
     "target": 97
   },
   {
-    "state": 62,
-    "symbol": "*",
+    "source": 52,
+    "symbol": ">",
     "target": 98
   },
   {
-    "state": 62,
-    "symbol": "/",
+    "source": 52,
+    "symbol": ">=",
     "target": 99
   },
   {
-    "state": 64,
-    "symbol": "<",
+    "source": 55,
+    "symbol": "(",
     "target": 100
   },
   {
-    "state": 64,
-    "symbol": "<=",
+    "source": 58,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 58,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 58,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 58,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 58,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 58,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 58,
+    "symbol": "ID",
+    "target": 37
+  },
+  {
+    "source": 58,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 58,
+    "symbol": "Mul",
     "target": 101
   },
   {
-    "state": 64,
-    "symbol": ">",
+    "source": 58,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 58,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 58,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 58,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 59,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 59,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 59,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 59,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 59,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 59,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 59,
+    "symbol": "ID",
+    "target": 37
+  },
+  {
+    "source": 59,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 59,
+    "symbol": "Mul",
     "target": 102
   },
   {
-    "state": 64,
-    "symbol": ">=",
+    "source": 59,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 59,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 59,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 59,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 60,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 60,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 60,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 60,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 60,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 60,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 60,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 60,
+    "symbol": "ID",
+    "target": 37
+  },
+  {
+    "source": 60,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 60,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 60,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 60,
+    "symbol": "Relation",
     "target": 103
   },
   {
-    "state": 68,
-    "symbol": ")",
+    "source": 60,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 60,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 60,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 61,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 61,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 61,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 61,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 61,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 61,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 61,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 61,
+    "symbol": "ID",
+    "target": 37
+  },
+  {
+    "source": 61,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 61,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 61,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 61,
+    "symbol": "Relation",
     "target": 104
   },
   {
-    "state": 71,
-    "symbol": "!",
-    "target": 30
+    "source": 61,
+    "symbol": "STRING",
+    "target": 21
   },
   {
-    "state": 71,
-    "symbol": "(",
-    "target": 31
+    "source": 61,
+    "symbol": "Unary",
+    "target": 25
   },
   {
-    "state": 71,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 71,
-    "symbol": "-",
+    "source": 61,
+    "symbol": "main",
     "target": 33
   },
   {
-    "state": 71,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 71,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 71,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 71,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 71,
-    "symbol": "Mul",
+    "source": 63,
+    "symbol": "!",
     "target": 105
   },
   {
-    "state": 71,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 71,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 71,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 72,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 72,
+    "source": 63,
     "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 72,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 72,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 72,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 72,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 72,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 72,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 72,
-    "symbol": "Mul",
     "target": 106
   },
   {
-    "state": 72,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 72,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 72,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 73,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 73,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 73,
+    "source": 63,
     "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 73,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 73,
-    "symbol": "Add",
-    "target": 34
-  },
-  {
-    "state": 73,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 73,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 73,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 73,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 73,
-    "symbol": "Mul",
-    "target": 41
-  },
-  {
-    "state": 73,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 73,
-    "symbol": "Relation",
     "target": 107
   },
   {
-    "state": 73,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 73,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 74,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 74,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 74,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 74,
+    "source": 63,
     "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 74,
-    "symbol": "Add",
-    "target": 34
-  },
-  {
-    "state": 74,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 74,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 74,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 74,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 74,
-    "symbol": "Mul",
-    "target": 41
-  },
-  {
-    "state": 74,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 74,
-    "symbol": "Relation",
     "target": 108
   },
   {
-    "state": 74,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 74,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 76,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 76,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 76,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 76,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 76,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 76,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 76,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 76,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 76,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 76,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 76,
-    "symbol": "Unary",
+    "source": 63,
+    "symbol": "Add",
     "target": 109
   },
   {
-    "state": 77,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 77,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 77,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 77,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 77,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 77,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 77,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 77,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 77,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 77,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 77,
-    "symbol": "Unary",
+    "source": 63,
+    "symbol": "Args",
     "target": 110
   },
   {
-    "state": 78,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 78,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 78,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 78,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 78,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 78,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 78,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 78,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 78,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 78,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 78,
-    "symbol": "Unary",
+    "source": 63,
+    "symbol": "ArgsOpt",
     "target": 111
   },
   {
-    "state": 79,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 79,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 79,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 79,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 79,
-    "symbol": "Add",
+    "source": 63,
+    "symbol": "CHAR",
     "target": 112
   },
   {
-    "state": 79,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 79,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 79,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 79,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 79,
-    "symbol": "Mul",
-    "target": 41
-  },
-  {
-    "state": 79,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 79,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 79,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 80,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 80,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 80,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 80,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 80,
-    "symbol": "Add",
+    "source": 63,
+    "symbol": "Equality",
     "target": 113
   },
   {
-    "state": 80,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 80,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 80,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 80,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 80,
-    "symbol": "Mul",
-    "target": 41
-  },
-  {
-    "state": 80,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 80,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 80,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 81,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 81,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 81,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 81,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 81,
-    "symbol": "Add",
+    "source": 63,
+    "symbol": "Expr",
     "target": 114
   },
   {
-    "state": 81,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 81,
+    "source": 63,
     "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 81,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 81,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 81,
-    "symbol": "Mul",
-    "target": 41
-  },
-  {
-    "state": 81,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 81,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 81,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 82,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 82,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 82,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 82,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 82,
-    "symbol": "Add",
     "target": 115
   },
   {
-    "state": 82,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 82,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 82,
+    "source": 63,
     "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 82,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 82,
-    "symbol": "Mul",
-    "target": 41
-  },
-  {
-    "state": 82,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 82,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 82,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 83,
-    "symbol": ")",
     "target": 116
   },
   {
-    "state": 89,
-    "symbol": ")",
+    "source": 63,
+    "symbol": "INT",
     "target": 117
   },
   {
-    "state": 92,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 92,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 92,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 92,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 92,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 92,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 92,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 92,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 92,
+    "source": 63,
     "symbol": "Mul",
     "target": 118
   },
   {
-    "state": 92,
+    "source": 63,
     "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 92,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 92,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 93,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 93,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 93,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 93,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 93,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 93,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 93,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 93,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 93,
-    "symbol": "Mul",
     "target": 119
   },
   {
-    "state": 93,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 93,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 93,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 94,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 94,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 94,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 94,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 94,
-    "symbol": "Add",
-    "target": 55
-  },
-  {
-    "state": 94,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 94,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 94,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 94,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 94,
-    "symbol": "Mul",
-    "target": 62
-  },
-  {
-    "state": 94,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 94,
+    "source": 63,
     "symbol": "Relation",
     "target": 120
   },
   {
-    "state": 94,
+    "source": 63,
     "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 94,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 95,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 95,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 95,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 95,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 95,
-    "symbol": "Add",
-    "target": 55
-  },
-  {
-    "state": 95,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 95,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 95,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 95,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 95,
-    "symbol": "Mul",
-    "target": 62
-  },
-  {
-    "state": 95,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 95,
-    "symbol": "Relation",
     "target": 121
   },
   {
-    "state": 95,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 95,
+    "source": 63,
     "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 96,
-    "symbol": ";",
     "target": 122
   },
   {
-    "state": 96,
-    "symbol": "Block",
+    "source": 63,
+    "symbol": "main",
     "target": 123
   },
   {
-    "state": 96,
-    "symbol": "ID",
+    "source": 64,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 64,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 64,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 64,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 64,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 64,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 64,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 64,
+    "symbol": "Expr",
     "target": 124
   },
   {
-    "state": 96,
-    "symbol": "Matched",
-    "target": 125
-  },
-  {
-    "state": 96,
-    "symbol": "Simple",
-    "target": 126
-  },
-  {
-    "state": 96,
-    "symbol": "Stmt",
-    "target": 127
-  },
-  {
-    "state": 96,
-    "symbol": "Unmatched",
-    "target": 18
-  },
-  {
-    "state": 96,
-    "symbol": "if",
-    "target": 128
-  },
-  {
-    "state": 96,
-    "symbol": "return",
-    "target": 129
-  },
-  {
-    "state": 96,
-    "symbol": "while",
-    "target": 130
-  },
-  {
-    "state": 96,
-    "symbol": "{",
-    "target": 131
-  },
-  {
-    "state": 97,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 97,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 97,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 97,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 97,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 97,
+    "source": 64,
     "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 97,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 97,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 97,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 97,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 97,
-    "symbol": "Unary",
-    "target": 132
-  },
-  {
-    "state": 98,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 98,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 98,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 98,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 98,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 98,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 98,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 98,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 98,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 98,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 98,
-    "symbol": "Unary",
-    "target": 133
-  },
-  {
-    "state": 99,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 99,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 99,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 99,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 99,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 99,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 99,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 99,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 99,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 99,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 99,
-    "symbol": "Unary",
-    "target": 134
-  },
-  {
-    "state": 100,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 100,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 100,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 100,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 100,
-    "symbol": "Add",
-    "target": 135
-  },
-  {
-    "state": 100,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 100,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 100,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 100,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 100,
-    "symbol": "Mul",
-    "target": 62
-  },
-  {
-    "state": 100,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 100,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 100,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 101,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 101,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 101,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 101,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 101,
-    "symbol": "Add",
-    "target": 136
-  },
-  {
-    "state": 101,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 101,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 101,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 101,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 101,
-    "symbol": "Mul",
-    "target": 62
-  },
-  {
-    "state": 101,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 101,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 101,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 102,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 102,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 102,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 102,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 102,
-    "symbol": "Add",
-    "target": 137
-  },
-  {
-    "state": 102,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 102,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 102,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 102,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 102,
-    "symbol": "Mul",
-    "target": 62
-  },
-  {
-    "state": 102,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 102,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 102,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 103,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 103,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 103,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 103,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 103,
-    "symbol": "Add",
-    "target": 138
-  },
-  {
-    "state": 103,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 103,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 103,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 103,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 103,
-    "symbol": "Mul",
-    "target": 62
-  },
-  {
-    "state": 103,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 103,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 103,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 105,
-    "symbol": "%",
-    "target": 76
-  },
-  {
-    "state": 105,
-    "symbol": "*",
-    "target": 77
-  },
-  {
-    "state": 105,
-    "symbol": "/",
-    "target": 78
-  },
-  {
-    "state": 106,
-    "symbol": "%",
-    "target": 76
-  },
-  {
-    "state": 106,
-    "symbol": "*",
-    "target": 77
-  },
-  {
-    "state": 106,
-    "symbol": "/",
-    "target": 78
-  },
-  {
-    "state": 107,
-    "symbol": "<",
-    "target": 79
-  },
-  {
-    "state": 107,
-    "symbol": "<=",
-    "target": 80
-  },
-  {
-    "state": 107,
-    "symbol": ">",
-    "target": 81
-  },
-  {
-    "state": 107,
-    "symbol": ">=",
-    "target": 82
-  },
-  {
-    "state": 108,
-    "symbol": "<",
-    "target": 79
-  },
-  {
-    "state": 108,
-    "symbol": "<=",
-    "target": 80
-  },
-  {
-    "state": 108,
-    "symbol": ">",
-    "target": 81
-  },
-  {
-    "state": 108,
-    "symbol": ">=",
-    "target": 82
-  },
-  {
-    "state": 112,
-    "symbol": "+",
-    "target": 71
-  },
-  {
-    "state": 112,
-    "symbol": "-",
-    "target": 72
-  },
-  {
-    "state": 113,
-    "symbol": "+",
-    "target": 71
-  },
-  {
-    "state": 113,
-    "symbol": "-",
-    "target": 72
-  },
-  {
-    "state": 114,
-    "symbol": "+",
-    "target": 71
-  },
-  {
-    "state": 114,
-    "symbol": "-",
-    "target": 72
-  },
-  {
-    "state": 115,
-    "symbol": "+",
-    "target": 71
-  },
-  {
-    "state": 115,
-    "symbol": "-",
-    "target": 72
-  },
-  {
-    "state": 116,
-    "symbol": ";",
-    "target": 9
-  },
-  {
-    "state": 116,
-    "symbol": "Block",
-    "target": 10
-  },
-  {
-    "state": 116,
-    "symbol": "ID",
     "target": 12
   },
   {
-    "state": 116,
-    "symbol": "Matched",
-    "target": 139
-  },
-  {
-    "state": 116,
-    "symbol": "Simple",
-    "target": 15
-  },
-  {
-    "state": 116,
-    "symbol": "Unmatched",
-    "target": 140
-  },
-  {
-    "state": 116,
-    "symbol": "if",
-    "target": 21
-  },
-  {
-    "state": 116,
-    "symbol": "return",
-    "target": 23
-  },
-  {
-    "state": 116,
-    "symbol": "while",
-    "target": 24
-  },
-  {
-    "state": 116,
-    "symbol": "{",
-    "target": 25
-  },
-  {
-    "state": 118,
-    "symbol": "%",
-    "target": 97
-  },
-  {
-    "state": 118,
-    "symbol": "*",
-    "target": 98
-  },
-  {
-    "state": 118,
-    "symbol": "/",
-    "target": 99
-  },
-  {
-    "state": 119,
-    "symbol": "%",
-    "target": 97
-  },
-  {
-    "state": 119,
-    "symbol": "*",
-    "target": 98
-  },
-  {
-    "state": 119,
-    "symbol": "/",
-    "target": 99
-  },
-  {
-    "state": 120,
-    "symbol": "<",
-    "target": 100
-  },
-  {
-    "state": 120,
-    "symbol": "<=",
-    "target": 101
-  },
-  {
-    "state": 120,
-    "symbol": ">",
-    "target": 102
-  },
-  {
-    "state": 120,
-    "symbol": ">=",
-    "target": 103
-  },
-  {
-    "state": 121,
-    "symbol": "<",
-    "target": 100
-  },
-  {
-    "state": 121,
-    "symbol": "<=",
-    "target": 101
-  },
-  {
-    "state": 121,
-    "symbol": ">",
-    "target": 102
-  },
-  {
-    "state": 121,
-    "symbol": ">=",
-    "target": 103
-  },
-  {
-    "state": 124,
-    "symbol": "=",
-    "target": 141
-  },
-  {
-    "state": 125,
-    "symbol": "else",
-    "target": 142
-  },
-  {
-    "state": 128,
-    "symbol": "(",
-    "target": 143
-  },
-  {
-    "state": 129,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 129,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 129,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 129,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 129,
-    "symbol": "Add",
-    "target": 34
-  },
-  {
-    "state": 129,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 129,
-    "symbol": "Equality",
-    "target": 36
-  },
-  {
-    "state": 129,
-    "symbol": "Expr",
-    "target": 144
-  },
-  {
-    "state": 129,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 129,
+    "source": 64,
     "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 129,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 129,
-    "symbol": "Mul",
-    "target": 41
-  },
-  {
-    "state": 129,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 129,
-    "symbol": "Relation",
-    "target": 43
-  },
-  {
-    "state": 129,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 129,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 130,
-    "symbol": "(",
-    "target": 145
-  },
-  {
-    "state": 131,
-    "symbol": "Items",
-    "target": 146
-  },
-  {
-    "state": 135,
-    "symbol": "+",
-    "target": 92
-  },
-  {
-    "state": 135,
-    "symbol": "-",
-    "target": 93
-  },
-  {
-    "state": 136,
-    "symbol": "+",
-    "target": 92
-  },
-  {
-    "state": 136,
-    "symbol": "-",
-    "target": 93
-  },
-  {
-    "state": 137,
-    "symbol": "+",
-    "target": 92
-  },
-  {
-    "state": 137,
-    "symbol": "-",
-    "target": 93
-  },
-  {
-    "state": 138,
-    "symbol": "+",
-    "target": 92
-  },
-  {
-    "state": 138,
-    "symbol": "-",
-    "target": 93
-  },
-  {
-    "state": 141,
-    "symbol": "!",
-    "target": 30
-  },
-  {
-    "state": 141,
-    "symbol": "(",
-    "target": 31
-  },
-  {
-    "state": 141,
-    "symbol": "+",
-    "target": 32
-  },
-  {
-    "state": 141,
-    "symbol": "-",
-    "target": 33
-  },
-  {
-    "state": 141,
-    "symbol": "Add",
-    "target": 34
-  },
-  {
-    "state": 141,
-    "symbol": "CHAR",
-    "target": 35
-  },
-  {
-    "state": 141,
-    "symbol": "Equality",
-    "target": 36
-  },
-  {
-    "state": 141,
-    "symbol": "Expr",
-    "target": 147
-  },
-  {
-    "state": 141,
-    "symbol": "FLOAT",
-    "target": 38
-  },
-  {
-    "state": 141,
-    "symbol": "ID",
-    "target": 39
-  },
-  {
-    "state": 141,
-    "symbol": "INT",
-    "target": 40
-  },
-  {
-    "state": 141,
-    "symbol": "Mul",
-    "target": 41
-  },
-  {
-    "state": 141,
-    "symbol": "Primary",
-    "target": 42
-  },
-  {
-    "state": 141,
-    "symbol": "Relation",
-    "target": 43
-  },
-  {
-    "state": 141,
-    "symbol": "STRING",
-    "target": 44
-  },
-  {
-    "state": 141,
-    "symbol": "Unary",
-    "target": 45
-  },
-  {
-    "state": 142,
-    "symbol": ";",
-    "target": 9
-  },
-  {
-    "state": 142,
-    "symbol": "Block",
-    "target": 10
-  },
-  {
-    "state": 142,
-    "symbol": "ID",
-    "target": 12
-  },
-  {
-    "state": 142,
-    "symbol": "Matched",
-    "target": 148
-  },
-  {
-    "state": 142,
-    "symbol": "Simple",
-    "target": 15
-  },
-  {
-    "state": 142,
-    "symbol": "Unmatched",
-    "target": 149
-  },
-  {
-    "state": 142,
-    "symbol": "if",
-    "target": 21
-  },
-  {
-    "state": 142,
-    "symbol": "return",
-    "target": 23
-  },
-  {
-    "state": 142,
-    "symbol": "while",
-    "target": 24
-  },
-  {
-    "state": 142,
-    "symbol": "{",
-    "target": 25
-  },
-  {
-    "state": 143,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 143,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 143,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 143,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 143,
-    "symbol": "Add",
-    "target": 55
-  },
-  {
-    "state": 143,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 143,
-    "symbol": "Equality",
-    "target": 57
-  },
-  {
-    "state": 143,
-    "symbol": "Expr",
-    "target": 150
-  },
-  {
-    "state": 143,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 143,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 143,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 143,
-    "symbol": "Mul",
-    "target": 62
-  },
-  {
-    "state": 143,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 143,
-    "symbol": "Relation",
-    "target": 64
-  },
-  {
-    "state": 143,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 143,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 144,
-    "symbol": ";",
-    "target": 151
-  },
-  {
-    "state": 145,
-    "symbol": "!",
-    "target": 51
-  },
-  {
-    "state": 145,
-    "symbol": "(",
-    "target": 52
-  },
-  {
-    "state": 145,
-    "symbol": "+",
-    "target": 53
-  },
-  {
-    "state": 145,
-    "symbol": "-",
-    "target": 54
-  },
-  {
-    "state": 145,
-    "symbol": "Add",
-    "target": 55
-  },
-  {
-    "state": 145,
-    "symbol": "CHAR",
-    "target": 56
-  },
-  {
-    "state": 145,
-    "symbol": "Equality",
-    "target": 57
-  },
-  {
-    "state": 145,
-    "symbol": "Expr",
-    "target": 152
-  },
-  {
-    "state": 145,
-    "symbol": "FLOAT",
-    "target": 59
-  },
-  {
-    "state": 145,
-    "symbol": "ID",
-    "target": 60
-  },
-  {
-    "state": 145,
-    "symbol": "INT",
-    "target": 61
-  },
-  {
-    "state": 145,
-    "symbol": "Mul",
-    "target": 62
-  },
-  {
-    "state": 145,
-    "symbol": "Primary",
-    "target": 63
-  },
-  {
-    "state": 145,
-    "symbol": "Relation",
-    "target": 64
-  },
-  {
-    "state": 145,
-    "symbol": "STRING",
-    "target": 65
-  },
-  {
-    "state": 145,
-    "symbol": "Unary",
-    "target": 66
-  },
-  {
-    "state": 146,
-    "symbol": ";",
-    "target": 9
-  },
-  {
-    "state": 146,
-    "symbol": "Block",
-    "target": 10
-  },
-  {
-    "state": 146,
-    "symbol": "Decl",
-    "target": 11
-  },
-  {
-    "state": 146,
-    "symbol": "ID",
-    "target": 12
-  },
-  {
-    "state": 146,
-    "symbol": "Item",
-    "target": 13
-  },
-  {
-    "state": 146,
-    "symbol": "Matched",
     "target": 14
   },
   {
-    "state": 146,
-    "symbol": "Simple",
+    "source": 64,
+    "symbol": "INT",
     "target": 15
   },
   {
-    "state": 146,
-    "symbol": "Stmt",
-    "target": 16
-  },
-  {
-    "state": 146,
-    "symbol": "Type",
+    "source": 64,
+    "symbol": "Mul",
     "target": 17
   },
   {
-    "state": 146,
-    "symbol": "Unmatched",
+    "source": 64,
+    "symbol": "Primary",
     "target": 18
   },
   {
-    "state": 146,
-    "symbol": "char",
-    "target": 19
-  },
-  {
-    "state": 146,
-    "symbol": "float",
+    "source": 64,
+    "symbol": "Relation",
     "target": 20
   },
   {
-    "state": 146,
-    "symbol": "if",
+    "source": 64,
+    "symbol": "STRING",
     "target": 21
   },
   {
-    "state": 146,
-    "symbol": "int",
-    "target": 22
-  },
-  {
-    "state": 146,
-    "symbol": "return",
-    "target": 23
-  },
-  {
-    "state": 146,
-    "symbol": "while",
-    "target": 24
-  },
-  {
-    "state": 146,
-    "symbol": "{",
+    "source": 64,
+    "symbol": "Unary",
     "target": 25
   },
   {
-    "state": 146,
-    "symbol": "}",
-    "target": 153
+    "source": 64,
+    "symbol": "main",
+    "target": 33
   },
   {
-    "state": 147,
-    "symbol": ";",
-    "target": 154
+    "source": 65,
+    "symbol": "!",
+    "target": 1
   },
   {
-    "state": 150,
-    "symbol": ")",
-    "target": 155
+    "source": 65,
+    "symbol": "(",
+    "target": 2
   },
   {
-    "state": 152,
-    "symbol": ")",
-    "target": 156
+    "source": 65,
+    "symbol": "+",
+    "target": 3
   },
   {
-    "state": 155,
-    "symbol": ";",
-    "target": 122
+    "source": 65,
+    "symbol": "-",
+    "target": 4
   },
   {
-    "state": 155,
-    "symbol": "Block",
-    "target": 123
+    "source": 65,
+    "symbol": "CHAR",
+    "target": 8
   },
   {
-    "state": 155,
+    "source": 65,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 65,
     "symbol": "ID",
-    "target": 124
+    "target": 37
   },
   {
-    "state": 155,
-    "symbol": "Matched",
-    "target": 157
+    "source": 65,
+    "symbol": "INT",
+    "target": 15
   },
   {
-    "state": 155,
-    "symbol": "Simple",
-    "target": 126
-  },
-  {
-    "state": 155,
-    "symbol": "Stmt",
-    "target": 127
-  },
-  {
-    "state": 155,
-    "symbol": "Unmatched",
+    "source": 65,
+    "symbol": "Primary",
     "target": 18
   },
   {
-    "state": 155,
-    "symbol": "if",
-    "target": 128
+    "source": 65,
+    "symbol": "STRING",
+    "target": 21
   },
   {
-    "state": 155,
-    "symbol": "return",
-    "target": 129
+    "source": 65,
+    "symbol": "Unary",
+    "target": 125
   },
   {
-    "state": 155,
-    "symbol": "while",
-    "target": 130
+    "source": 65,
+    "symbol": "main",
+    "target": 33
   },
   {
-    "state": 155,
-    "symbol": "{",
-    "target": 131
+    "source": 66,
+    "symbol": "!",
+    "target": 1
   },
   {
-    "state": 156,
-    "symbol": ";",
-    "target": 122
+    "source": 66,
+    "symbol": "(",
+    "target": 2
   },
   {
-    "state": 156,
-    "symbol": "Block",
-    "target": 123
+    "source": 66,
+    "symbol": "+",
+    "target": 3
   },
   {
-    "state": 156,
+    "source": 66,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 66,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 66,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 66,
     "symbol": "ID",
-    "target": 124
+    "target": 37
   },
   {
-    "state": 156,
-    "symbol": "Matched",
-    "target": 158
+    "source": 66,
+    "symbol": "INT",
+    "target": 15
   },
   {
-    "state": 156,
-    "symbol": "Simple",
+    "source": 66,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 66,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 66,
+    "symbol": "Unary",
     "target": 126
   },
   {
-    "state": 156,
-    "symbol": "Unmatched",
+    "source": 66,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 67,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 67,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 67,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 67,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 67,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 67,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 67,
+    "symbol": "ID",
+    "target": 37
+  },
+  {
+    "source": 67,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 67,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 67,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 67,
+    "symbol": "Unary",
+    "target": 127
+  },
+  {
+    "source": 67,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 68,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 68,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 68,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 68,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 68,
+    "symbol": "Add",
+    "target": 128
+  },
+  {
+    "source": 68,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 68,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 68,
+    "symbol": "ID",
+    "target": 37
+  },
+  {
+    "source": 68,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 68,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 68,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 68,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 68,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 68,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 69,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 69,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 69,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 69,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 69,
+    "symbol": "Add",
+    "target": 129
+  },
+  {
+    "source": 69,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 69,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 69,
+    "symbol": "ID",
+    "target": 37
+  },
+  {
+    "source": 69,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 69,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 69,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 69,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 69,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 69,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 70,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 70,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 70,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 70,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 70,
+    "symbol": "Add",
+    "target": 130
+  },
+  {
+    "source": 70,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 70,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 70,
+    "symbol": "ID",
+    "target": 37
+  },
+  {
+    "source": 70,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 70,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 70,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 70,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 70,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 70,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 71,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 71,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 71,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 71,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 71,
+    "symbol": "Add",
+    "target": 131
+  },
+  {
+    "source": 71,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 71,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 71,
+    "symbol": "ID",
+    "target": 37
+  },
+  {
+    "source": 71,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 71,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 71,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 71,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 71,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 71,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 72,
+    "symbol": "(",
+    "target": 132
+  },
+  {
+    "source": 73,
+    "symbol": "=",
+    "target": 133
+  },
+  {
+    "source": 73,
+    "symbol": "Init",
+    "target": 134
+  },
+  {
+    "source": 76,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 76,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 76,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 76,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 76,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 76,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 76,
+    "symbol": "Equality",
+    "target": 45
+  },
+  {
+    "source": 76,
+    "symbol": "Expr",
+    "target": 135
+  },
+  {
+    "source": 76,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 76,
+    "symbol": "ID",
+    "target": 48
+  },
+  {
+    "source": 76,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 76,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 76,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 76,
+    "symbol": "Relation",
+    "target": 52
+  },
+  {
+    "source": 76,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 76,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 76,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 77,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 77,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 77,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 77,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 77,
+    "symbol": "Add",
+    "target": 109
+  },
+  {
+    "source": 77,
+    "symbol": "Args",
+    "target": 110
+  },
+  {
+    "source": 77,
+    "symbol": "ArgsOpt",
+    "target": 136
+  },
+  {
+    "source": 77,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 77,
+    "symbol": "Equality",
+    "target": 113
+  },
+  {
+    "source": 77,
+    "symbol": "Expr",
+    "target": 114
+  },
+  {
+    "source": 77,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 77,
+    "symbol": "ID",
+    "target": 116
+  },
+  {
+    "source": 77,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 77,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 77,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 77,
+    "symbol": "Relation",
+    "target": 120
+  },
+  {
+    "source": 77,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 77,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 77,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 78,
+    "symbol": ";",
+    "target": 137
+  },
+  {
+    "source": 79,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 79,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 79,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 79,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 79,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 79,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 79,
+    "symbol": "Equality",
+    "target": 45
+  },
+  {
+    "source": 79,
+    "symbol": "Expr",
+    "target": 138
+  },
+  {
+    "source": 79,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 79,
+    "symbol": "ID",
+    "target": 48
+  },
+  {
+    "source": 79,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 79,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 79,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 79,
+    "symbol": "Relation",
+    "target": 52
+  },
+  {
+    "source": 79,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 79,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 79,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 80,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 80,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 80,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 80,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 80,
+    "symbol": ";",
+    "target": 139
+  },
+  {
+    "source": 80,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 80,
+    "symbol": "Block",
     "target": 140
   },
   {
-    "state": 156,
-    "symbol": "if",
-    "target": 128
+    "source": 80,
+    "symbol": "CHAR",
+    "target": 8
   },
   {
-    "state": 156,
-    "symbol": "return",
-    "target": 129
+    "source": 80,
+    "symbol": "Decl",
+    "target": 141
   },
   {
-    "state": 156,
-    "symbol": "while",
-    "target": 130
+    "source": 80,
+    "symbol": "Equality",
+    "target": 10
   },
   {
-    "state": 156,
-    "symbol": "{",
-    "target": 131
+    "source": 80,
+    "symbol": "Expr",
+    "target": 142
   },
   {
-    "state": 157,
-    "symbol": "else",
-    "target": 159
+    "source": 80,
+    "symbol": "FLOAT",
+    "target": 12
   },
   {
-    "state": 159,
-    "symbol": ";",
-    "target": 122
-  },
-  {
-    "state": 159,
-    "symbol": "Block",
-    "target": 123
-  },
-  {
-    "state": 159,
+    "source": 80,
     "symbol": "ID",
-    "target": 124
+    "target": 14
   },
   {
-    "state": 159,
+    "source": 80,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 80,
+    "symbol": "Item",
+    "target": 143
+  },
+  {
+    "source": 80,
     "symbol": "Matched",
-    "target": 160
+    "target": 144
   },
   {
-    "state": 159,
+    "source": 80,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 80,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 80,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 80,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 80,
     "symbol": "Simple",
-    "target": 126
+    "target": 145
   },
   {
-    "state": 159,
+    "source": 80,
+    "symbol": "Stmt",
+    "target": 146
+  },
+  {
+    "source": 80,
+    "symbol": "Type",
+    "target": 147
+  },
+  {
+    "source": 80,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 80,
     "symbol": "Unmatched",
+    "target": 148
+  },
+  {
+    "source": 80,
+    "symbol": "char",
     "target": 149
   },
   {
-    "state": 159,
+    "source": 80,
+    "symbol": "float",
+    "target": 150
+  },
+  {
+    "source": 80,
     "symbol": "if",
-    "target": 128
+    "target": 151
   },
   {
-    "state": 159,
+    "source": 80,
+    "symbol": "int",
+    "target": 152
+  },
+  {
+    "source": 80,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 80,
     "symbol": "return",
-    "target": 129
+    "target": 153
   },
   {
-    "state": 159,
+    "source": 80,
     "symbol": "while",
-    "target": 130
+    "target": 154
   },
   {
-    "state": 159,
+    "source": 80,
     "symbol": "{",
-    "target": 131
+    "target": 155
+  },
+  {
+    "source": 80,
+    "symbol": "}",
+    "target": 156
+  },
+  {
+    "source": 81,
+    "symbol": "(",
+    "target": 91
+  },
+  {
+    "source": 83,
+    "symbol": ")",
+    "target": 157
+  },
+  {
+    "source": 86,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 86,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 86,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 86,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 86,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 86,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 86,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 86,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 86,
+    "symbol": "Mul",
+    "target": 158
+  },
+  {
+    "source": 86,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 86,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 86,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 86,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 87,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 87,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 87,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 87,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 87,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 87,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 87,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 87,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 87,
+    "symbol": "Mul",
+    "target": 159
+  },
+  {
+    "source": 87,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 87,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 87,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 87,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 88,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 88,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 88,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 88,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 88,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 88,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 88,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 88,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 88,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 88,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 88,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 88,
+    "symbol": "Relation",
+    "target": 160
+  },
+  {
+    "source": 88,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 88,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 88,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 89,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 89,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 89,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 89,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 89,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 89,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 89,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 89,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 89,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 89,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 89,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 89,
+    "symbol": "Relation",
+    "target": 161
+  },
+  {
+    "source": 89,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 89,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 89,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 91,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 91,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 91,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 91,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 91,
+    "symbol": "Add",
+    "target": 109
+  },
+  {
+    "source": 91,
+    "symbol": "Args",
+    "target": 110
+  },
+  {
+    "source": 91,
+    "symbol": "ArgsOpt",
+    "target": 162
+  },
+  {
+    "source": 91,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 91,
+    "symbol": "Equality",
+    "target": 113
+  },
+  {
+    "source": 91,
+    "symbol": "Expr",
+    "target": 114
+  },
+  {
+    "source": 91,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 91,
+    "symbol": "ID",
+    "target": 116
+  },
+  {
+    "source": 91,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 91,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 91,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 91,
+    "symbol": "Relation",
+    "target": 120
+  },
+  {
+    "source": 91,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 91,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 91,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 92,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 92,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 92,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 92,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 92,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 92,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 92,
+    "symbol": "Equality",
+    "target": 45
+  },
+  {
+    "source": 92,
+    "symbol": "Expr",
+    "target": 163
+  },
+  {
+    "source": 92,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 92,
+    "symbol": "ID",
+    "target": 48
+  },
+  {
+    "source": 92,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 92,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 92,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 92,
+    "symbol": "Relation",
+    "target": 52
+  },
+  {
+    "source": 92,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 92,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 92,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 93,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 93,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 93,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 93,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 93,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 93,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 93,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 93,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 93,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 93,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 93,
+    "symbol": "Unary",
+    "target": 164
+  },
+  {
+    "source": 93,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 94,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 94,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 94,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 94,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 94,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 94,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 94,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 94,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 94,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 94,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 94,
+    "symbol": "Unary",
+    "target": 165
+  },
+  {
+    "source": 94,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 95,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 95,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 95,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 95,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 95,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 95,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 95,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 95,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 95,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 95,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 95,
+    "symbol": "Unary",
+    "target": 166
+  },
+  {
+    "source": 95,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 96,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 96,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 96,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 96,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 96,
+    "symbol": "Add",
+    "target": 167
+  },
+  {
+    "source": 96,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 96,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 96,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 96,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 96,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 96,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 96,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 96,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 96,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 97,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 97,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 97,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 97,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 97,
+    "symbol": "Add",
+    "target": 168
+  },
+  {
+    "source": 97,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 97,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 97,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 97,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 97,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 97,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 97,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 97,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 97,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 98,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 98,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 98,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 98,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 98,
+    "symbol": "Add",
+    "target": 169
+  },
+  {
+    "source": 98,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 98,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 98,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 98,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 98,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 98,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 98,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 98,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 98,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 99,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 99,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 99,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 99,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 99,
+    "symbol": "Add",
+    "target": 170
+  },
+  {
+    "source": 99,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 99,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 99,
+    "symbol": "ID",
+    "target": 81
+  },
+  {
+    "source": 99,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 99,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 99,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 99,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 99,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 99,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 100,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 100,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 100,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 100,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 100,
+    "symbol": "Add",
+    "target": 109
+  },
+  {
+    "source": 100,
+    "symbol": "Args",
+    "target": 110
+  },
+  {
+    "source": 100,
+    "symbol": "ArgsOpt",
+    "target": 171
+  },
+  {
+    "source": 100,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 100,
+    "symbol": "Equality",
+    "target": 113
+  },
+  {
+    "source": 100,
+    "symbol": "Expr",
+    "target": 114
+  },
+  {
+    "source": 100,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 100,
+    "symbol": "ID",
+    "target": 116
+  },
+  {
+    "source": 100,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 100,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 100,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 100,
+    "symbol": "Relation",
+    "target": 120
+  },
+  {
+    "source": 100,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 100,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 100,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 101,
+    "symbol": "%",
+    "target": 65
+  },
+  {
+    "source": 101,
+    "symbol": "*",
+    "target": 66
+  },
+  {
+    "source": 101,
+    "symbol": "/",
+    "target": 67
+  },
+  {
+    "source": 102,
+    "symbol": "%",
+    "target": 65
+  },
+  {
+    "source": 102,
+    "symbol": "*",
+    "target": 66
+  },
+  {
+    "source": 102,
+    "symbol": "/",
+    "target": 67
+  },
+  {
+    "source": 103,
+    "symbol": "<",
+    "target": 68
+  },
+  {
+    "source": 103,
+    "symbol": "<=",
+    "target": 69
+  },
+  {
+    "source": 103,
+    "symbol": ">",
+    "target": 70
+  },
+  {
+    "source": 103,
+    "symbol": ">=",
+    "target": 71
+  },
+  {
+    "source": 104,
+    "symbol": "<",
+    "target": 68
+  },
+  {
+    "source": 104,
+    "symbol": "<=",
+    "target": 69
+  },
+  {
+    "source": 104,
+    "symbol": ">",
+    "target": 70
+  },
+  {
+    "source": 104,
+    "symbol": ">=",
+    "target": 71
+  },
+  {
+    "source": 105,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 105,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 105,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 105,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 105,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 105,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 105,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 105,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 105,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 105,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 105,
+    "symbol": "Unary",
+    "target": 173
+  },
+  {
+    "source": 105,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 106,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 106,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 106,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 106,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 106,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 106,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 106,
+    "symbol": "Equality",
+    "target": 45
+  },
+  {
+    "source": 106,
+    "symbol": "Expr",
+    "target": 174
+  },
+  {
+    "source": 106,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 106,
+    "symbol": "ID",
+    "target": 48
+  },
+  {
+    "source": 106,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 106,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 106,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 106,
+    "symbol": "Relation",
+    "target": 52
+  },
+  {
+    "source": 106,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 106,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 106,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 107,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 107,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 107,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 107,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 107,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 107,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 107,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 107,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 107,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 107,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 107,
+    "symbol": "Unary",
+    "target": 175
+  },
+  {
+    "source": 107,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 108,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 108,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 108,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 108,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 108,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 108,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 108,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 108,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 108,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 108,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 108,
+    "symbol": "Unary",
+    "target": 176
+  },
+  {
+    "source": 108,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 109,
+    "symbol": "+",
+    "target": 177
+  },
+  {
+    "source": 109,
+    "symbol": "-",
+    "target": 178
+  },
+  {
+    "source": 110,
+    "symbol": ",",
+    "target": 179
+  },
+  {
+    "source": 111,
+    "symbol": ")",
+    "target": 180
+  },
+  {
+    "source": 113,
+    "symbol": "!=",
+    "target": 181
+  },
+  {
+    "source": 113,
+    "symbol": "==",
+    "target": 182
+  },
+  {
+    "source": 116,
+    "symbol": "(",
+    "target": 183
+  },
+  {
+    "source": 116,
+    "symbol": "=",
+    "target": 184
+  },
+  {
+    "source": 118,
+    "symbol": "%",
+    "target": 185
+  },
+  {
+    "source": 118,
+    "symbol": "*",
+    "target": 186
+  },
+  {
+    "source": 118,
+    "symbol": "/",
+    "target": 187
+  },
+  {
+    "source": 120,
+    "symbol": "<",
+    "target": 188
+  },
+  {
+    "source": 120,
+    "symbol": "<=",
+    "target": 189
+  },
+  {
+    "source": 120,
+    "symbol": ">",
+    "target": 190
+  },
+  {
+    "source": 120,
+    "symbol": ">=",
+    "target": 191
+  },
+  {
+    "source": 123,
+    "symbol": "(",
+    "target": 192
+  },
+  {
+    "source": 128,
+    "symbol": "+",
+    "target": 58
+  },
+  {
+    "source": 128,
+    "symbol": "-",
+    "target": 59
+  },
+  {
+    "source": 129,
+    "symbol": "+",
+    "target": 58
+  },
+  {
+    "source": 129,
+    "symbol": "-",
+    "target": 59
+  },
+  {
+    "source": 130,
+    "symbol": "+",
+    "target": 58
+  },
+  {
+    "source": 130,
+    "symbol": "-",
+    "target": 59
+  },
+  {
+    "source": 131,
+    "symbol": "+",
+    "target": 58
+  },
+  {
+    "source": 131,
+    "symbol": "-",
+    "target": 59
+  },
+  {
+    "source": 132,
+    "symbol": "Param",
+    "target": 193
+  },
+  {
+    "source": 132,
+    "symbol": "Params",
+    "target": 194
+  },
+  {
+    "source": 132,
+    "symbol": "ParamsOpt",
+    "target": 195
+  },
+  {
+    "source": 132,
+    "symbol": "Type",
+    "target": 196
+  },
+  {
+    "source": 132,
+    "symbol": "char",
+    "target": 149
+  },
+  {
+    "source": 132,
+    "symbol": "float",
+    "target": 150
+  },
+  {
+    "source": 132,
+    "symbol": "int",
+    "target": 152
+  },
+  {
+    "source": 133,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 133,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 133,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 133,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 133,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 133,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 133,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 133,
+    "symbol": "Expr",
+    "target": 197
+  },
+  {
+    "source": 133,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 133,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 133,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 133,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 133,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 133,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 133,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 133,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 133,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 134,
+    "symbol": ";",
+    "target": 198
+  },
+  {
+    "source": 135,
+    "symbol": ")",
+    "target": 199
+  },
+  {
+    "source": 136,
+    "symbol": ")",
+    "target": 200
+  },
+  {
+    "source": 138,
+    "symbol": ")",
+    "target": 201
+  },
+  {
+    "source": 142,
+    "symbol": ";",
+    "target": 202
+  },
+  {
+    "source": 147,
+    "symbol": "ID",
+    "target": 203
+  },
+  {
+    "source": 151,
+    "symbol": "(",
+    "target": 204
+  },
+  {
+    "source": 153,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 153,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 153,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 153,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 153,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 153,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 153,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 153,
+    "symbol": "Expr",
+    "target": 205
+  },
+  {
+    "source": 153,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 153,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 153,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 153,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 153,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 153,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 153,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 153,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 153,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 154,
+    "symbol": "(",
+    "target": 206
+  },
+  {
+    "source": 155,
+    "symbol": "Items",
+    "target": 207
+  },
+  {
+    "source": 158,
+    "symbol": "%",
+    "target": 93
+  },
+  {
+    "source": 158,
+    "symbol": "*",
+    "target": 94
+  },
+  {
+    "source": 158,
+    "symbol": "/",
+    "target": 95
+  },
+  {
+    "source": 159,
+    "symbol": "%",
+    "target": 93
+  },
+  {
+    "source": 159,
+    "symbol": "*",
+    "target": 94
+  },
+  {
+    "source": 159,
+    "symbol": "/",
+    "target": 95
+  },
+  {
+    "source": 160,
+    "symbol": "<",
+    "target": 96
+  },
+  {
+    "source": 160,
+    "symbol": "<=",
+    "target": 97
+  },
+  {
+    "source": 160,
+    "symbol": ">",
+    "target": 98
+  },
+  {
+    "source": 160,
+    "symbol": ">=",
+    "target": 99
+  },
+  {
+    "source": 161,
+    "symbol": "<",
+    "target": 96
+  },
+  {
+    "source": 161,
+    "symbol": "<=",
+    "target": 97
+  },
+  {
+    "source": 161,
+    "symbol": ">",
+    "target": 98
+  },
+  {
+    "source": 161,
+    "symbol": ">=",
+    "target": 99
+  },
+  {
+    "source": 162,
+    "symbol": ")",
+    "target": 208
+  },
+  {
+    "source": 167,
+    "symbol": "+",
+    "target": 86
+  },
+  {
+    "source": 167,
+    "symbol": "-",
+    "target": 87
+  },
+  {
+    "source": 168,
+    "symbol": "+",
+    "target": 86
+  },
+  {
+    "source": 168,
+    "symbol": "-",
+    "target": 87
+  },
+  {
+    "source": 169,
+    "symbol": "+",
+    "target": 86
+  },
+  {
+    "source": 169,
+    "symbol": "-",
+    "target": 87
+  },
+  {
+    "source": 170,
+    "symbol": "+",
+    "target": 86
+  },
+  {
+    "source": 170,
+    "symbol": "-",
+    "target": 87
+  },
+  {
+    "source": 171,
+    "symbol": ")",
+    "target": 209
+  },
+  {
+    "source": 172,
+    "symbol": "(",
+    "target": 183
+  },
+  {
+    "source": 174,
+    "symbol": ")",
+    "target": 210
+  },
+  {
+    "source": 177,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 177,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 177,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 177,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 177,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 177,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 177,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 177,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 177,
+    "symbol": "Mul",
+    "target": 211
+  },
+  {
+    "source": 177,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 177,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 177,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 177,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 178,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 178,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 178,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 178,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 178,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 178,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 178,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 178,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 178,
+    "symbol": "Mul",
+    "target": 212
+  },
+  {
+    "source": 178,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 178,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 178,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 178,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 179,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 179,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 179,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 179,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 179,
+    "symbol": "Add",
+    "target": 109
+  },
+  {
+    "source": 179,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 179,
+    "symbol": "Equality",
+    "target": 113
+  },
+  {
+    "source": 179,
+    "symbol": "Expr",
+    "target": 213
+  },
+  {
+    "source": 179,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 179,
+    "symbol": "ID",
+    "target": 116
+  },
+  {
+    "source": 179,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 179,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 179,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 179,
+    "symbol": "Relation",
+    "target": 120
+  },
+  {
+    "source": 179,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 179,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 179,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 181,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 181,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 181,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 181,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 181,
+    "symbol": "Add",
+    "target": 109
+  },
+  {
+    "source": 181,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 181,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 181,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 181,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 181,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 181,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 181,
+    "symbol": "Relation",
+    "target": 214
+  },
+  {
+    "source": 181,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 181,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 181,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 182,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 182,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 182,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 182,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 182,
+    "symbol": "Add",
+    "target": 109
+  },
+  {
+    "source": 182,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 182,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 182,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 182,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 182,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 182,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 182,
+    "symbol": "Relation",
+    "target": 215
+  },
+  {
+    "source": 182,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 182,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 182,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 183,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 183,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 183,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 183,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 183,
+    "symbol": "Add",
+    "target": 109
+  },
+  {
+    "source": 183,
+    "symbol": "Args",
+    "target": 110
+  },
+  {
+    "source": 183,
+    "symbol": "ArgsOpt",
+    "target": 216
+  },
+  {
+    "source": 183,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 183,
+    "symbol": "Equality",
+    "target": 113
+  },
+  {
+    "source": 183,
+    "symbol": "Expr",
+    "target": 114
+  },
+  {
+    "source": 183,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 183,
+    "symbol": "ID",
+    "target": 116
+  },
+  {
+    "source": 183,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 183,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 183,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 183,
+    "symbol": "Relation",
+    "target": 120
+  },
+  {
+    "source": 183,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 183,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 183,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 184,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 184,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 184,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 184,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 184,
+    "symbol": "Add",
+    "target": 109
+  },
+  {
+    "source": 184,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 184,
+    "symbol": "Equality",
+    "target": 113
+  },
+  {
+    "source": 184,
+    "symbol": "Expr",
+    "target": 217
+  },
+  {
+    "source": 184,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 184,
+    "symbol": "ID",
+    "target": 116
+  },
+  {
+    "source": 184,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 184,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 184,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 184,
+    "symbol": "Relation",
+    "target": 120
+  },
+  {
+    "source": 184,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 184,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 184,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 185,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 185,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 185,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 185,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 185,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 185,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 185,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 185,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 185,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 185,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 185,
+    "symbol": "Unary",
+    "target": 218
+  },
+  {
+    "source": 185,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 186,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 186,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 186,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 186,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 186,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 186,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 186,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 186,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 186,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 186,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 186,
+    "symbol": "Unary",
+    "target": 219
+  },
+  {
+    "source": 186,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 187,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 187,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 187,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 187,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 187,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 187,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 187,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 187,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 187,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 187,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 187,
+    "symbol": "Unary",
+    "target": 220
+  },
+  {
+    "source": 187,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 188,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 188,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 188,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 188,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 188,
+    "symbol": "Add",
+    "target": 221
+  },
+  {
+    "source": 188,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 188,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 188,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 188,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 188,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 188,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 188,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 188,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 188,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 189,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 189,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 189,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 189,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 189,
+    "symbol": "Add",
+    "target": 222
+  },
+  {
+    "source": 189,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 189,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 189,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 189,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 189,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 189,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 189,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 189,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 189,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 190,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 190,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 190,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 190,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 190,
+    "symbol": "Add",
+    "target": 223
+  },
+  {
+    "source": 190,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 190,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 190,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 190,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 190,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 190,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 190,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 190,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 190,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 191,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 191,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 191,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 191,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 191,
+    "symbol": "Add",
+    "target": 224
+  },
+  {
+    "source": 191,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 191,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 191,
+    "symbol": "ID",
+    "target": 172
+  },
+  {
+    "source": 191,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 191,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 191,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 191,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 191,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 191,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 192,
+    "symbol": "!",
+    "target": 105
+  },
+  {
+    "source": 192,
+    "symbol": "(",
+    "target": 106
+  },
+  {
+    "source": 192,
+    "symbol": "+",
+    "target": 107
+  },
+  {
+    "source": 192,
+    "symbol": "-",
+    "target": 108
+  },
+  {
+    "source": 192,
+    "symbol": "Add",
+    "target": 109
+  },
+  {
+    "source": 192,
+    "symbol": "Args",
+    "target": 110
+  },
+  {
+    "source": 192,
+    "symbol": "ArgsOpt",
+    "target": 225
+  },
+  {
+    "source": 192,
+    "symbol": "CHAR",
+    "target": 112
+  },
+  {
+    "source": 192,
+    "symbol": "Equality",
+    "target": 113
+  },
+  {
+    "source": 192,
+    "symbol": "Expr",
+    "target": 114
+  },
+  {
+    "source": 192,
+    "symbol": "FLOAT",
+    "target": 115
+  },
+  {
+    "source": 192,
+    "symbol": "ID",
+    "target": 116
+  },
+  {
+    "source": 192,
+    "symbol": "INT",
+    "target": 117
+  },
+  {
+    "source": 192,
+    "symbol": "Mul",
+    "target": 118
+  },
+  {
+    "source": 192,
+    "symbol": "Primary",
+    "target": 119
+  },
+  {
+    "source": 192,
+    "symbol": "Relation",
+    "target": 120
+  },
+  {
+    "source": 192,
+    "symbol": "STRING",
+    "target": 121
+  },
+  {
+    "source": 192,
+    "symbol": "Unary",
+    "target": 122
+  },
+  {
+    "source": 192,
+    "symbol": "main",
+    "target": 123
+  },
+  {
+    "source": 194,
+    "symbol": ",",
+    "target": 226
+  },
+  {
+    "source": 195,
+    "symbol": ")",
+    "target": 227
+  },
+  {
+    "source": 196,
+    "symbol": "ID",
+    "target": 228
+  },
+  {
+    "source": 199,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 199,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 199,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 199,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 199,
+    "symbol": ";",
+    "target": 229
+  },
+  {
+    "source": 199,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 199,
+    "symbol": "Block",
+    "target": 230
+  },
+  {
+    "source": 199,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 199,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 199,
+    "symbol": "Expr",
+    "target": 231
+  },
+  {
+    "source": 199,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 199,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 199,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 199,
+    "symbol": "Matched",
+    "target": 232
+  },
+  {
+    "source": 199,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 199,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 199,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 199,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 199,
+    "symbol": "Simple",
+    "target": 233
+  },
+  {
+    "source": 199,
+    "symbol": "Stmt",
+    "target": 234
+  },
+  {
+    "source": 199,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 199,
+    "symbol": "Unmatched",
+    "target": 28
+  },
+  {
+    "source": 199,
+    "symbol": "if",
+    "target": 235
+  },
+  {
+    "source": 199,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 199,
+    "symbol": "return",
+    "target": 236
+  },
+  {
+    "source": 199,
+    "symbol": "while",
+    "target": 237
+  },
+  {
+    "source": 199,
+    "symbol": "{",
+    "target": 238
+  },
+  {
+    "source": 201,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 201,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 201,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 201,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 201,
+    "symbol": ";",
+    "target": 5
+  },
+  {
+    "source": 201,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 201,
+    "symbol": "Block",
+    "target": 7
+  },
+  {
+    "source": 201,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 201,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 201,
+    "symbol": "Expr",
+    "target": 11
+  },
+  {
+    "source": 201,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 201,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 201,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 201,
+    "symbol": "Matched",
+    "target": 239
+  },
+  {
+    "source": 201,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 201,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 201,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 201,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 201,
+    "symbol": "Simple",
+    "target": 22
+  },
+  {
+    "source": 201,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 201,
+    "symbol": "Unmatched",
+    "target": 240
+  },
+  {
+    "source": 201,
+    "symbol": "if",
+    "target": 31
+  },
+  {
+    "source": 201,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 201,
+    "symbol": "return",
+    "target": 34
+  },
+  {
+    "source": 201,
+    "symbol": "while",
+    "target": 35
+  },
+  {
+    "source": 201,
+    "symbol": "{",
+    "target": 36
+  },
+  {
+    "source": 203,
+    "symbol": "=",
+    "target": 133
+  },
+  {
+    "source": 203,
+    "symbol": "Init",
+    "target": 241
+  },
+  {
+    "source": 204,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 204,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 204,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 204,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 204,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 204,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 204,
+    "symbol": "Equality",
+    "target": 45
+  },
+  {
+    "source": 204,
+    "symbol": "Expr",
+    "target": 242
+  },
+  {
+    "source": 204,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 204,
+    "symbol": "ID",
+    "target": 48
+  },
+  {
+    "source": 204,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 204,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 204,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 204,
+    "symbol": "Relation",
+    "target": 52
+  },
+  {
+    "source": 204,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 204,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 204,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 205,
+    "symbol": ";",
+    "target": 243
+  },
+  {
+    "source": 206,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 206,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 206,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 206,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 206,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 206,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 206,
+    "symbol": "Equality",
+    "target": 45
+  },
+  {
+    "source": 206,
+    "symbol": "Expr",
+    "target": 244
+  },
+  {
+    "source": 206,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 206,
+    "symbol": "ID",
+    "target": 48
+  },
+  {
+    "source": 206,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 206,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 206,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 206,
+    "symbol": "Relation",
+    "target": 52
+  },
+  {
+    "source": 206,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 206,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 206,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 207,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 207,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 207,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 207,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 207,
+    "symbol": ";",
+    "target": 139
+  },
+  {
+    "source": 207,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 207,
+    "symbol": "Block",
+    "target": 140
+  },
+  {
+    "source": 207,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 207,
+    "symbol": "Decl",
+    "target": 141
+  },
+  {
+    "source": 207,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 207,
+    "symbol": "Expr",
+    "target": 142
+  },
+  {
+    "source": 207,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 207,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 207,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 207,
+    "symbol": "Item",
+    "target": 143
+  },
+  {
+    "source": 207,
+    "symbol": "Matched",
+    "target": 144
+  },
+  {
+    "source": 207,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 207,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 207,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 207,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 207,
+    "symbol": "Simple",
+    "target": 145
+  },
+  {
+    "source": 207,
+    "symbol": "Stmt",
+    "target": 146
+  },
+  {
+    "source": 207,
+    "symbol": "Type",
+    "target": 147
+  },
+  {
+    "source": 207,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 207,
+    "symbol": "Unmatched",
+    "target": 148
+  },
+  {
+    "source": 207,
+    "symbol": "char",
+    "target": 149
+  },
+  {
+    "source": 207,
+    "symbol": "float",
+    "target": 150
+  },
+  {
+    "source": 207,
+    "symbol": "if",
+    "target": 151
+  },
+  {
+    "source": 207,
+    "symbol": "int",
+    "target": 152
+  },
+  {
+    "source": 207,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 207,
+    "symbol": "return",
+    "target": 153
+  },
+  {
+    "source": 207,
+    "symbol": "while",
+    "target": 154
+  },
+  {
+    "source": 207,
+    "symbol": "{",
+    "target": 155
+  },
+  {
+    "source": 207,
+    "symbol": "}",
+    "target": 245
+  },
+  {
+    "source": 211,
+    "symbol": "%",
+    "target": 185
+  },
+  {
+    "source": 211,
+    "symbol": "*",
+    "target": 186
+  },
+  {
+    "source": 211,
+    "symbol": "/",
+    "target": 187
+  },
+  {
+    "source": 212,
+    "symbol": "%",
+    "target": 185
+  },
+  {
+    "source": 212,
+    "symbol": "*",
+    "target": 186
+  },
+  {
+    "source": 212,
+    "symbol": "/",
+    "target": 187
+  },
+  {
+    "source": 214,
+    "symbol": "<",
+    "target": 188
+  },
+  {
+    "source": 214,
+    "symbol": "<=",
+    "target": 189
+  },
+  {
+    "source": 214,
+    "symbol": ">",
+    "target": 190
+  },
+  {
+    "source": 214,
+    "symbol": ">=",
+    "target": 191
+  },
+  {
+    "source": 215,
+    "symbol": "<",
+    "target": 188
+  },
+  {
+    "source": 215,
+    "symbol": "<=",
+    "target": 189
+  },
+  {
+    "source": 215,
+    "symbol": ">",
+    "target": 190
+  },
+  {
+    "source": 215,
+    "symbol": ">=",
+    "target": 191
+  },
+  {
+    "source": 216,
+    "symbol": ")",
+    "target": 246
+  },
+  {
+    "source": 221,
+    "symbol": "+",
+    "target": 177
+  },
+  {
+    "source": 221,
+    "symbol": "-",
+    "target": 178
+  },
+  {
+    "source": 222,
+    "symbol": "+",
+    "target": 177
+  },
+  {
+    "source": 222,
+    "symbol": "-",
+    "target": 178
+  },
+  {
+    "source": 223,
+    "symbol": "+",
+    "target": 177
+  },
+  {
+    "source": 223,
+    "symbol": "-",
+    "target": 178
+  },
+  {
+    "source": 224,
+    "symbol": "+",
+    "target": 177
+  },
+  {
+    "source": 224,
+    "symbol": "-",
+    "target": 178
+  },
+  {
+    "source": 225,
+    "symbol": ")",
+    "target": 247
+  },
+  {
+    "source": 226,
+    "symbol": "Param",
+    "target": 248
+  },
+  {
+    "source": 226,
+    "symbol": "Type",
+    "target": 196
+  },
+  {
+    "source": 226,
+    "symbol": "char",
+    "target": 149
+  },
+  {
+    "source": 226,
+    "symbol": "float",
+    "target": 150
+  },
+  {
+    "source": 226,
+    "symbol": "int",
+    "target": 152
+  },
+  {
+    "source": 227,
+    "symbol": "Block",
+    "target": 249
+  },
+  {
+    "source": 227,
+    "symbol": "{",
+    "target": 36
+  },
+  {
+    "source": 231,
+    "symbol": ";",
+    "target": 250
+  },
+  {
+    "source": 232,
+    "symbol": "else",
+    "target": 251
+  },
+  {
+    "source": 235,
+    "symbol": "(",
+    "target": 252
+  },
+  {
+    "source": 236,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 236,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 236,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 236,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 236,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 236,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 236,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 236,
+    "symbol": "Expr",
+    "target": 253
+  },
+  {
+    "source": 236,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 236,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 236,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 236,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 236,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 236,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 236,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 236,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 236,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 237,
+    "symbol": "(",
+    "target": 254
+  },
+  {
+    "source": 238,
+    "symbol": "Items",
+    "target": 255
+  },
+  {
+    "source": 241,
+    "symbol": ";",
+    "target": 256
+  },
+  {
+    "source": 242,
+    "symbol": ")",
+    "target": 257
+  },
+  {
+    "source": 244,
+    "symbol": ")",
+    "target": 258
+  },
+  {
+    "source": 251,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 251,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 251,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 251,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 251,
+    "symbol": ";",
+    "target": 5
+  },
+  {
+    "source": 251,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 251,
+    "symbol": "Block",
+    "target": 7
+  },
+  {
+    "source": 251,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 251,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 251,
+    "symbol": "Expr",
+    "target": 11
+  },
+  {
+    "source": 251,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 251,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 251,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 251,
+    "symbol": "Matched",
+    "target": 259
+  },
+  {
+    "source": 251,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 251,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 251,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 251,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 251,
+    "symbol": "Simple",
+    "target": 22
+  },
+  {
+    "source": 251,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 251,
+    "symbol": "Unmatched",
+    "target": 260
+  },
+  {
+    "source": 251,
+    "symbol": "if",
+    "target": 31
+  },
+  {
+    "source": 251,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 251,
+    "symbol": "return",
+    "target": 34
+  },
+  {
+    "source": 251,
+    "symbol": "while",
+    "target": 35
+  },
+  {
+    "source": 251,
+    "symbol": "{",
+    "target": 36
+  },
+  {
+    "source": 252,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 252,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 252,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 252,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 252,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 252,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 252,
+    "symbol": "Equality",
+    "target": 45
+  },
+  {
+    "source": 252,
+    "symbol": "Expr",
+    "target": 261
+  },
+  {
+    "source": 252,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 252,
+    "symbol": "ID",
+    "target": 48
+  },
+  {
+    "source": 252,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 252,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 252,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 252,
+    "symbol": "Relation",
+    "target": 52
+  },
+  {
+    "source": 252,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 252,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 252,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 253,
+    "symbol": ";",
+    "target": 262
+  },
+  {
+    "source": 254,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 254,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 254,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 254,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 254,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 254,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 254,
+    "symbol": "Equality",
+    "target": 45
+  },
+  {
+    "source": 254,
+    "symbol": "Expr",
+    "target": 263
+  },
+  {
+    "source": 254,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 254,
+    "symbol": "ID",
+    "target": 48
+  },
+  {
+    "source": 254,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 254,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 254,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 254,
+    "symbol": "Relation",
+    "target": 52
+  },
+  {
+    "source": 254,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 254,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 254,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 255,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 255,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 255,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 255,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 255,
+    "symbol": ";",
+    "target": 139
+  },
+  {
+    "source": 255,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 255,
+    "symbol": "Block",
+    "target": 140
+  },
+  {
+    "source": 255,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 255,
+    "symbol": "Decl",
+    "target": 141
+  },
+  {
+    "source": 255,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 255,
+    "symbol": "Expr",
+    "target": 142
+  },
+  {
+    "source": 255,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 255,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 255,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 255,
+    "symbol": "Item",
+    "target": 143
+  },
+  {
+    "source": 255,
+    "symbol": "Matched",
+    "target": 144
+  },
+  {
+    "source": 255,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 255,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 255,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 255,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 255,
+    "symbol": "Simple",
+    "target": 145
+  },
+  {
+    "source": 255,
+    "symbol": "Stmt",
+    "target": 146
+  },
+  {
+    "source": 255,
+    "symbol": "Type",
+    "target": 147
+  },
+  {
+    "source": 255,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 255,
+    "symbol": "Unmatched",
+    "target": 148
+  },
+  {
+    "source": 255,
+    "symbol": "char",
+    "target": 149
+  },
+  {
+    "source": 255,
+    "symbol": "float",
+    "target": 150
+  },
+  {
+    "source": 255,
+    "symbol": "if",
+    "target": 151
+  },
+  {
+    "source": 255,
+    "symbol": "int",
+    "target": 152
+  },
+  {
+    "source": 255,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 255,
+    "symbol": "return",
+    "target": 153
+  },
+  {
+    "source": 255,
+    "symbol": "while",
+    "target": 154
+  },
+  {
+    "source": 255,
+    "symbol": "{",
+    "target": 155
+  },
+  {
+    "source": 255,
+    "symbol": "}",
+    "target": 264
+  },
+  {
+    "source": 257,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 257,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 257,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 257,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 257,
+    "symbol": ";",
+    "target": 265
+  },
+  {
+    "source": 257,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 257,
+    "symbol": "Block",
+    "target": 266
+  },
+  {
+    "source": 257,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 257,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 257,
+    "symbol": "Expr",
+    "target": 267
+  },
+  {
+    "source": 257,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 257,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 257,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 257,
+    "symbol": "Matched",
+    "target": 268
+  },
+  {
+    "source": 257,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 257,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 257,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 257,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 257,
+    "symbol": "Simple",
+    "target": 269
+  },
+  {
+    "source": 257,
+    "symbol": "Stmt",
+    "target": 270
+  },
+  {
+    "source": 257,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 257,
+    "symbol": "Unmatched",
+    "target": 148
+  },
+  {
+    "source": 257,
+    "symbol": "if",
+    "target": 271
+  },
+  {
+    "source": 257,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 257,
+    "symbol": "return",
+    "target": 272
+  },
+  {
+    "source": 257,
+    "symbol": "while",
+    "target": 273
+  },
+  {
+    "source": 257,
+    "symbol": "{",
+    "target": 274
+  },
+  {
+    "source": 258,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 258,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 258,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 258,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 258,
+    "symbol": ";",
+    "target": 139
+  },
+  {
+    "source": 258,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 258,
+    "symbol": "Block",
+    "target": 140
+  },
+  {
+    "source": 258,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 258,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 258,
+    "symbol": "Expr",
+    "target": 142
+  },
+  {
+    "source": 258,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 258,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 258,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 258,
+    "symbol": "Matched",
+    "target": 275
+  },
+  {
+    "source": 258,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 258,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 258,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 258,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 258,
+    "symbol": "Simple",
+    "target": 145
+  },
+  {
+    "source": 258,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 258,
+    "symbol": "Unmatched",
+    "target": 276
+  },
+  {
+    "source": 258,
+    "symbol": "if",
+    "target": 151
+  },
+  {
+    "source": 258,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 258,
+    "symbol": "return",
+    "target": 153
+  },
+  {
+    "source": 258,
+    "symbol": "while",
+    "target": 154
+  },
+  {
+    "source": 258,
+    "symbol": "{",
+    "target": 155
+  },
+  {
+    "source": 261,
+    "symbol": ")",
+    "target": 277
+  },
+  {
+    "source": 263,
+    "symbol": ")",
+    "target": 278
+  },
+  {
+    "source": 267,
+    "symbol": ";",
+    "target": 279
+  },
+  {
+    "source": 268,
+    "symbol": "else",
+    "target": 280
+  },
+  {
+    "source": 271,
+    "symbol": "(",
+    "target": 281
+  },
+  {
+    "source": 272,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 272,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 272,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 272,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 272,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 272,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 272,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 272,
+    "symbol": "Expr",
+    "target": 282
+  },
+  {
+    "source": 272,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 272,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 272,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 272,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 272,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 272,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 272,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 272,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 272,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 273,
+    "symbol": "(",
+    "target": 283
+  },
+  {
+    "source": 274,
+    "symbol": "Items",
+    "target": 284
+  },
+  {
+    "source": 277,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 277,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 277,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 277,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 277,
+    "symbol": ";",
+    "target": 229
+  },
+  {
+    "source": 277,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 277,
+    "symbol": "Block",
+    "target": 230
+  },
+  {
+    "source": 277,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 277,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 277,
+    "symbol": "Expr",
+    "target": 231
+  },
+  {
+    "source": 277,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 277,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 277,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 277,
+    "symbol": "Matched",
+    "target": 285
+  },
+  {
+    "source": 277,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 277,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 277,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 277,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 277,
+    "symbol": "Simple",
+    "target": 233
+  },
+  {
+    "source": 277,
+    "symbol": "Stmt",
+    "target": 234
+  },
+  {
+    "source": 277,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 277,
+    "symbol": "Unmatched",
+    "target": 28
+  },
+  {
+    "source": 277,
+    "symbol": "if",
+    "target": 235
+  },
+  {
+    "source": 277,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 277,
+    "symbol": "return",
+    "target": 236
+  },
+  {
+    "source": 277,
+    "symbol": "while",
+    "target": 237
+  },
+  {
+    "source": 277,
+    "symbol": "{",
+    "target": 238
+  },
+  {
+    "source": 278,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 278,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 278,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 278,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 278,
+    "symbol": ";",
+    "target": 229
+  },
+  {
+    "source": 278,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 278,
+    "symbol": "Block",
+    "target": 230
+  },
+  {
+    "source": 278,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 278,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 278,
+    "symbol": "Expr",
+    "target": 231
+  },
+  {
+    "source": 278,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 278,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 278,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 278,
+    "symbol": "Matched",
+    "target": 286
+  },
+  {
+    "source": 278,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 278,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 278,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 278,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 278,
+    "symbol": "Simple",
+    "target": 233
+  },
+  {
+    "source": 278,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 278,
+    "symbol": "Unmatched",
+    "target": 240
+  },
+  {
+    "source": 278,
+    "symbol": "if",
+    "target": 235
+  },
+  {
+    "source": 278,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 278,
+    "symbol": "return",
+    "target": 236
+  },
+  {
+    "source": 278,
+    "symbol": "while",
+    "target": 237
+  },
+  {
+    "source": 278,
+    "symbol": "{",
+    "target": 238
+  },
+  {
+    "source": 280,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 280,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 280,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 280,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 280,
+    "symbol": ";",
+    "target": 139
+  },
+  {
+    "source": 280,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 280,
+    "symbol": "Block",
+    "target": 140
+  },
+  {
+    "source": 280,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 280,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 280,
+    "symbol": "Expr",
+    "target": 142
+  },
+  {
+    "source": 280,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 280,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 280,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 280,
+    "symbol": "Matched",
+    "target": 287
+  },
+  {
+    "source": 280,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 280,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 280,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 280,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 280,
+    "symbol": "Simple",
+    "target": 145
+  },
+  {
+    "source": 280,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 280,
+    "symbol": "Unmatched",
+    "target": 288
+  },
+  {
+    "source": 280,
+    "symbol": "if",
+    "target": 151
+  },
+  {
+    "source": 280,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 280,
+    "symbol": "return",
+    "target": 153
+  },
+  {
+    "source": 280,
+    "symbol": "while",
+    "target": 154
+  },
+  {
+    "source": 280,
+    "symbol": "{",
+    "target": 155
+  },
+  {
+    "source": 281,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 281,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 281,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 281,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 281,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 281,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 281,
+    "symbol": "Equality",
+    "target": 45
+  },
+  {
+    "source": 281,
+    "symbol": "Expr",
+    "target": 289
+  },
+  {
+    "source": 281,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 281,
+    "symbol": "ID",
+    "target": 48
+  },
+  {
+    "source": 281,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 281,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 281,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 281,
+    "symbol": "Relation",
+    "target": 52
+  },
+  {
+    "source": 281,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 281,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 281,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 282,
+    "symbol": ";",
+    "target": 290
+  },
+  {
+    "source": 283,
+    "symbol": "!",
+    "target": 39
+  },
+  {
+    "source": 283,
+    "symbol": "(",
+    "target": 40
+  },
+  {
+    "source": 283,
+    "symbol": "+",
+    "target": 41
+  },
+  {
+    "source": 283,
+    "symbol": "-",
+    "target": 42
+  },
+  {
+    "source": 283,
+    "symbol": "Add",
+    "target": 43
+  },
+  {
+    "source": 283,
+    "symbol": "CHAR",
+    "target": 44
+  },
+  {
+    "source": 283,
+    "symbol": "Equality",
+    "target": 45
+  },
+  {
+    "source": 283,
+    "symbol": "Expr",
+    "target": 291
+  },
+  {
+    "source": 283,
+    "symbol": "FLOAT",
+    "target": 47
+  },
+  {
+    "source": 283,
+    "symbol": "ID",
+    "target": 48
+  },
+  {
+    "source": 283,
+    "symbol": "INT",
+    "target": 49
+  },
+  {
+    "source": 283,
+    "symbol": "Mul",
+    "target": 50
+  },
+  {
+    "source": 283,
+    "symbol": "Primary",
+    "target": 51
+  },
+  {
+    "source": 283,
+    "symbol": "Relation",
+    "target": 52
+  },
+  {
+    "source": 283,
+    "symbol": "STRING",
+    "target": 53
+  },
+  {
+    "source": 283,
+    "symbol": "Unary",
+    "target": 54
+  },
+  {
+    "source": 283,
+    "symbol": "main",
+    "target": 55
+  },
+  {
+    "source": 284,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 284,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 284,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 284,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 284,
+    "symbol": ";",
+    "target": 139
+  },
+  {
+    "source": 284,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 284,
+    "symbol": "Block",
+    "target": 140
+  },
+  {
+    "source": 284,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 284,
+    "symbol": "Decl",
+    "target": 141
+  },
+  {
+    "source": 284,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 284,
+    "symbol": "Expr",
+    "target": 142
+  },
+  {
+    "source": 284,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 284,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 284,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 284,
+    "symbol": "Item",
+    "target": 143
+  },
+  {
+    "source": 284,
+    "symbol": "Matched",
+    "target": 144
+  },
+  {
+    "source": 284,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 284,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 284,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 284,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 284,
+    "symbol": "Simple",
+    "target": 145
+  },
+  {
+    "source": 284,
+    "symbol": "Stmt",
+    "target": 146
+  },
+  {
+    "source": 284,
+    "symbol": "Type",
+    "target": 147
+  },
+  {
+    "source": 284,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 284,
+    "symbol": "Unmatched",
+    "target": 148
+  },
+  {
+    "source": 284,
+    "symbol": "char",
+    "target": 149
+  },
+  {
+    "source": 284,
+    "symbol": "float",
+    "target": 150
+  },
+  {
+    "source": 284,
+    "symbol": "if",
+    "target": 151
+  },
+  {
+    "source": 284,
+    "symbol": "int",
+    "target": 152
+  },
+  {
+    "source": 284,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 284,
+    "symbol": "return",
+    "target": 153
+  },
+  {
+    "source": 284,
+    "symbol": "while",
+    "target": 154
+  },
+  {
+    "source": 284,
+    "symbol": "{",
+    "target": 155
+  },
+  {
+    "source": 284,
+    "symbol": "}",
+    "target": 292
+  },
+  {
+    "source": 285,
+    "symbol": "else",
+    "target": 293
+  },
+  {
+    "source": 289,
+    "symbol": ")",
+    "target": 294
+  },
+  {
+    "source": 291,
+    "symbol": ")",
+    "target": 295
+  },
+  {
+    "source": 293,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 293,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 293,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 293,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 293,
+    "symbol": ";",
+    "target": 229
+  },
+  {
+    "source": 293,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 293,
+    "symbol": "Block",
+    "target": 230
+  },
+  {
+    "source": 293,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 293,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 293,
+    "symbol": "Expr",
+    "target": 231
+  },
+  {
+    "source": 293,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 293,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 293,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 293,
+    "symbol": "Matched",
+    "target": 296
+  },
+  {
+    "source": 293,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 293,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 293,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 293,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 293,
+    "symbol": "Simple",
+    "target": 233
+  },
+  {
+    "source": 293,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 293,
+    "symbol": "Unmatched",
+    "target": 260
+  },
+  {
+    "source": 293,
+    "symbol": "if",
+    "target": 235
+  },
+  {
+    "source": 293,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 293,
+    "symbol": "return",
+    "target": 236
+  },
+  {
+    "source": 293,
+    "symbol": "while",
+    "target": 237
+  },
+  {
+    "source": 293,
+    "symbol": "{",
+    "target": 238
+  },
+  {
+    "source": 294,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 294,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 294,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 294,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 294,
+    "symbol": ";",
+    "target": 265
+  },
+  {
+    "source": 294,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 294,
+    "symbol": "Block",
+    "target": 266
+  },
+  {
+    "source": 294,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 294,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 294,
+    "symbol": "Expr",
+    "target": 267
+  },
+  {
+    "source": 294,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 294,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 294,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 294,
+    "symbol": "Matched",
+    "target": 297
+  },
+  {
+    "source": 294,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 294,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 294,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 294,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 294,
+    "symbol": "Simple",
+    "target": 269
+  },
+  {
+    "source": 294,
+    "symbol": "Stmt",
+    "target": 270
+  },
+  {
+    "source": 294,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 294,
+    "symbol": "Unmatched",
+    "target": 148
+  },
+  {
+    "source": 294,
+    "symbol": "if",
+    "target": 271
+  },
+  {
+    "source": 294,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 294,
+    "symbol": "return",
+    "target": 272
+  },
+  {
+    "source": 294,
+    "symbol": "while",
+    "target": 273
+  },
+  {
+    "source": 294,
+    "symbol": "{",
+    "target": 274
+  },
+  {
+    "source": 295,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 295,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 295,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 295,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 295,
+    "symbol": ";",
+    "target": 265
+  },
+  {
+    "source": 295,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 295,
+    "symbol": "Block",
+    "target": 266
+  },
+  {
+    "source": 295,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 295,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 295,
+    "symbol": "Expr",
+    "target": 267
+  },
+  {
+    "source": 295,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 295,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 295,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 295,
+    "symbol": "Matched",
+    "target": 298
+  },
+  {
+    "source": 295,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 295,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 295,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 295,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 295,
+    "symbol": "Simple",
+    "target": 269
+  },
+  {
+    "source": 295,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 295,
+    "symbol": "Unmatched",
+    "target": 276
+  },
+  {
+    "source": 295,
+    "symbol": "if",
+    "target": 271
+  },
+  {
+    "source": 295,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 295,
+    "symbol": "return",
+    "target": 272
+  },
+  {
+    "source": 295,
+    "symbol": "while",
+    "target": 273
+  },
+  {
+    "source": 295,
+    "symbol": "{",
+    "target": 274
+  },
+  {
+    "source": 297,
+    "symbol": "else",
+    "target": 299
+  },
+  {
+    "source": 299,
+    "symbol": "!",
+    "target": 1
+  },
+  {
+    "source": 299,
+    "symbol": "(",
+    "target": 2
+  },
+  {
+    "source": 299,
+    "symbol": "+",
+    "target": 3
+  },
+  {
+    "source": 299,
+    "symbol": "-",
+    "target": 4
+  },
+  {
+    "source": 299,
+    "symbol": ";",
+    "target": 265
+  },
+  {
+    "source": 299,
+    "symbol": "Add",
+    "target": 6
+  },
+  {
+    "source": 299,
+    "symbol": "Block",
+    "target": 266
+  },
+  {
+    "source": 299,
+    "symbol": "CHAR",
+    "target": 8
+  },
+  {
+    "source": 299,
+    "symbol": "Equality",
+    "target": 10
+  },
+  {
+    "source": 299,
+    "symbol": "Expr",
+    "target": 267
+  },
+  {
+    "source": 299,
+    "symbol": "FLOAT",
+    "target": 12
+  },
+  {
+    "source": 299,
+    "symbol": "ID",
+    "target": 14
+  },
+  {
+    "source": 299,
+    "symbol": "INT",
+    "target": 15
+  },
+  {
+    "source": 299,
+    "symbol": "Matched",
+    "target": 300
+  },
+  {
+    "source": 299,
+    "symbol": "Mul",
+    "target": 17
+  },
+  {
+    "source": 299,
+    "symbol": "Primary",
+    "target": 18
+  },
+  {
+    "source": 299,
+    "symbol": "Relation",
+    "target": 20
+  },
+  {
+    "source": 299,
+    "symbol": "STRING",
+    "target": 21
+  },
+  {
+    "source": 299,
+    "symbol": "Simple",
+    "target": 269
+  },
+  {
+    "source": 299,
+    "symbol": "Unary",
+    "target": 25
+  },
+  {
+    "source": 299,
+    "symbol": "Unmatched",
+    "target": 288
+  },
+  {
+    "source": 299,
+    "symbol": "if",
+    "target": 271
+  },
+  {
+    "source": 299,
+    "symbol": "main",
+    "target": 33
+  },
+  {
+    "source": 299,
+    "symbol": "return",
+    "target": 272
+  },
+  {
+    "source": 299,
+    "symbol": "while",
+    "target": 273
+  },
+  {
+    "source": 299,
+    "symbol": "{",
+    "target": 274
   }
 ]

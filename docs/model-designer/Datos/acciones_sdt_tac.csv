@@ -1,0 +1,72 @@
+ID,Producción,Acción
+0,Start -> Program,"Propagar Program; raíz aumentada opcional, sin código propio."
+1,Program -> Units,"Obtener Units.list. Determinar modo programa o fragmento. Aplicar los pases de registro, validación y generación descritos en 04 y 05. Emitir global_init y cuerpos separados; no insertar main alrededor del texto."
+2,Block -> { Items },Abrir ámbito según block_scope. En el bloque exterior de función compartir ámbito con sus parámetros. Visitar Items en orden; cerrar ámbito. Sin instrucciones propias.
+3,Items -> Items Item,Visitar Items₁ y después Item. Items.falls=Items₁.falls AND Item.falls; no invertir el orden de la lista recursiva.
+4,Items -> epsilon,No emitir. Items.falls=true.
+5,Item -> Decl,Visitar Decl. Item.falls=Decl.falls. Sin código propio.
+6,Item -> Stmt,Visitar Stmt. Item.falls=Stmt.falls. Sin código propio.
+7,Decl -> Type ID Init ;,Resolver el símbolo de la declaración. Si local/fragmento: emitir copia de Init.addr convertido o cero tipado. Si global: reservar con cero en global_init y emitir su inicializador constante en orden fuente. Registrar line del ID. No inicializar parámetros a cero.
+8,Type -> int,Type.type=int. No emitir.
+9,Type -> float,Type.type=float. No emitir.
+10,Type -> char,Type.type=char. No emitir.
+11,Init -> = Expr,"Visitar Expr; rechazar autolectura del símbolo declarado y tipos incompatibles. Init.addr=coerce(Expr.addr,Expr.type,Init.expected). En global exigir expresión constante sin identificadores, llamadas ni asignaciones."
+12,Init -> epsilon,Init.present=false; Init.addr=null. No emitir; p7 emite el cero tipado.
+13,Stmt -> Matched,Visitar Matched y propagar falls. Sin código propio.
+14,Stmt -> Unmatched,Visitar Unmatched y propagar falls. Sin código propio.
+15,Matched -> Simple,Visitar Simple y propagar falls. Sin código propio.
+16,Matched -> Block,Visitar Block y propagar falls. Sin código propio.
+17,Matched -> if ( Expr ) Matched else Matched,"IFELSE(Expr,Matched₁,Matched₂). falls=Matched₁.falls OR Matched₂.falls. Diagrama D2."
+18,Matched -> while ( Expr ) Matched,"WHILE(Expr,Matched). falls=true conservador. Diagrama D3."
+19,Unmatched -> if ( Expr ) Stmt,"IF(Expr,Stmt). falls=true conservador. Diagrama D1."
+20,Unmatched -> if ( Expr ) Matched else Unmatched,"IFELSE(Expr,Matched,Unmatched). falls=Matched.falls OR Unmatched.falls. Diagrama D2."
+21,Unmatched -> while ( Expr ) Unmatched,"WHILE(Expr,Unmatched). falls=true conservador. Diagrama D3."
+22,Simple -> Expr ;,"Visitar Expr para conservar sus efectos; descartar addr. Simple.falls=true. La asignación es ahora p70, no esta regla."
+23,Simple -> return Expr ;,Visitar Expr; convertir solo por ensanchamiento al retorno de la función actual (int en fragmento). Emitir return con línea del token return. falls=false. Retorno termina solo esta activación.
+24,Simple -> ;,No emitir. Simple.falls=true.
+25,Expr -> Equality,Visitar Equality; copiar addr y type al padre. Sin instrucción propia.
+26,Equality -> Equality == Relation,"BIN(eq,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir eq al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+27,Equality -> Equality != Relation,"BIN(ne,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir ne al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+28,Equality -> Relation,Visitar Relation; copiar addr y type al padre. Sin instrucción propia.
+29,Relation -> Relation < Add,"BIN(lt,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir lt al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+30,Relation -> Relation <= Add,"BIN(le,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir le al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+31,Relation -> Relation > Add,"BIN(gt,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir gt al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+32,Relation -> Relation >= Add,"BIN(ge,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir ge al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+33,Relation -> Add,Visitar Add; copiar addr y type al padre. Sin instrucción propia.
+34,Add -> Add + Mul,"BIN(add,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir add al temporal resultado. El resultado es float si algún operando es float; en otro caso es int, con char promovido a int. La captura conserva el valor ante efectos laterales."
+35,Add -> Add - Mul,"BIN(sub,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir sub al temporal resultado. El resultado es float si algún operando es float; en otro caso es int, con char promovido a int. La captura conserva el valor ante efectos laterales."
+36,Add -> Mul,Visitar Mul; copiar addr y type al padre. Sin instrucción propia.
+37,Mul -> Mul * Unary,"BIN(mul,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir mul al temporal resultado. El resultado es float si algún operando es float; en otro caso es int, con char promovido a int. La captura conserva el valor ante efectos laterales."
+38,Mul -> Mul / Unary,"BIN(div,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir div al temporal resultado. La división produce float si algún operando es float; en otro caso produce int y trunca hacia cero. Divisor cero se controla en ejecución. La captura conserva el valor ante efectos laterales."
+39,Mul -> Mul % Unary,"BIN(mod,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir mod al temporal resultado. El resto admite solo operandos integrales, con char promovido a int, y produce int. Divisor cero se controla en ejecución. La captura conserva el valor ante efectos laterales."
+40,Mul -> Unary,Visitar Unary; copiar addr y type al padre. Sin instrucción propia.
+41,Unary -> + Unary,"Visitar Unary₁; k=promote(Unary₁.type); t=newtemp(k); gen(copy,Unary₁.addr,null,t); Unary.addr=t; Unary.type=k."
+42,Unary -> - Unary,"Visitar Unary₁; k=promote(Unary₁.type); t=newtemp(k); gen(neg,Unary₁.addr,null,t); Unary.addr=t; Unary.type=k."
+43,Unary -> ! Unary,"Visitar Unary₁; t=newtemp(int); gen(not,Unary₁.addr,null,t); Unary.addr=t; Unary.type=int."
+44,Unary -> Primary,Visitar Primary; copiar addr y type al padre. Sin instrucción propia.
+45,Primary -> ID,"Primary.addr=binding[ID].ir; Primary.type=binding[ID].type. Debe ser variable visible, no función usada como valor. No emitir."
+46,Primary -> INT,Primary.addr=valor entero del token; Primary.type=int. No emitir.
+47,Primary -> FLOAT,Primary.addr=valor float del token; Primary.type=float. No emitir.
+48,Primary -> CHAR,Primary.addr=código del carácter validado/decodificado; Primary.type=char. No emitir.
+49,Primary -> STRING,Rechazar STRING en SDT con SEM005; no tiene dirección ni TAC ejecutable.
+50,Primary -> ( Expr ),Visitar Expr; Primary.addr=Expr.addr; Primary.type=Expr.type. Sin instrucción propia ni nuevo ámbito.
+51,Units -> Units Unit,Units.list=Units_1.list concatenada con [Unit]. No emitir por sí sola.
+52,Units -> Unit,Units.list=[Unit]. No emitir.
+53,Unit -> Decl,Unit.kind=declaration; Unit.node=Decl. Validar/generar según el modo; no duplicar visitas.
+54,Unit -> Stmt,Unit.kind=statement; Unit.node=Stmt. Permitido solo en modo fragmento; en programa con funciones produce SEM012.
+55,Unit -> Function,Unit.kind=function; Unit.node=Function. Activa modo programa; no ejecutar su cuerpo durante registro.
+56,Function -> Type FunctionName ( ParamsOpt ) Block,"Pase A: registrar nombre, retorno y parámetros de todas las funciones; rechazar duplicados. Pase B: abrir ámbito de función, declarar parámetros, validar Block; guardar binding/type_of. Generación: crear región functions[name], traducir cuerpo una vez; si falls, return cero del tipo. No ejecutar el cuerpo en global_init."
+57,FunctionName -> ID,FunctionName.name=ID.lexeme; no emitir.
+58,FunctionName -> main,"FunctionName.name=""main""; exigir firma int main() en validación; no emitir."
+59,ParamsOpt -> Params,ParamsOpt.list=Params.list; no emitir.
+60,ParamsOpt -> epsilon,ParamsOpt.list=[]; no emitir.
+61,"Params -> Params , Param","Params.list=Params_1.list+[Param]; conservar orden, sin emitir."
+62,Params -> Param,Params.list=[Param]; no emitir.
+63,Param -> Type ID,"Param=(Type.type,ID). Registrar en ámbito exterior del cuerpo de su función; rechazar nombres repetidos. El ejecutor enlaza argumentos a estos símbolos al crear marco, sin copia de cero."
+64,Primary -> ID ( ArgsOpt ),"CALL(ID.lexeme, ArgsOpt.list): resolver firma global salvo nombre oculto por variable; verificar cantidad/tipos; evaluar argumentos izq→der, convertir y capturar cada valor en temporal inmediatamente; emitir arg contiguos y luego call a nuevo temporal del tipo retorno. Guardar línea del identificador."
+65,Primary -> main ( ArgsOpt ),"CALL(""main"", ArgsOpt.list), igual que p64; admite recursión con límite de marcos."
+66,ArgsOpt -> Args,"ArgsOpt.list=Args.list; lista de nodos Expr, sin evaluación anticipada."
+67,ArgsOpt -> epsilon,ArgsOpt.list=[]; no emitir.
+68,"Args -> Args , Expr",Args.list=Args_1.list+[Expr]; conservar orden. CALL visita y captura cada Expr antes de evaluar la siguiente.
+69,Args -> Expr,Args.list=[Expr]; sin emitir por sí sola.
+70,Expr -> ID = Expr,Resolver ID; visitar Expr del lado derecho; aplicar coerce al tipo del destino; emitir copy. Expr.addr=destino; Expr.type=tipo destino. Expresión de asignación asociativa por la derecha. Guardar línea del ID.

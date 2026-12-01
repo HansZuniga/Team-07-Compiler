@@ -1,4 +1,58 @@
 {
+  "!": [
+    "!"
+  ],
+  "!=": [
+    "!="
+  ],
+  "$": [
+    "$"
+  ],
+  "%": [
+    "%"
+  ],
+  "(": [
+    "("
+  ],
+  ")": [
+    ")"
+  ],
+  "*": [
+    "*"
+  ],
+  "+": [
+    "+"
+  ],
+  ",": [
+    ","
+  ],
+  "-": [
+    "-"
+  ],
+  "/": [
+    "/"
+  ],
+  ";": [
+    ";"
+  ],
+  "<": [
+    "<"
+  ],
+  "<=": [
+    "<="
+  ],
+  "=": [
+    "="
+  ],
+  "==": [
+    "=="
+  ],
+  ">": [
+    ">"
+  ],
+  ">=": [
+    ">="
+  ],
   "Add": [
     "!",
     "(",
@@ -8,10 +62,39 @@
     "FLOAT",
     "ID",
     "INT",
-    "STRING"
+    "STRING",
+    "main"
+  ],
+  "Args": [
+    "!",
+    "(",
+    "+",
+    "-",
+    "CHAR",
+    "FLOAT",
+    "ID",
+    "INT",
+    "STRING",
+    "main"
+  ],
+  "ArgsOpt": [
+    "!",
+    "(",
+    "+",
+    "-",
+    "CHAR",
+    "FLOAT",
+    "ID",
+    "INT",
+    "STRING",
+    "epsilon",
+    "main"
   ],
   "Block": [
     "{"
+  ],
+  "CHAR": [
+    "CHAR"
   ],
   "Decl": [
     "char",
@@ -27,7 +110,8 @@
     "FLOAT",
     "ID",
     "INT",
-    "STRING"
+    "STRING",
+    "main"
   ],
   "Expr": [
     "!",
@@ -38,39 +122,85 @@
     "FLOAT",
     "ID",
     "INT",
-    "STRING"
+    "STRING",
+    "main"
+  ],
+  "FLOAT": [
+    "FLOAT"
+  ],
+  "Function": [
+    "char",
+    "float",
+    "int"
+  ],
+  "FunctionName": [
+    "ID",
+    "main"
+  ],
+  "ID": [
+    "ID"
+  ],
+  "INT": [
+    "INT"
   ],
   "Init": [
-    "<epsilon>",
-    "="
+    "=",
+    "epsilon"
   ],
   "Item": [
+    "!",
+    "(",
+    "+",
+    "-",
     ";",
+    "CHAR",
+    "FLOAT",
     "ID",
+    "INT",
+    "STRING",
     "char",
     "float",
     "if",
     "int",
+    "main",
     "return",
     "while",
     "{"
   ],
   "Items": [
+    "!",
+    "(",
+    "+",
+    "-",
     ";",
-    "<epsilon>",
+    "CHAR",
+    "FLOAT",
     "ID",
+    "INT",
+    "STRING",
     "char",
+    "epsilon",
     "float",
     "if",
     "int",
+    "main",
     "return",
     "while",
     "{"
   ],
   "Matched": [
+    "!",
+    "(",
+    "+",
+    "-",
     ";",
+    "CHAR",
+    "FLOAT",
     "ID",
+    "INT",
+    "STRING",
     "if",
+    "main",
     "return",
     "while",
     "{"
@@ -84,7 +214,24 @@
     "FLOAT",
     "ID",
     "INT",
-    "STRING"
+    "STRING",
+    "main"
+  ],
+  "Param": [
+    "char",
+    "float",
+    "int"
+  ],
+  "Params": [
+    "char",
+    "float",
+    "int"
+  ],
+  "ParamsOpt": [
+    "char",
+    "epsilon",
+    "float",
+    "int"
   ],
   "Primary": [
     "(",
@@ -92,10 +239,28 @@
     "FLOAT",
     "ID",
     "INT",
-    "STRING"
+    "STRING",
+    "main"
   ],
   "Program": [
-    "int"
+    "!",
+    "(",
+    "+",
+    "-",
+    ";",
+    "CHAR",
+    "FLOAT",
+    "ID",
+    "INT",
+    "STRING",
+    "char",
+    "float",
+    "if",
+    "int",
+    "main",
+    "return",
+    "while",
+    "{"
   ],
   "Relation": [
     "!",
@@ -106,20 +271,59 @@
     "FLOAT",
     "ID",
     "INT",
+    "STRING",
+    "main"
+  ],
+  "STRING": [
     "STRING"
   ],
   "Simple": [
+    "!",
+    "(",
+    "+",
+    "-",
     ";",
+    "CHAR",
+    "FLOAT",
     "ID",
+    "INT",
+    "STRING",
+    "main",
     "return"
   ],
   "Start": [
-    "int"
+    "!",
+    "(",
+    "+",
+    "-",
+    ";",
+    "CHAR",
+    "FLOAT",
+    "ID",
+    "INT",
+    "STRING",
+    "char",
+    "float",
+    "if",
+    "int",
+    "main",
+    "return",
+    "while",
+    "{"
   ],
   "Stmt": [
+    "!",
+    "(",
+    "+",
+    "-",
     ";",
+    "CHAR",
+    "FLOAT",
     "ID",
+    "INT",
+    "STRING",
     "if",
+    "main",
     "return",
     "while",
     "{"
@@ -138,10 +342,81 @@
     "FLOAT",
     "ID",
     "INT",
-    "STRING"
+    "STRING",
+    "main"
+  ],
+  "Unit": [
+    "!",
+    "(",
+    "+",
+    "-",
+    ";",
+    "CHAR",
+    "FLOAT",
+    "ID",
+    "INT",
+    "STRING",
+    "char",
+    "float",
+    "if",
+    "int",
+    "main",
+    "return",
+    "while",
+    "{"
+  ],
+  "Units": [
+    "!",
+    "(",
+    "+",
+    "-",
+    ";",
+    "CHAR",
+    "FLOAT",
+    "ID",
+    "INT",
+    "STRING",
+    "char",
+    "float",
+    "if",
+    "int",
+    "main",
+    "return",
+    "while",
+    "{"
   ],
   "Unmatched": [
     "if",
     "while"
+  ],
+  "char": [
+    "char"
+  ],
+  "else": [
+    "else"
+  ],
+  "float": [
+    "float"
+  ],
+  "if": [
+    "if"
+  ],
+  "int": [
+    "int"
+  ],
+  "main": [
+    "main"
+  ],
+  "return": [
+    "return"
+  ],
+  "while": [
+    "while"
+  ],
+  "{": [
+    "{"
+  ],
+  "}": [
+    "}"
   ]
 }

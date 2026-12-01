@@ -1,112 +1,347 @@
-\input{estilo.tex}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[provide=*,spanish]{babel}
+\usepackage[margin=2cm,headheight=14pt]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,array,tabularx,longtable,booktabs,enumitem,fancyhdr,listings,upquote}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=*,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.1}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Team 07\quad Parser y SDT}\fancyhead[R]{\small Model Designer}
+\fancyfoot[R]{\thepage}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false,upquote=true,frame=none}
+\newcommand{\titulo}[1]{{\Large\bfseries #1}\par\vspace{5pt}}
+
+\usepackage{calc,etoolbox,fancyvrb,tikz}
+\usetikzlibrary{positioning}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{longtable}{\small}
+\setcounter{secnumdepth}{0}
+\sloppy
 \begin{document}
-\titulo{4. Reglas SDT y tabla de símbolos}
-\section*{Alcance del análisis semántico}
-Las reglas SDT se asocian a las producciones de la gramática. Se evalúan sobre el árbol sintáctico después de que el parser acepta Program. Revisan declaraciones, uso de identificadores, ámbitos y compatibilidad de tipos; no ejecutan el programa.
+\titulo{04. Reglas semánticas y tabla de
+símbolos}\label{reglas-semuxe1nticas-y-tabla-de-suxedmbolos}
 
-Cada nodo representa un símbolo gramatical y conserva su producción, sus hijos y su ubicación. Las hojas mantienen el lexema y la posición del token. Esto permite relacionar los errores semánticos con la parte del programa que los originó.
+\section*{1. Qué verifica el SDT}\label{quuxe9-verifica-el-sdt}
 
-Un error léxico impide continuar con el análisis sintáctico normal. Un error sintáctico impide evaluar SDT sobre un árbol completo. Si el parser acepta y SDT detecta un fallo, ambos resultados se distinguen.
-\section*{Atributos y tabla de símbolos}
-\begin{itemize}
-\item Expresiones: \texttt{data\_type}; \texttt{literal\_lexeme} solo para literales simples, sin calcular valores.
-\item Inicialización: \texttt{present} y tipo de la expresión. Bloques: \texttt{scope\_id}. Sentencias revisadas: \texttt{valid}.
-\item Símbolo: nombre, tipo, ID de ámbito, línea y columna de declaración, presencia de inicializador, tipo y lexema inicial cuando corresponde.
-\item Cada bloque define un ámbito. La búsqueda de identificadores va del interno al externo. Los duplicados se rechazan en el mismo ámbito; se permite sombreado en uno interior. Al terminar el bloque, su ámbito deja de estar activo.
-\item Insertar la variable antes de revisar su inicializador. Se comprueban nombres y tipos, sin análisis de inicialización definida. \texttt{int x=x;} no se rechaza por esa causa.
-\end{itemize}
-\section*{Política de tipos del subconjunto}
-\texttt{INT, FLOAT, CHAR, STRING} producen tipos \texttt{int, float, char, string}. Los únicos tipos declarables son \texttt{int, float, char}. Los literales deben llegar validados por el lexer; SDT no los vuelve a interpretar.
+El parser responde si la estructura pertenece a la gramática. El SDT
+verifica si esa estructura tiene un significado permitido: variables
+declaradas, nombres sin duplicación indebida, operaciones numéricas,
+conversiones válidas, llamadas existentes y retornos compatibles. Un
+árbol correcto puede fallar en SDT.
 
-Para inicialización, asignación y retorno se admite identidad o ampliación \texttt{char -> int -> float}. Se rechazan conversiones de estrechamiento. Esta es una política simplificada del proyecto; no reproduce todas las conversiones de ISO C.
-
-\begin{tabular}{@{}lccc@{}}\toprule Destino / origen & char & int & float\\\midrule
-char & Sí & No & No\\
-int & Sí & Sí & No\\
-float & Sí & Sí & Sí\\\bottomrule\end{tabular}
-
-Las cadenas no son asignables a ningún tipo declarable. En aritmética se promueve \texttt{char} a \texttt{int}; si hay \texttt{float}, el resultado es \texttt{float}. Las comparaciones y \texttt{!} producen \texttt{int}. El módulo \texttt{\%} solo admite enteros o caracteres y produce \texttt{int}. Las condiciones deben ser numéricas; \texttt{return} debe ser compatible con \texttt{int}.
-\section*{Acciones por producción}
-{\small\renewcommand{\arraystretch}{1.0}\begin{longtable}{p{1.4cm}p{4.5cm}p{9.6cm}}\toprule ID(s) & Producción o familia & Acción semántica\\\midrule\endhead
-0 & \texttt{Start -\textgreater{} Program} & El parser reconoce el ítem aumentado y emite ACCEPT. Program es la raíz del árbol; no corresponde una reducción ordinaria por 0.\\
-1 & \texttt{Program -\textgreater{} int main ( ) Block} & Fijar return\_type=int; visitar el bloque de main. Atributo valid=true solo si termina sin fallo.\\
-2 & \texttt{Block -\textgreater{} \{ Items \}} & Asignar un scope\_id nuevo; revisar Items en ese ámbito y cerrarlo al salir del bloque.\\
-3 & \texttt{Items -\textgreater{} Items Item} & Visitar de izquierda a derecha: primero la lista previa y después el nuevo elemento.\\
-4 & \texttt{Items -\textgreater{} epsilon} & No modificar los símbolos. La lista vacía es válida.\\
-5, 6 & \texttt{Item -\textgreater{} Decl | Stmt} & Visitar el único hijo y propagar su validez.\\
-7 & \texttt{Decl -\textgreater{} Type ID Init ;} & Obtener Type.data\_type, rechazar duplicados del ámbito actual, insertar ID, revisar Init y comprobar assignable(destino,origen).\\
-8, 9, 10 & \texttt{Type -\textgreater{} int | float | char} & Sintetizar data\_type con el tipo indicado por la palabra clave.\\
-11 & \texttt{Init -\textgreater{} = Expr} & Sintetizar present=true y data\_type=Expr.data\_type. El padre Decl valida la compatibilidad.\\
-12 & \texttt{Init -\textgreater{} epsilon} & Sintetizar present=false. No exige expresión ni tipo de inicializador.\\
-13, 14 & \texttt{Stmt -\textgreater{} Matched | Unmatched} & Visitar el hijo; no crear ámbito por la sola existencia de Stmt.\\
-15, 16 & \texttt{Matched -\textgreater{} Simple | Block} & Visitar el hijo. Si es Block, él abre y cierra su ámbito.\\
-17, 20 & \texttt{if ( Expr ) ... else ...} & Exigir condición numérica; visitar ambos cuerpos en orden fuente para comprobar estáticamente sus nombres y tipos.\\
-18, 21 & \texttt{while ( Expr ) ...} & Exigir condición numérica; revisar el cuerpo una vez, sin ejecutar iteraciones.\\
-19 & \texttt{if ( Expr ) Stmt} & Exigir condición numérica y visitar Stmt.\\
-22 & \texttt{Simple -\textgreater{} ID = Expr ;} & Buscar ID como destino de escritura, obtener tipo de Expr y comprobar compatibilidad. No actualizar valores de ejecución.\\
-23 & \texttt{Simple -\textgreater{} return Expr ;} & Obtener tipo de Expr y comprobar que sea asignable a int, el tipo de retorno de main.\\
-24 & \texttt{Simple -\textgreater{} ;} & Aceptar la sentencia vacía sin alterar la tabla.\\
-25, 28, 33, 36, 40, 44 & \texttt{Expresiones de paso} & Propagar data\_type y, si todavía es un literal simple, literal\_lexeme del único hijo.\\
-26, 27, 29, 30, 31, 32 & \texttt{Igualdad y relaciones} & Exigir dos operandos numéricos y sintetizar int. El tipo del resultado no depende de calcular su valor.\\
-34, 35, 37, 38 & \texttt{Suma, resta, producto, división} & Exigir números; promover char a int. Si algún operando es float, el resultado es float; de otro modo, int.\\
-39 & \texttt{Mul -\textgreater{} Mul \% Unary} & Exigir operandos char o int. Rechazar float y sintetizar int.\\
-41, 42 & \texttt{Unary -\textgreater{} + Unary | - Unary} & Exigir número y devolver promote(tipo del hijo).\\
-43 & \texttt{Unary -\textgreater{} ! Unary} & Exigir número y sintetizar int.\\
-45 & \texttt{Primary -\textgreater{} ID} & Buscar el nombre visible, sintetizar su tipo y registrar el vínculo con scope\_id y línea de declaración.\\
-46, 47, 48, 49 & \texttt{Primary -\textgreater{} INT | FLOAT | CHAR | STRING} & Sintetizar int, float, char o string respectivamente. Conservar el lexema original del literal, sin evaluarlo.\\
-50 & \texttt{Primary -\textgreater{} ( Expr )} & Propagar los atributos de Expr; los paréntesis no crean un ámbito.\\
-\bottomrule\end{longtable}}
-\section*{Ejemplos de compatibilidad y errores}
-Cada fila representa un cuerpo dentro de \texttt{int main()\{ ... \}}. Todas tienen sintaxis válida; la diferencia está en SDT.
-{\small\begin{longtable}{@{}p{7.5cm}p{8.1cm}@{}}\toprule Cuerpo & Resultado semántico\\\midrule\endhead
-\texttt{int x=10; return x;} & Válido.\\
-\texttt{int x="hello";} & SEM004: string no es asignable a int.\\
-\texttt{char c='a';} & Válido: char a char.\\
-\texttt{char c=65;} & SEM004: int a char es estrechamiento.\\
-\texttt{char c='a'+1;} & SEM004: la suma promueve char a int y el destino es char.\\
-\texttt{char c='a'; c=c+1;} & SEM003: la suma da int y la asignación a char se rechaza.\\
-\texttt{char c='a'; int x=c+1;} & Válido: resultado int y destino int.\\
-\texttt{int x; int x;} & SEM001: declaración duplicada en el mismo ámbito.\\
-\texttt{y=1;} & SEM002: identificador no declarado.\\\bottomrule\end{longtable}}
-El resultado registra el primer error semántico detectado. La línea, columna y lexema provienen del token responsable. Las ramas de if y el cuerpo de while se revisan estáticamente sin ejecutar el programa.
-
-\section*{Ejemplo: del árbol a la tabla de símbolos}
-\begin{lstlisting}[language=C]
+\begin{verbatim}
 int main() {
-    int x = 10;
-    float y = x + 2.5;
-    return x;
+  x = 10;
+  return 0;
 }
-\end{lstlisting}
-\begin{enumerate}
-\item Program fija el tipo de retorno de main en int. El bloque abre el ámbito 0.
-\item La primera declaración obtiene Type=int, registra x y revisa el literal 10. Su tipo es int: la inicialización es compatible.
-\item La segunda declaración registra y como float. Para \texttt{x + 2.5}, la búsqueda de x devuelve int y el literal tiene tipo float. La suma sintetiza float; coincide con el tipo de y.
-\item \texttt{return x;} busca x y obtiene int, compatible con el retorno de main. Al terminar el bloque se cierra su ámbito.
-\end{enumerate}
+\end{verbatim}
 
-\begin{tabularx}{\linewidth}{@{}l l c c X@{}}\toprule Nombre & Tipo & Ámbito & Línea & Información del inicializador\\\midrule
-x & int & 0 & 2 & Presente; tipo int; lexema literal \texttt{10}.\\
-y & float & 0 & 3 & Presente; tipo float; sin lexema literal único, porque es una expresión.\\\bottomrule\end{tabularx}
+La asignación tiene forma válida, pero x no está declarada. Se reporta
+error semántico, no error sintáctico. No debe ejecutarse la entrada ni
+generarse un artefacto ejecutable después de ese fallo.
 
-El análisis conserva los registros para mostrarlos en el resultado, aunque el ámbito deje de estar activo. No calcula el valor de y ni ejecuta el retorno. Las columnas proceden de los tokens originales, no del formato de este ejemplo.
-\clearpage\section*{Ejemplo de ámbitos y sombreado}
-\begin{lstlisting}[language=C]
+\section*{2. Registro y consulta de
+símbolos}\label{registro-y-consulta-de-suxedmbolos}
+
+El SDT crea los registros al procesar declaraciones o, para el programa
+con funciones, al registrar primero nombres globales y firmas. La tabla
+no aparece completa por sí sola ni la crea ACTION/GOTO. La consulta
+verifica cada uso de un nombre contra el entorno visible y recupera su
+tipo y su identidad de almacenamiento.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Registro
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Campos necesarios
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Variable & Nombre fuente, tipo, scope\_id, clase global/local/param,
+posición de declaración y nombre TAC. \\
+Función & Nombre, tipo de retorno, lista ordenada de parámetros, nodo
+del cuerpo y posición de definición. \\
+Ámbito & Identificador único, relación de anidamiento y mapa de nombres
+declarados directamente en él. \\
+Vinculación de uso & Relación de cada hoja ID con su declaración exacta;
+no solo una coincidencia por nombre. \\
+\end{longtable}
+
+La tabla semántica no es la memoria de ejecución. Puede mostrar tipo y
+ámbito de x aunque todavía no exista una activación de su función. El
+ejecutor crea valores por activación usando la información del código
+generado.
+
+\section*{3. Pases de análisis}\label{pases-de-anuxe1lisis}
+
+\subsection*{Modo programa}\label{modo-programa}
+
+Primero se recorren las unidades superiores y se registran todas las
+funciones y variables globales. Se rechaza cualquier colisión en ese
+espacio externo. Segundo, se validan los inicializadores globales.
+Tercero, se valida cada cuerpo usando todas las firmas y globales
+registradas. Finalmente, solo si todo pasó, se genera TAC.
+
+Esto permite llamadas adelantadas y recursión sin ejecutar una función
+al registrarla. Una declaración global posterior a main también queda
+visible en sus cuerpos. Los inicializadores globales se restringen a
+expresiones constantes, por lo que ese registro anticipado no implica
+leer valores globales aún no inicializados.
+
+\subsection*{Modo fragmento}\label{modo-fragmento}
+
+Las declaraciones y sentencias se validan en orden fuente. Un uso
+anterior a la declaración falla. La entrada no adquiere mágicamente un
+ámbito de main. Al no haber funciones, el retorno del fragmento tiene
+tipo int.
+
+\section*{4. Ámbitos, duplicados y
+shadowing}\label{uxe1mbitos-duplicados-y-shadowing}
+
+El ámbito global tiene ID 0. Cada función crea un ámbito nuevo; sus
+parámetros y las declaraciones del bloque exterior comparten ese ámbito.
+Los bloques interiores crean ámbitos adicionales. Se busca un nombre
+desde el ámbito actual hacia afuera y se detiene en la primera
+declaración visible.
+
+\begin{verbatim}
+int x = 10;
+int f(int a) {
+  int x = 2;
+  { int x = 7; a = a + x; }
+  return a + x;
+}
+int main() { return f(1); }
+\end{verbatim}
+
+El x del bloque vale 7 y solo afecta la suma de a en ese bloque. Después
+se vuelve a ver el x local de la función, cuyo valor es 2. El x global
+permanece en 10. f(1) devuelve 10. Cada hoja de uso debe conservar qué x
+le corresponde, incluso después de cerrar el ámbito.
+
+Dos declaraciones de x en el mismo ámbito fallan. Una x en un bloque
+interior puede ocultar otra externa. Un parámetro no puede redeclararse
+en el bloque exterior de su función, aunque sí ocultarse dentro de un
+bloque interior.
+
+Los nombres TAC usan nombre\_(scope\_id+1). El global x se llama x\_1;
+las variables de la primera función suelen usar sufijo \_2. El sufijo
+distingue declaraciones estáticas, no llamadas. Dos llamadas recursivas
+a f pueden tener ambas un a\_2, pero sus valores viven en marcos de
+ejecución distintos.
+
+\section*{5. Tipos y conversiones}\label{tipos-y-conversiones}
+
+char se representa como un código de carácter; en aritmética se promueve
+a int. int usa enteros del modelo educativo, sin asumir 32 bits. float
+usa la representación real del ejecutor de referencia. Estas decisiones
+no constituyen una ABI ni aseguran equivalencia con todos los tamaños de
+C.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Origen -\textgreater{} destino
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+char
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+int
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+float
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+char & Permitido & Permitido sin pérdida en el modelo & Permitido con
+itof. \\
+int & Rechazado & Permitido & Permitido con itof. \\
+float & Rechazado & Rechazado & Permitido. \\
+\end{longtable}
+
+Las mismas reglas rigen inicialización, asignación, argumentos y
+retorno. No se agrega un cast implícito para hacer pasar una prueba. Una
+operación entre int y float produce float; las comparaciones producen
+int 0 o 1; ! produce 1 si su operando es cero y 0 en otro caso. \% exige
+operandos integrales, permitiendo char promovido a int.
+
+\begin{verbatim}
 int main() {
-    int x = 1;
-    { float x = 2.5; }
-    return x;
+  int x = 3;
+  float y = x + 2.5;
+  return x;
 }
-\end{lstlisting}
-La x interior pertenece a otro ámbito y puede tener otro tipo. Al cerrar sus llaves, \texttt{return x;} vuelve a encontrar la x exterior de tipo int. Dos declaraciones de x dentro del \emph{mismo} bloque sí generan SEM001. Una variable declarada únicamente dentro de un bloque no queda visible fuera de él.
-\section*{Sintaxis aceptada y semántica rechazada}
-En \texttt{int x="hello";}, el parser reconoce la producción de declaración. SDT obtiene tipo string para la expresión y tipo int para el destino; la matriz de compatibilidad rechaza la inicialización. El resultado conserva \texttt{Parsing Success!} y añade el error SDT con la posición de x. Un punto y coma faltante, en cambio, detiene el parser antes de esta revisión.
+\end{verbatim}
 
-\section*{Resultados del análisis}
-\begin{lstlisting}
-Parsing Success!
-SDT Verified!
-\end{lstlisting}
-Si hay error semántico, conservar \texttt{Parsing Success!} y emitir \texttt{SDT error in line n}. Con error de sintaxis emitir \texttt{Parsing error in line n}; con error léxico, \texttt{Lexical error in line n}. No informar SDT como verificado si una fase anterior falló.
+Es válido. Se convierte x a float para la suma; y recibe 5.5. Si se
+sustituyera por \texttt{int\ y\ =\ 2.5;}, se rechazaría el
+estrechamiento. La prioridad de * sobre + se decide en la gramática, no
+en la tabla de símbolos.
+
+\section*{6. Inicialización y
+autolectura}\label{inicializaciuxf3n-y-autolectura}
+
+Una variable local sin inicializador recibe cero tipado cuando se
+ejecuta su declaración. Los globales se reservan todos con cero antes de
+sus inicializadores explícitos. Los parámetros reciben argumentos de la
+llamada; no se reinician a cero al entrar al bloque.
+
+La autolectura \texttt{int\ x\ =\ x\ +\ 1;} se rechaza. La nueva x ya ha
+sido declarada en su ámbito y oculta cualquier x externa durante su
+propio inicializador, pero todavía no tiene un valor inicial válido para
+esa expresión. El código SEM008 expresa esta situación; no se resuelve
+consultando por accidente la x exterior.
+
+Los inicializadores globales admiten literales, paréntesis y operaciones
+constantes. Se rechazan nombres, llamadas y asignaciones, aunque parezca
+que se podrían ejecutar en orden. Una división constante por cero puede
+pasar tipado y fallar al ejecutar global\_init: el diseño no la
+convierte obligatoriamente en un error sintáctico o semántico.
+
+\section*{7. Funciones y llamadas}\label{funciones-y-llamadas}
+
+Una llamada exige que el nombre visible sea una función registrada, que
+coincida el número de argumentos y que cada expresión sea asignable al
+parámetro correspondiente. El tipo de la llamada es el retorno de la
+función. No existe sobrecarga por cantidad o tipos.
+
+\begin{verbatim}
+float convertir(int a) { return a; }
+int main() { convertir(3); return 0; }
+\end{verbatim}
+
+La función convierte su retorno a float. La llamada usada como sentencia
+puede ignorar su resultado; sigue siendo una expresión que el SDT valida
+y el generador emite.
+
+Una variable local que oculte el nombre de una función impide llamarla
+con ese nombre visible. Es un error semántico, aunque el registro global
+conserve la firma. No se debe saltar la búsqueda léxica para «encontrar
+alguna función».
+
+Si main existe, debe ser int main() sin parámetros. Si ninguna función
+se llama main, la biblioteca sigue siendo analizable; su ejecución
+necesita una entrada explícita. Si una función numérica llega al final
+sin ejecutar return, este lenguaje define retorno cero tipado. Es una
+política explícita de la herramienta, no una afirmación general sobre C.
+
+\section*{8. Asignación como expresión y
+orden}\label{asignaciuxf3n-como-expresiuxf3n-y-orden}
+
+p70 permite \texttt{a\ =\ b\ =\ 3} y \texttt{return\ a\ =\ a\ +\ 1;}. El
+SDT valida primero el destino y luego el tipo del lado derecho. La
+asignación devuelve el valor ya convertido al tipo del destino. El
+destino debe ser un ID, no una expresión arbitraria.
+
+El contrato evalúa operandos y argumentos de izquierda a derecha. Para
+\texttt{x\ +\ (x\ =\ 2)}, se conserva primero el valor inicial de x.
+Este orden hace reproducibles las pruebas del lenguaje educativo;
+algunas expresiones con efectos no tienen esa misma garantía en C. No se
+usan como prueba de conformidad con C estándar.
+
+\section*{9. Datos que el generador necesita
+conservar}\label{datos-que-el-generador-necesita-conservar}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Mapa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contenido y motivo
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+type\_of{[}nodo{]} & Tipo de cada expresión, incluidas cadenas de paso y
+paréntesis. \\
+binding{[}hoja ID{]} & Declaración exacta de cada uso y destino;
+resuelve shadowing. \\
+block\_scope{[}bloque{]} & Ámbito asignado durante SDT, para
+reutilizarlo al generar. \\
+function\_of{[}nodo{]} & Firma y metadatos de la definición o
+llamada. \\
+firmas & Tipos de retorno y parámetros en orden. \\
+\end{longtable}
+
+ParseNode usa \textbf{slots} y no admite atributos arbitrarios sin
+cambiar su clase. La opción coherente con la referencia es mantener
+estos mapas externos. Recomputar tipos o abrir ámbitos con IDs distintos
+en generación puede hacer que el código use nombres diferentes de los
+validados.
+
+\section*{10. Catálogo de errores
+semánticos}\label{catuxe1logo-de-errores-semuxe1nticos}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Código
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Motivo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ejemplo
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SEM001 & Nombre duplicado en su espacio/ámbito. & Dos parámetros con el
+mismo nombre. \\
+SEM002 & Variable no declarada. & return z; sin z visible. \\
+SEM003 & Conversión incompatible del modelo de referencia. & float
+enviado a parámetro int. \\
+SEM005 & Tipo u operando no permitido. & Operar con STRING o usar \% con
+float. \\
+SEM008 & Autolectura en inicializador. & int x = x + 1; \\
+SEM009 & Nombre de llamada inexistente o no funcional. & f() sin
+definición o f variable visible. \\
+SEM010 & Cantidad de argumentos incorrecta. & f(1, 2) cuando f recibe
+uno. \\
+SEM011 & Inicializador global no constante. & int x = f(); \\
+SEM012 & Sentencia superior mezclada con funciones. & Asignación suelta
+después de main. \\
+SEM013 & Firma de main inválida. & float main() o main con
+parámetros. \\
+\end{longtable}
+
+La aplicación anterior distingue algunos errores de conversión con
+SEM004 o SEM007. Si conserva esos códigos históricos, debe documentar la
+correspondencia y mantener el resumen SDT error in line n; no cambiar
+resultados esperados sin revisar el significado. Los oráculos nuevos
+usan los códigos de la referencia indicados aquí.
+
+\section*{11. Condiciones de aceptación del
+SDT}\label{condiciones-de-aceptaciuxf3n-del-sdt}
+
+Se valida el árbol completo, incluidas ramas de if que podrían no
+ejecutarse. Una variable no declarada en \texttt{if(0)\{...\}} sigue
+siendo error semántico; en cambio, una división por cero en una rama no
+tomada no es error de ejecución. Esto separa las comprobaciones
+estáticas del comportamiento dinámico.
+
+El desarrollador debe demostrar búsqueda por ámbito, vinculación
+estable, registro anticipado de firmas, validación de tipos y
+parámetros, y ausencia de generación ejecutable si falla alguna regla.
+Mostrar solo una tabla de símbolos final no demuestra que todos los usos
+se hayan resuelto correctamente.
 
 \end{document}

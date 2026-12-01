@@ -10,11 +10,7 @@
     "id": 1,
     "lhs": "Program",
     "rhs": [
-      "int",
-      "main",
-      "(",
-      ")",
-      "Block"
+      "Units"
     ]
   },
   {
@@ -188,8 +184,6 @@
     "id": 22,
     "lhs": "Simple",
     "rhs": [
-      "ID",
-      "=",
       "Expr",
       ";"
     ]
@@ -417,6 +411,161 @@
       "(",
       "Expr",
       ")"
+    ]
+  },
+  {
+    "id": 51,
+    "lhs": "Units",
+    "rhs": [
+      "Units",
+      "Unit"
+    ]
+  },
+  {
+    "id": 52,
+    "lhs": "Units",
+    "rhs": [
+      "Unit"
+    ]
+  },
+  {
+    "id": 53,
+    "lhs": "Unit",
+    "rhs": [
+      "Decl"
+    ]
+  },
+  {
+    "id": 54,
+    "lhs": "Unit",
+    "rhs": [
+      "Stmt"
+    ]
+  },
+  {
+    "id": 55,
+    "lhs": "Unit",
+    "rhs": [
+      "Function"
+    ]
+  },
+  {
+    "id": 56,
+    "lhs": "Function",
+    "rhs": [
+      "Type",
+      "FunctionName",
+      "(",
+      "ParamsOpt",
+      ")",
+      "Block"
+    ]
+  },
+  {
+    "id": 57,
+    "lhs": "FunctionName",
+    "rhs": [
+      "ID"
+    ]
+  },
+  {
+    "id": 58,
+    "lhs": "FunctionName",
+    "rhs": [
+      "main"
+    ]
+  },
+  {
+    "id": 59,
+    "lhs": "ParamsOpt",
+    "rhs": [
+      "Params"
+    ]
+  },
+  {
+    "id": 60,
+    "lhs": "ParamsOpt",
+    "rhs": []
+  },
+  {
+    "id": 61,
+    "lhs": "Params",
+    "rhs": [
+      "Params",
+      ",",
+      "Param"
+    ]
+  },
+  {
+    "id": 62,
+    "lhs": "Params",
+    "rhs": [
+      "Param"
+    ]
+  },
+  {
+    "id": 63,
+    "lhs": "Param",
+    "rhs": [
+      "Type",
+      "ID"
+    ]
+  },
+  {
+    "id": 64,
+    "lhs": "Primary",
+    "rhs": [
+      "ID",
+      "(",
+      "ArgsOpt",
+      ")"
+    ]
+  },
+  {
+    "id": 65,
+    "lhs": "Primary",
+    "rhs": [
+      "main",
+      "(",
+      "ArgsOpt",
+      ")"
+    ]
+  },
+  {
+    "id": 66,
+    "lhs": "ArgsOpt",
+    "rhs": [
+      "Args"
+    ]
+  },
+  {
+    "id": 67,
+    "lhs": "ArgsOpt",
+    "rhs": []
+  },
+  {
+    "id": 68,
+    "lhs": "Args",
+    "rhs": [
+      "Args",
+      ",",
+      "Expr"
+    ]
+  },
+  {
+    "id": 69,
+    "lhs": "Args",
+    "rhs": [
+      "Expr"
+    ]
+  },
+  {
+    "id": 70,
+    "lhs": "Expr",
+    "rhs": [
+      "ID",
+      "=",
+      "Expr"
     ]
   }
 ]
