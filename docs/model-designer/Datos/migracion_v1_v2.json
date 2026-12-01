@@ -1,0 +1,18 @@
+{
+  "p1": {
+    "old": "Program -> int main ( ) Block",
+    "new": "Program -> Units"
+  },
+  "p22": {
+    "old": "Simple -> ID = Expr ;",
+    "new": "Simple -> Expr ;"
+  },
+  "assignment_now": "p70: Expr -> ID = Expr",
+  "added": "p51-p70",
+  "states": {
+    "old": 161,
+    "new": 301
+  },
+  "scope_policy": "global 0, function bodies and nested blocks increment; TAC suffix=scope_id+1",
+  "tac_format_version": 2
+}

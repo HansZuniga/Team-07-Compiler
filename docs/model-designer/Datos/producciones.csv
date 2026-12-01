@@ -1,0 +1,72 @@
+ID,LHS,RHS
+0,Start,Program
+1,Program,Units
+2,Block,{ Items }
+3,Items,Items Item
+4,Items,epsilon
+5,Item,Decl
+6,Item,Stmt
+7,Decl,Type ID Init ;
+8,Type,int
+9,Type,float
+10,Type,char
+11,Init,= Expr
+12,Init,epsilon
+13,Stmt,Matched
+14,Stmt,Unmatched
+15,Matched,Simple
+16,Matched,Block
+17,Matched,if ( Expr ) Matched else Matched
+18,Matched,while ( Expr ) Matched
+19,Unmatched,if ( Expr ) Stmt
+20,Unmatched,if ( Expr ) Matched else Unmatched
+21,Unmatched,while ( Expr ) Unmatched
+22,Simple,Expr ;
+23,Simple,return Expr ;
+24,Simple,;
+25,Expr,Equality
+26,Equality,Equality == Relation
+27,Equality,Equality != Relation
+28,Equality,Relation
+29,Relation,Relation < Add
+30,Relation,Relation <= Add
+31,Relation,Relation > Add
+32,Relation,Relation >= Add
+33,Relation,Add
+34,Add,Add + Mul
+35,Add,Add - Mul
+36,Add,Mul
+37,Mul,Mul * Unary
+38,Mul,Mul / Unary
+39,Mul,Mul % Unary
+40,Mul,Unary
+41,Unary,+ Unary
+42,Unary,- Unary
+43,Unary,! Unary
+44,Unary,Primary
+45,Primary,ID
+46,Primary,INT
+47,Primary,FLOAT
+48,Primary,CHAR
+49,Primary,STRING
+50,Primary,( Expr )
+51,Units,Units Unit
+52,Units,Unit
+53,Unit,Decl
+54,Unit,Stmt
+55,Unit,Function
+56,Function,Type FunctionName ( ParamsOpt ) Block
+57,FunctionName,ID
+58,FunctionName,main
+59,ParamsOpt,Params
+60,ParamsOpt,epsilon
+61,Params,"Params , Param"
+62,Params,Param
+63,Param,Type ID
+64,Primary,ID ( ArgsOpt )
+65,Primary,main ( ArgsOpt )
+66,ArgsOpt,Args
+67,ArgsOpt,epsilon
+68,Args,"Args , Expr"
+69,Args,Expr
+70,Expr,ID = Expr

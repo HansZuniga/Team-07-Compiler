@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "productions": 71,
+  "states": 301,
+  "transitions": 1709,
+  "action_cells": 3210,
+  "goto_cells": 570,
+  "conflicts": [],
+  "grammar_sha256": "fe0c1c04b0c7f64a9bef6870010e7d8797334a8d74e6055e706edbc3f09ff9fc"
+}

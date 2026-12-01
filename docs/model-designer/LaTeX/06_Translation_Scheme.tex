@@ -1,0 +1,690 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[provide=*,spanish]{babel}
+\usepackage[margin=2cm,headheight=14pt]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,array,tabularx,longtable,booktabs,enumitem,fancyhdr,listings,upquote}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=*,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.1}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Team 07\quad Parser y SDT}\fancyhead[R]{\small Model Designer}
+\fancyfoot[R]{\thepage}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false,upquote=true,frame=none}
+\newcommand{\titulo}[1]{{\Large\bfseries #1}\par\vspace{5pt}}
+
+\usepackage{calc,etoolbox,fancyvrb,tikz}
+\usetikzlibrary{positioning}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{longtable}{\small}
+\setcounter{secnumdepth}{0}
+\sloppy
+\begin{document}
+\titulo{06. Esquema de traducción por
+producción}\label{esquema-de-traducciuxf3n-por-producciuxf3n}
+
+\section*{1. Objetivo y momento de
+aplicación}\label{objetivo-y-momento-de-aplicaciuxf3n}
+
+Este esquema define qué hace el generador en cada producción p0-p70. Se
+aplica al árbol después de que SDT valide el programa completo. No se
+genera una instrucción cada vez que el parser reduce: el parser
+construye el árbol; el visitante posterior usa tipos, declaraciones y
+ámbitos resueltos para emitir código correcto.
+
+Las reglas estructurales no necesitan instrucciones propias. Decir «no
+emite» no significa que se omitan sus hijos: deben visitarse en el orden
+indicado. Los operadores emiten cálculos; las declaraciones emiten
+inicialización; el control intercalará condiciones, saltos, cuerpos y
+etiquetas.
+
+\section*{2. Atributos y funciones
+auxiliares}\label{atributos-y-funciones-auxiliares}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nombre
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definición
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+addr & Literal, variable o temporal donde está el valor de la
+expresión. \\
+type & Tipo sintetizado por SDT y conservado en type\_of. \\
+Init.expected & Tipo heredado desde la declaración que recibirá el
+inicializador. \\
+Init.present & Distingue inicializador explícito de epsilon. \\
+list & Lista ordenada de unidades, parámetros o argumentos; no ejecuta
+sus miembros. \\
+falls & Indica si existe caída estructural al final de una sentencia; se
+usa de manera conservadora. \\
+newtemp(type) & Obtiene un nombre temporal fresco y registra su tipo. \\
+newlabel() & Obtiene una etiqueta fresca de la generación. \\
+gen(op, a, b, r, line) & Agrega una cuádrupla con metadato de línea a la
+región actual. \\
+coerce(addr, src, dst) & Devuelve el mismo valor para
+identidad/char-\textgreater int o emite itof hacia float; rechaza
+conversiones inválidas. \\
+name(symbol) & Nombre TAC estable de la declaración vinculada por
+SDT. \\
+\end{longtable}
+
+Los atributos type y binding no se reconstruyen leyendo solo el nombre
+de una hoja. La vinculación identifica una declaración concreta, aun si
+hay otras con el mismo lexema en distintos ámbitos. El bloque exterior
+comparte ámbito con los parámetros de su función.
+
+\section*{3. Operación auxiliar BIN}\label{operaciuxf3n-auxiliar-bin}
+
+\begin{verbatim}
+BIN(izquierdo, operador, derecho):
+  lv := generar(izquierdo)
+  guardado := newtemp(type_of[izquierdo])
+  gen(copy, lv, null, guardado, línea del izquierdo)
+  rv := generar(derecho)
+  común := float si alguno es float; en otro caso int
+  lv2 := coerce(guardado, tipo izquierdo, común)
+  rv2 := coerce(rv, tipo derecho, común)
+  salida := newtemp(type_of[nodo completo])
+  gen(opcode(operador), lv2, rv2, salida, línea del operador)
+  devolver salida
+\end{verbatim}
+
+El tipo común de operandos y el tipo de resultado no siempre coinciden:
+una comparación puede convertir operandos a float y aun así producir
+int. \% ya debe haber pasado la restricción integral. La captura
+izquierda es previa a la generación derecha, no posterior.
+
+\section*{4. Operación auxiliar
+CALL}\label{operaciuxf3n-auxiliar-call}
+
+\begin{verbatim}
+CALL(nombre, argumentos, firma):
+  valores := []
+  para cada argumento en orden fuente:
+    v := generar(argumento)
+    v := coerce(v, tipo argumento, tipo parámetro)
+    copia := newtemp(tipo parámetro)
+    gen(copy, v, null, copia, línea argumento)
+    agregar copia a valores
+  para i desde 0 hasta cantidad(valores)-1:
+    gen(arg, valores[i], i, null, línea llamada)
+  salida := newtemp(tipo de retorno)
+  gen(call, nombre, cantidad(valores), salida, línea llamada)
+  devolver salida
+\end{verbatim}
+
+No emitir arg durante la primera pasada si aún se están evaluando
+argumentos de una llamada externa. En f(g(), h()), g y h deben terminar
+sus propios protocolos antes de que se preparen los arg de f.~Cada marco
+mantiene su lista de argumentos pendientes.
+
+\section*{5. Reglas de secuenciación y
+retorno}\label{reglas-de-secuenciaciuxf3n-y-retorno}
+
+Items y Units mantienen el orden fuente aunque su gramática sea
+recursiva por la izquierda. Para una secuencia S1 S2, falls es la
+conjunción de ambas posibilidades de caída. El visitante puede generar
+código posterior a un return, pero ese código nunca se ejecuta en ese
+camino; los errores semánticos del código posterior sí se verifican.
+
+Un if sin else puede caer al final aunque su cuerpo retorne. Un if/else
+puede caer si alguna rama puede hacerlo. Un while se considera
+conservadoramente capaz de terminar; no se intenta demostrar que su
+condición siempre sea verdadera. El retorno cero final puede quedar
+inalcanzable, pero evita dejar una caída ejecutable sin retorno.
+
+\section*{6. Plantillas de control}\label{plantillas-de-control}
+
+\subsection*{D1. if sin else: p19}\label{d1.-if-sin-else-p19}
+
+La expresión produce un valor; ifFalse salta a Lfin cuando vale cero. Si
+no salta, se genera el cuerpo y luego se encuentra Lfin. No se calcula
+el cuerpo antes de decidir la rama.
+
+\begin{center}\begin{tikzpicture}[>=stealth, node distance=1cm, every node/.style={draw,rounded corners,align=center,font=\small,minimum width=3.5cm,minimum height=.6cm}]
+\node (c) {Evaluar condición};\node (b) [below=of c] {ifFalse c goto Lfin};\node (t) [below=of b] {Cuerpo};\node (f) [below=of t] {Lfin};
+\draw[->] (c)--(b);\draw[->] (b)--node[right,draw=none,minimum width=0cm]{no cero}(t);\draw[->] (t)--(f);\draw[->] (b.east)--++(1,0)|-node[right,draw=none,minimum width=0cm,pos=.2]{cero}(f.east);
+\end{tikzpicture}\end{center}
+
+\begin{verbatim}
+<generar Expr y obtener c>
+ifFalse c goto Lfin
+<generar Stmt>
+Lfin:
+\end{verbatim}
+
+\subsection*{D2. if/else: p17 y p20}\label{d2.-ifelse-p17-y-p20}
+
+La rama verdadera termina con goto Lfin para no caer dentro del else. La
+etiqueta Lelse inicia la alternativa. La distinción Matched/Unmatched ya
+resolvió a qué if pertenece el else; la traducción conserva esa
+estructura.
+
+\begin{center}\begin{tikzpicture}[>=stealth, node distance=.65cm, every node/.style={draw,rounded corners,align=center,font=\small,minimum width=3cm,minimum height=.55cm}]
+\node(c){Evaluar condición};\node(b)[below=of c]{ifFalse c goto Lelse};\node(t)[below left=.8cm and .6cm of b]{Rama verdadera};\node(e)[below right=.8cm and .6cm of b]{Lelse: rama falsa};\node(g)[below=of t]{goto Lfin};\node(f)[below=2.6cm of b]{Lfin};
+\draw[->](c)--(b);\draw[->](b)--node[left,draw=none,minimum width=0cm]{no cero}(t);\draw[->](b)--node[right,draw=none,minimum width=0cm]{cero}(e);\draw[->](t)--(g);\draw[->](g)--(f);\draw[->](e)|-(f);
+\end{tikzpicture}\end{center}
+
+\begin{verbatim}
+<generar Expr y obtener c>
+ifFalse c goto Lelse
+<generar rama verdadera>
+goto Lfin
+Lelse:
+<generar rama alternativa>
+Lfin:
+\end{verbatim}
+
+\subsection*{D3. while: p18 y p21}\label{d3.-while-p18-y-p21}
+
+Linicio debe estar antes de las instrucciones que calculan la condición.
+Así, el salto al inicio vuelve a leer los valores modificados por el
+cuerpo. Poner Linicio después del cálculo usaría una condición vieja y
+podría generar un ciclo incorrecto.
+
+\begin{center}\begin{tikzpicture}[>=stealth,node distance=.8cm,every node/.style={draw,rounded corners,align=center,font=\small,minimum width=4cm,minimum height=.6cm}]
+\node(c){Linicio: evaluar condición};\node(b)[below=of c]{ifFalse c goto Lfin};\node(t)[below=of b]{Cuerpo};\node(g)[below=of t]{goto Linicio};\node(f)[right=1.9cm of b,minimum width=1.3cm]{Lfin};
+\draw[->](c)--(b);\draw[->](b)--node[left,draw=none,minimum width=0cm]{no cero}(t);\draw[->](t)--(g);\draw[->](b)--node[above,draw=none,minimum width=0cm]{cero}(f);\draw[->](g.west)--++(-1,0)|-(c.west);
+\end{tikzpicture}\end{center}
+
+\begin{verbatim}
+Linicio:
+<generar Expr y obtener c>
+ifFalse c goto Lfin
+<generar cuerpo>
+goto Linicio
+Lfin:
+\end{verbatim}
+
+\section*{7. Acciones completas
+p0-p70}\label{acciones-completas-p0-p70}
+
+Las siguientes reglas son normativas para este modelo. p0 es aumentada y
+normalmente no aparece como nodo del árbol devuelto por el parser. Las
+cadenas de paso propagan addr y type; su existencia permite conservar la
+estructura completa para SDT y para la visualización.
+
+\subsection*{p0: Start -\textgreater{}
+Program}\label{p0-start---program}
+
+Propagar Program; raíz aumentada opcional, sin código propio.
+
+\subsection*{p1: Program -\textgreater{}
+Units}\label{p1-program---units}
+
+Obtener Units.list. Determinar modo programa o fragmento. Aplicar los
+pases de registro, validación y generación descritos en 04 y 05. Emitir
+global\_init y cuerpos separados; no insertar main alrededor del texto.
+
+No emitir los cuerpos durante el registro de firmas. La región de
+inicialización global y las regiones de función son separadas; la
+entrada se selecciona por metadatos, no por posición en el listado.
+
+\subsection*{p2: Block -\textgreater{} \{ Items
+\}}\label{p2-block---items}
+
+Abrir ámbito según block\_scope. En el bloque exterior de función
+compartir ámbito con sus parámetros. Visitar Items en orden; cerrar
+ámbito. Sin instrucciones propias.
+
+\subsection*{p3: Items -\textgreater{} Items
+Item}\label{p3-items---items-item}
+
+Visitar Items1 y después Item. Items.falls=Items1.falls AND Item.falls;
+no invertir el orden de la lista recursiva.
+
+\subsection*{p4: Items -\textgreater{}
+epsilon}\label{p4-items---epsilon}
+
+No emitir. Items.falls=true.
+
+\subsection*{p5: Item -\textgreater{} Decl}\label{p5-item---decl}
+
+Visitar Decl. Item.falls=Decl.falls. Sin código propio.
+
+\subsection*{p6: Item -\textgreater{} Stmt}\label{p6-item---stmt}
+
+Visitar Stmt. Item.falls=Stmt.falls. Sin código propio.
+
+\subsection*{p7: Decl -\textgreater{} Type ID Init
+;}\label{p7-decl---type-id-init}
+
+Resolver el símbolo de la declaración. Si local/fragmento: emitir copia
+de Init.addr convertido o cero tipado. Si global: reservar con cero en
+global\_init y emitir su inicializador constante en orden fuente.
+Registrar line del ID. No inicializar parámetros a cero.
+
+Ejemplo: una local int sin inicializador emite copy 0 a su nombre
+vinculado; una float recibe 0.0. Si es parámetro, su carga pertenece al
+protocolo call y no a esta producción.
+
+\subsection*{p8: Type -\textgreater{} int}\label{p8-type---int}
+
+Type.type=int. No emitir.
+
+\subsection*{p9: Type -\textgreater{} float}\label{p9-type---float}
+
+Type.type=float. No emitir.
+
+\subsection*{p10: Type -\textgreater{} char}\label{p10-type---char}
+
+Type.type=char. No emitir.
+
+\subsection*{p11: Init -\textgreater{} = Expr}\label{p11-init---expr}
+
+Visitar Expr; rechazar autolectura del símbolo declarado y tipos
+incompatibles. Init.addr=coerce(Expr.addr, Expr.type, Init.expected). En
+global exigir expresión constante sin identificadores, llamadas ni
+asignaciones.
+
+\subsection*{p12: Init -\textgreater{}
+epsilon}\label{p12-init---epsilon}
+
+Init.present=false; Init.addr=null. No emitir; p7 emite el cero tipado.
+
+\subsection*{p13: Stmt -\textgreater{}
+Matched}\label{p13-stmt---matched}
+
+Visitar Matched y propagar falls. Sin código propio.
+
+\subsection*{p14: Stmt -\textgreater{}
+Unmatched}\label{p14-stmt---unmatched}
+
+Visitar Unmatched y propagar falls. Sin código propio.
+
+\subsection*{p15: Matched -\textgreater{}
+Simple}\label{p15-matched---simple}
+
+Visitar Simple y propagar falls. Sin código propio.
+
+\subsection*{p16: Matched -\textgreater{}
+Block}\label{p16-matched---block}
+
+Visitar Block y propagar falls. Sin código propio.
+
+\subsection*{p17: Matched -\textgreater{} if ( Expr ) Matched else
+Matched}\label{p17-matched---if-expr-matched-else-matched}
+
+IFELSE(Expr, Matched1, Matched2). falls=Matched1.falls OR
+Matched2.falls. Diagrama D2.
+
+\subsection*{p18: Matched -\textgreater{} while ( Expr )
+Matched}\label{p18-matched---while-expr-matched}
+
+WHILE(Expr, Matched). falls=true conservador. Diagrama D3.
+
+\subsection*{p19: Unmatched -\textgreater{} if ( Expr )
+Stmt}\label{p19-unmatched---if-expr-stmt}
+
+IF(Expr, Stmt). falls=true conservador. Diagrama D1.
+
+\subsection*{p20: Unmatched -\textgreater{} if ( Expr ) Matched else
+Unmatched}\label{p20-unmatched---if-expr-matched-else-unmatched}
+
+IFELSE(Expr, Matched, Unmatched). falls=Matched.falls OR
+Unmatched.falls. Diagrama D2.
+
+\subsection*{p21: Unmatched -\textgreater{} while ( Expr )
+Unmatched}\label{p21-unmatched---while-expr-unmatched}
+
+WHILE(Expr, Unmatched). falls=true conservador. Diagrama D3.
+
+\subsection*{p22: Simple -\textgreater{} Expr
+;}\label{p22-simple---expr}
+
+Visitar Expr para conservar sus efectos; descartar addr.
+Simple.falls=true. La asignación es ahora p70, no esta regla.
+
+\subsection*{p23: Simple -\textgreater{} return Expr
+;}\label{p23-simple---return-expr}
+
+Visitar Expr; convertir solo por ensanchamiento al retorno de la función
+actual (int en fragmento). Emitir return con línea del token return.
+falls=false. Retorno termina solo esta activación.
+
+El tipo esperado es el de la función actual. Al ejecutar la instrucción,
+se abandona solo esa activación y se devuelve el valor al llamador; en
+la entrada termina el programa.
+
+\subsection*{p24: Simple -\textgreater{} ;}\label{p24-simple--}
+
+No emitir. Simple.falls=true.
+
+\subsection*{p25: Expr -\textgreater{}
+Equality}\label{p25-expr---equality}
+
+Visitar Equality; copiar addr y type al padre. Sin instrucción propia.
+
+\subsection*{p26: Equality -\textgreater{} Equality ==
+Relation}\label{p26-equality---equality-relation}
+
+BIN(eq, L, R): visitar L; capturar L.addr en temporal de su tipo ANTES
+de visitar R; visitar R; homogeneizar operandos con coerce; emitir eq al
+temporal resultado. La comparación produce int: 0 o 1. La captura
+conserva el valor ante efectos laterales.
+
+\subsection*{p27: Equality -\textgreater{} Equality !=
+Relation}\label{p27-equality---equality-relation}
+
+BIN(ne, L, R): visitar L; capturar L.addr en temporal de su tipo ANTES
+de visitar R; visitar R; homogeneizar operandos con coerce; emitir ne al
+temporal resultado. La comparación produce int: 0 o 1. La captura
+conserva el valor ante efectos laterales.
+
+\subsection*{p28: Equality -\textgreater{}
+Relation}\label{p28-equality---relation}
+
+Visitar Relation; copiar addr y type al padre. Sin instrucción propia.
+
+\subsection*{p29: Relation -\textgreater{} Relation \textless{}
+Add}\label{p29-relation---relation-add}
+
+BIN(lt, L, R): visitar L; capturar L.addr en temporal de su tipo ANTES
+de visitar R; visitar R; homogeneizar operandos con coerce; emitir lt al
+temporal resultado. La comparación produce int: 0 o 1. La captura
+conserva el valor ante efectos laterales.
+
+\subsection*{p30: Relation -\textgreater{} Relation \textless=
+Add}\label{p30-relation---relation-add}
+
+BIN(le, L, R): visitar L; capturar L.addr en temporal de su tipo ANTES
+de visitar R; visitar R; homogeneizar operandos con coerce; emitir le al
+temporal resultado. La comparación produce int: 0 o 1. La captura
+conserva el valor ante efectos laterales.
+
+\subsection*{p31: Relation -\textgreater{} Relation \textgreater{}
+Add}\label{p31-relation---relation-add}
+
+BIN(gt, L, R): visitar L; capturar L.addr en temporal de su tipo ANTES
+de visitar R; visitar R; homogeneizar operandos con coerce; emitir gt al
+temporal resultado. La comparación produce int: 0 o 1. La captura
+conserva el valor ante efectos laterales.
+
+\subsection*{p32: Relation -\textgreater{} Relation \textgreater=
+Add}\label{p32-relation---relation-add}
+
+BIN(ge, L, R): visitar L; capturar L.addr en temporal de su tipo ANTES
+de visitar R; visitar R; homogeneizar operandos con coerce; emitir ge al
+temporal resultado. La comparación produce int: 0 o 1. La captura
+conserva el valor ante efectos laterales.
+
+\subsection*{p33: Relation -\textgreater{}
+Add}\label{p33-relation---add}
+
+Visitar Add; copiar addr y type al padre. Sin instrucción propia.
+
+\subsection*{p34: Add -\textgreater{} Add +
+Mul}\label{p34-add---add-mul}
+
+BIN(add, L, R): visitar L; capturar L.addr en temporal de su tipo ANTES
+de visitar R; visitar R; homogeneizar operandos con coerce; emitir add
+al temporal resultado. El resultado es float si algún operando es float;
+en otro caso es int, con char promovido a int. La captura conserva el
+valor ante efectos laterales.
+
+\subsection*{p35: Add -\textgreater{} Add -
+Mul}\label{p35-add---add---mul}
+
+BIN(sub, L, R): visitar L; capturar L.addr en temporal de su tipo ANTES
+de visitar R; visitar R; homogeneizar operandos con coerce; emitir sub
+al temporal resultado. El resultado es float si algún operando es float;
+en otro caso es int, con char promovido a int. La captura conserva el
+valor ante efectos laterales.
+
+\subsection*{p36: Add -\textgreater{} Mul}\label{p36-add---mul}
+
+Visitar Mul; copiar addr y type al padre. Sin instrucción propia.
+
+\subsection*{p37: Mul -\textgreater{} Mul *
+Unary}\label{p37-mul---mul-unary}
+
+BIN(mul, L, R): visitar L; capturar L.addr en temporal de su tipo ANTES
+de visitar R; visitar R; homogeneizar operandos con coerce; emitir mul
+al temporal resultado. El resultado es float si algún operando es float;
+en otro caso es int, con char promovido a int. La captura conserva el
+valor ante efectos laterales.
+
+\subsection*{p38: Mul -\textgreater{} Mul /
+Unary}\label{p38-mul---mul-unary}
+
+BIN(div, L, R): visitar L; capturar L.addr en temporal de su tipo ANTES
+de visitar R; visitar R; homogeneizar operandos con coerce; emitir div
+al temporal resultado. La división produce float si algún operando es
+float; en otro caso produce int y trunca hacia cero. Divisor cero se
+controla en ejecución. La captura conserva el valor ante efectos
+laterales.
+
+\subsection*{p39: Mul -\textgreater{} Mul \%
+Unary}\label{p39-mul---mul-unary}
+
+BIN(mod, L, R): visitar L; capturar L.addr en temporal de su tipo ANTES
+de visitar R; visitar R; homogeneizar operandos con coerce; emitir mod
+al temporal resultado. El resto admite solo operandos integrales, con
+char promovido a int, y produce int. Divisor cero se controla en
+ejecución. La captura conserva el valor ante efectos laterales.
+
+\subsection*{p40: Mul -\textgreater{} Unary}\label{p40-mul---unary}
+
+Visitar Unary; copiar addr y type al padre. Sin instrucción propia.
+
+\subsection*{p41: Unary -\textgreater{} +
+Unary}\label{p41-unary---unary}
+
+Visitar Unary1; k=promote(Unary1.type); t=newtemp(k); gen(copy,
+Unary1.addr, null, t); Unary.addr=t; Unary.type=k.
+
+\subsection*{p42: Unary -\textgreater{} -
+Unary}\label{p42-unary-----unary}
+
+Visitar Unary1; k=promote(Unary1.type); t=newtemp(k); gen(neg,
+Unary1.addr, null, t); Unary.addr=t; Unary.type=k.
+
+\subsection*{p43: Unary -\textgreater{} !
+Unary}\label{p43-unary---unary}
+
+Visitar Unary1; t=newtemp(int); gen(not, Unary1.addr, null, t);
+Unary.addr=t; Unary.type=int.
+
+\subsection*{p44: Unary -\textgreater{}
+Primary}\label{p44-unary---primary}
+
+Visitar Primary; copiar addr y type al padre. Sin instrucción propia.
+
+\subsection*{p45: Primary -\textgreater{} ID}\label{p45-primary---id}
+
+Primary.addr=binding{[}ID{]}.ir; Primary.type=binding{[}ID{]}.type. Debe
+ser variable visible, no función usada como valor. No emitir.
+
+\subsection*{p46: Primary -\textgreater{}
+INT}\label{p46-primary---int}
+
+Primary.addr=valor entero del token; Primary.type=int. No emitir.
+
+\subsection*{p47: Primary -\textgreater{}
+FLOAT}\label{p47-primary---float}
+
+Primary.addr=valor float del token; Primary.type=float. No emitir.
+
+\subsection*{p48: Primary -\textgreater{}
+CHAR}\label{p48-primary---char}
+
+Primary.addr=código del carácter validado/decodificado;
+Primary.type=char. No emitir.
+
+\subsection*{p49: Primary -\textgreater{}
+STRING}\label{p49-primary---string}
+
+Rechazar STRING en SDT con SEM005; no tiene dirección ni TAC ejecutable.
+
+\subsection*{p50: Primary -\textgreater{} ( Expr
+)}\label{p50-primary---expr}
+
+Visitar Expr; Primary.addr=Expr.addr; Primary.type=Expr.type. Sin
+instrucción propia ni nuevo ámbito.
+
+\subsection*{p51: Units -\textgreater{} Units
+Unit}\label{p51-units---units-unit}
+
+Units.list=Units\_1.list concatenada con {[}Unit{]}. No emitir por sí
+sola.
+
+\subsection*{p52: Units -\textgreater{} Unit}\label{p52-units---unit}
+
+Units.list={[}Unit{]}. No emitir.
+
+\subsection*{p53: Unit -\textgreater{} Decl}\label{p53-unit---decl}
+
+Unit.kind=declaration; Unit.node=Decl. Validar/generar según el modo; no
+duplicar visitas.
+
+\subsection*{p54: Unit -\textgreater{} Stmt}\label{p54-unit---stmt}
+
+Unit.kind=statement; Unit.node=Stmt. Permitido solo en modo fragmento;
+en programa con funciones produce SEM012.
+
+\subsection*{p55: Unit -\textgreater{}
+Function}\label{p55-unit---function}
+
+Unit.kind=function; Unit.node=Function. Activa modo programa; no
+ejecutar su cuerpo durante registro.
+
+\subsection*{p56: Function -\textgreater{} Type FunctionName (
+ParamsOpt )
+Block}\label{p56-function---type-functionname-paramsopt-block}
+
+Pase A: registrar nombre, retorno y parámetros de todas las funciones;
+rechazar duplicados. Pase B: abrir ámbito de función, declarar
+parámetros, validar Block; guardar binding/type\_of. Generación: crear
+región functions{[}name{]}, traducir cuerpo una vez; si falls, return
+cero del tipo. No ejecutar el cuerpo en global\_init.
+
+El ámbito ya lo asignó SDT. Los parámetros registrados se escriben en
+params en orden fuente. Al terminar la generación del cuerpo, añadir
+retorno cero tipado si falls es verdadero. Restaurar la región y el
+contexto anteriores antes de continuar con otra función.
+
+\subsection*{p57: FunctionName -\textgreater{}
+ID}\label{p57-functionname---id}
+
+FunctionName.name=ID.lexeme; no emitir.
+
+\subsection*{p58: FunctionName -\textgreater{}
+main}\label{p58-functionname---main}
+
+FunctionName.name=``main''; exigir firma int main() en validación; no
+emitir.
+
+\subsection*{p59: ParamsOpt -\textgreater{}
+Params}\label{p59-paramsopt---params}
+
+ParamsOpt.list=Params.list; no emitir.
+
+\subsection*{p60: ParamsOpt -\textgreater{}
+epsilon}\label{p60-paramsopt---epsilon}
+
+ParamsOpt.list={[}{]}; no emitir.
+
+\subsection*{p61: Params -\textgreater{} Params ,
+Param}\label{p61-params---params-param}
+
+Params.list=Params\_1.list+{[}Param{]}; conservar orden, sin emitir.
+
+\subsection*{p62: Params -\textgreater{}
+Param}\label{p62-params---param}
+
+Params.list={[}Param{]}; no emitir.
+
+\subsection*{p63: Param -\textgreater{} Type
+ID}\label{p63-param---type-id}
+
+Param=(Type.type, ID). Registrar en ámbito exterior del cuerpo de su
+función; rechazar nombres repetidos. El ejecutor enlaza argumentos a
+estos símbolos al crear marco, sin copia de cero.
+
+\subsection*{p64: Primary -\textgreater{} ID ( ArgsOpt
+)}\label{p64-primary---id-argsopt}
+
+CALL(ID.lexeme, ArgsOpt.list): resolver firma global salvo nombre oculto
+por variable; verificar cantidad/tipos; evaluar argumentos
+izq-\textgreater der, convertir y capturar cada valor en temporal
+inmediatamente; emitir arg contiguos y luego call a nuevo temporal del
+tipo retorno. Guardar línea del identificador.
+
+\subsection*{p65: Primary -\textgreater{} main ( ArgsOpt
+)}\label{p65-primary---main-argsopt}
+
+CALL(``main'', ArgsOpt.list), igual que p64; admite recursión con límite
+de marcos.
+
+\subsection*{p66: ArgsOpt -\textgreater{}
+Args}\label{p66-argsopt---args}
+
+ArgsOpt.list=Args.list; lista de nodos Expr, sin evaluación anticipada.
+
+\subsection*{p67: ArgsOpt -\textgreater{}
+epsilon}\label{p67-argsopt---epsilon}
+
+ArgsOpt.list={[}{]}; no emitir.
+
+\subsection*{p68: Args -\textgreater{} Args ,
+Expr}\label{p68-args---args-expr}
+
+Args.list=Args\_1.list+{[}Expr{]}; conservar orden. CALL visita y
+captura cada Expr antes de evaluar la siguiente.
+
+\subsection*{p69: Args -\textgreater{} Expr}\label{p69-args---expr}
+
+Args.list={[}Expr{]}; sin emitir por sí sola.
+
+\subsection*{p70: Expr -\textgreater{} ID =
+Expr}\label{p70-expr---id-expr}
+
+Resolver ID; visitar Expr del lado derecho; aplicar coerce al tipo del
+destino; emitir copy. Expr.addr=destino; Expr.type=tipo destino.
+Expresión de asignación asociativa por la derecha. Guardar línea del ID.
+
+Resolver el destino usando binding de la hoja izquierda, no buscando por
+texto al final de la compilación. Para a=b=3, generar la asignación
+interior primero y usar su valor como fuente de la exterior.
+
+\section*{8. Ejemplo completo de
+aplicación}\label{ejemplo-completo-de-aplicaciuxf3n}
+
+Para \texttt{int\ main()\{int\ x=2+3*4;\ return\ x;\}}, p37 calcula la
+multiplicación dentro de Mul. p34 recibe ese valor como operando derecho
+de la suma. p11 entrega el resultado convertido del inicializador; p7 lo
+copia a x. p23 genera return con el valor de x. p56 cierra el cuerpo en
+su región y p1 conserva main como entrada.
+
+La cadena Primary-\textgreater Unary-\textgreater Mul no significa
+volver a leer el literal en cada nivel ni emitir una copia por cada
+nivel de precedencia. Las reglas de paso propagan el mismo addr. Las
+copias adicionales solo pertenecen a las decisiones explícitas del
+modelo, como capturar operandos o argumentos.
+
+\section*{9. Controles de
+implementación}\label{controles-de-implementaciuxf3n}
+
+Una producción nueva sin acción definida debe causar un error del
+generador en desarrollo, no ignorarse silenciosamente. Todas las p0-p70
+tienen una acción o una declaración explícita de que no generan código
+propio. Todos los operadores se corresponden con el catálogo TAC del
+documento 05.
+
+Las instrucciones deben mantener tipos y posiciones. Las cinco
+producciones de control usan una de las tres plantillas D1-D3. Las
+pruebas deben comprobar tanto los caminos que se ejecutan como los que
+se saltan. La cobertura de una producción no demuestra por sí sola que
+se preserven todos los valores; por eso se incluyen shadowing, llamadas
+anidadas y capturas con efectos laterales.
+
+\end{document}

@@ -1,0 +1,29 @@
+No terminal,FIRST,FOLLOW
+Add,! ( + - CHAR FLOAT ID INT STRING main,"!= ) + , - ; < <= == > >="
+Args,! ( + - CHAR FLOAT ID INT STRING main,") ,"
+ArgsOpt,! ( + - CHAR FLOAT ID INT STRING epsilon main,)
+Block,{,! $ ( + - ; CHAR FLOAT ID INT STRING char else float if int main return while { }
+Decl,char float int,! $ ( + - ; CHAR FLOAT ID INT STRING char float if int main return while { }
+Equality,! ( + - CHAR FLOAT ID INT STRING main,"!= ) , ; =="
+Expr,! ( + - CHAR FLOAT ID INT STRING main,") , ;"
+Function,char float int,! $ ( + - ; CHAR FLOAT ID INT STRING char float if int main return while {
+FunctionName,ID main,(
+Init,= epsilon,;
+Item,! ( + - ; CHAR FLOAT ID INT STRING char float if int main return while {,! ( + - ; CHAR FLOAT ID INT STRING char float if int main return while { }
+Items,! ( + - ; CHAR FLOAT ID INT STRING char epsilon float if int main return while {,! ( + - ; CHAR FLOAT ID INT STRING char float if int main return while { }
+Matched,! ( + - ; CHAR FLOAT ID INT STRING if main return while {,! $ ( + - ; CHAR FLOAT ID INT STRING char else float if int main return while { }
+Mul,! ( + - CHAR FLOAT ID INT STRING main,"!= % ) * + , - / ; < <= == > >="
+Param,char float int,") ,"
+Params,char float int,") ,"
+ParamsOpt,char epsilon float int,)
+Primary,( CHAR FLOAT ID INT STRING main,"!= % ) * + , - / ; < <= == > >="
+Program,! ( + - ; CHAR FLOAT ID INT STRING char float if int main return while {,$
+Relation,! ( + - CHAR FLOAT ID INT STRING main,"!= ) , ; < <= == > >="
+Simple,! ( + - ; CHAR FLOAT ID INT STRING main return,! $ ( + - ; CHAR FLOAT ID INT STRING char else float if int main return while { }
+Start,! ( + - ; CHAR FLOAT ID INT STRING char float if int main return while {,$
+Stmt,! ( + - ; CHAR FLOAT ID INT STRING if main return while {,! $ ( + - ; CHAR FLOAT ID INT STRING char float if int main return while { }
+Type,char float int,ID main
+Unary,! ( + - CHAR FLOAT ID INT STRING main,"!= % ) * + , - / ; < <= == > >="
+Unit,! ( + - ; CHAR FLOAT ID INT STRING char float if int main return while {,! $ ( + - ; CHAR FLOAT ID INT STRING char float if int main return while {
+Units,! ( + - ; CHAR FLOAT ID INT STRING char float if int main return while {,! $ ( + - ; CHAR FLOAT ID INT STRING char float if int main return while {
+Unmatched,if while,! $ ( + - ; CHAR FLOAT ID INT STRING char float if int main return while { }

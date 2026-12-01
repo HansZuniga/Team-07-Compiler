@@ -1,0 +1,856 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[provide=*,spanish]{babel}
+\usepackage[margin=2cm,headheight=14pt]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,array,tabularx,longtable,booktabs,enumitem,fancyhdr,listings,upquote}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=*,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.1}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Team 07\quad Parser y SDT}\fancyhead[R]{\small Model Designer}
+\fancyfoot[R]{\thepage}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false,upquote=true,frame=none}
+\newcommand{\titulo}[1]{{\Large\bfseries #1}\par\vspace{5pt}}
+
+\usepackage{calc,etoolbox,fancyvrb,tikz}
+\usetikzlibrary{positioning}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{longtable}{\small}
+\setcounter{secnumdepth}{0}
+\sloppy
+\begin{document}
+\titulo{08. Casos de prueba y resultados
+esperados}\label{casos-de-prueba-y-resultados-esperados}
+
+\section*{1. Propósito y método}\label{propuxf3sito-y-muxe9todo}
+
+Las pruebas confrontan el diseño con entradas concretas, no solo con
+diagramas. Cada caso contiene fuente, resultado esperado razonado,
+configuración cuando difiere de la normal y comparación con el modelo
+ejecutable. El esperado no se obtiene copiando ciegamente lo que imprime
+el compilador que se pretende validar.
+
+Se usaron el lexer, el adaptador y el parser del repositorio recibido,
+cargando la gramática y ACTION/GOTO ampliados. La validación semántica,
+generación TAC y ejecución pertenecen al modelo de referencia del
+paquete. Esta separación permite comprobar el contrato antes de que el
+desarrollador termine su integración; no equivale a afirmar que la
+aplicación final ya pasó estas pruebas.
+
+\section*{2. Resumen de evidencia}\label{resumen-de-evidencia}
+
+Se verificaron 41 casos nuevos, con 41 coincidencias entre esperado y
+resultado de referencia. Los árboles alcanzaron las 70 producciones de
+lenguaje, p1-p70. p0 es la producción aumentada de aceptación y no
+necesita aparecer como nodo reducido. La colección produjo 301 estados
+sin conflictos.
+
+Además se revisaron los resúmenes de los 43 casos anteriores de
+parsing/SDT: 41 conservaron su resultado y dos cambiaron por la
+ampliación deliberada del alcance. No se ejecutó aquí todo el conjunto
+pytest del repositorio ni se certificó el ejecutor pendiente de
+integración.
+
+\section*{3. Convenciones de ejecución y
+salida}\label{convenciones-de-ejecuciuxf3n-y-salida}
+
+La entrada por defecto es main en un programa con funciones o
+\textbf{fragment} en un fragmento. Una biblioteca sin main exige
+seleccionar una función. Los valores retornados se muestran como salida
+de la herramienta; no son impresiones del lenguaje fuente.
+
+\begin{verbatim}
+Parsing Success!
+SDT Verified!
+Return value: valor
+\end{verbatim}
+
+En error semántico se conserva Parsing Success! y se emite SDT error in
+line n con su código en los detalles. En error runtime se conservan
+ambos mensajes de éxito previos y se agrega Runtime error in line n con
+su código. Un fallo de parsing no permite llegar a SDT.
+
+Por defecto se permiten 100000 instrucciones y 64 marcos. Los casos de
+límite usan configuraciones pequeñas cuando se indica. Debe compararse
+fase, código, línea y valor correspondiente; no solo que «salga un
+error».
+
+\section*{4. Cobertura funcional
+prevista}\label{cobertura-funcional-prevista}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Área
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Casos principales
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué se comprueba
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Fragmentos y globales & 01, 02, 03, 18, 20 & Entrada sin main, uso
+global y reserva/inicialización. \\
+Funciones & 04-07, 10, 11, 35, 40 & Parámetros, llamada adelantada,
+recursión, efectos y entrada explícita. \\
+Capturas & 12 y 13 & Valor izquierdo y argumentos preservados antes de
+efectos posteriores. \\
+Tipos & 09, 14, 25, 37, 39, 41 & Ensanchamientos, estrechamiento
+rechazado, STRING y float no finito. \\
+Control y ámbitos & 08, 15-17, 19, 38 & Bloques, while, else cercano,
+retorno temprano y caída. \\
+Errores semánticos & 22-29 y 34 & Duplicados, llamada, aridad,
+autolectura, globales y firma main. \\
+Errores runtime & 30-33, 35, 40, 41 & Código, fase, línea y
+presupuestos. \\
+\end{longtable}
+
+\section*{5. Fichas completas de los 41
+casos}\label{fichas-completas-de-los-41-casos}
+
+Cada fuente es exactamente la usada en la verificación. El cálculo
+esperado se expresa antes del resultado observado. Para fallos estáticos
+o dinámicos se indica la regla que debe activarse. En los programas
+compactados en una línea, la línea esperada puede ser 1: no se
+reformateó el fuente para evitar alterar esa posición.
+
+\subsection*{Caso 01.
+01\_fragment\_decl.c}\label{caso-01.-01_fragment_decl.c}
+
+\begin{verbatim}
+int x=10;
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Declaración válida; fragmento sin return
+termina en 0.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 0; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 02.
+02\_fragment\_assign.c}\label{caso-02.-02_fragment_assign.c}
+
+\begin{verbatim}
+int x=10; x=x+2; return x;
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} 10+2=12.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 12; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 03.
+03\_global\_main.c}\label{caso-03.-03_global_main.c}
+
+\begin{verbatim}
+int x=10;
+int main(){return x;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} main consulta x global.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 10; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 04.
+04\_function\_params.c}\label{caso-04.-04_function_params.c}
+
+\begin{verbatim}
+int sumar(int a,int b){return a+b;}
+int main(){return sumar(2,3);}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} 2+3=5.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 5; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 05.
+05\_professor\_function.c}\label{caso-05.-05_professor_function.c}
+
+\begin{verbatim}
+int function(int a){return a=a+1;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Entrada function con a=4; asignación
+expresión devuelve 5.
+
+\textbf{Configuración:} entrada function; argumentos {[}4{]}.
+
+\textbf{Esperado:} Retorno 5; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 06.
+06\_forward\_call.c}\label{caso-06.-06_forward_call.c}
+
+\begin{verbatim}
+int main(){return doble(3);}
+int doble(int x){return x*2;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Firmas registradas antes de validar
+cuerpos; 3*2=6.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 6; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 07. 07\_recursion.c}\label{caso-07.-07_recursion.c}
+
+\begin{verbatim}
+int fact(int n){if(n<=1)return 1;return n*fact(n-1);}
+int main(){return fact(5);}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} 5\emph{4}3\emph{2}1=120; cada llamada
+conserva su n.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 120; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 08.
+08\_global\_shadow.c}\label{caso-08.-08_global_shadow.c}
+
+\begin{verbatim}
+int x=10;
+int f(int x){return x+1;}
+int main(){int x=2;return f(x)+x;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} f(2)=3; x local de main=2; global no
+altera resultado.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 5; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 09.
+09\_float\_call.c}\label{caso-09.-09_float_call.c}
+
+\begin{verbatim}
+float mitad(float x){return x/2;}
+int main(){float z=mitad(7);if(z==3.5)return 1;else return 0;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Argumento 7 se ensancha; división
+real7/2=3.5.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 1; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 10.
+10\_global\_write.c}\label{caso-10.-10_global_write.c}
+
+\begin{verbatim}
+int g=1;
+int inc(){g=g+1;return g;}
+int main(){inc();inc();return g;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Dos llamadas actualizan la misma
+global:1-\textgreater2-\textgreater3.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 3; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 11.
+11\_nested\_calls.c}\label{caso-11.-11_nested_calls.c}
+
+\begin{verbatim}
+int add(int a,int b){return a+b;}
+int main(){return add(add(1,2),add(3,4));}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Resultados internos3y7; externos10;
+argumentos separados por llamada.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 10; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 12.
+12\_left\_value\_snapshot.c}\label{caso-12.-12_left_value_snapshot.c}
+
+\begin{verbatim}
+int main(){int x=1;return x+(x=2);}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Orden definido izq-\textgreater der:
+capturar1 antes de asignar2; 1+2=3. Es política educativa, no garantía C
+para expresiones no secuenciadas.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 3; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+Este caso prueba el orden definido por el lenguaje educativo. No se usa
+para afirmar que las mismas expresiones con efectos tengan un resultado
+portátil garantizado en C.
+
+\subsection*{Caso 13.
+13\_argument\_snapshot.c}\label{caso-13.-13_argument_snapshot.c}
+
+\begin{verbatim}
+int add(int a,int b){return a+b;}
+int main(){int x=1;return add(x,x=2);}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Capturar primer argumento1 antes de
+segundo2; retorna3 según orden definido.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 3; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+Este caso prueba el orden definido por el lenguaje educativo. No se usa
+para afirmar que las mismas expresiones con efectos tengan un resultado
+portátil garantizado en C.
+
+\subsection*{Caso 14.
+14\_widen\_char.c}\label{caso-14.-14_widen_char.c}
+
+\begin{verbatim}
+char letra(char c){return c;}
+int main(){return letra('a');}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} char'a'=97; retorno char se ensancha a
+int.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 97; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 15.
+15\_empty\_main.c}\label{caso-15.-15_empty_main.c}
+
+\begin{verbatim}
+int main(){}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Caída de main retorna0.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 0; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 16. 16\_while.c}\label{caso-16.-16_while.c}
+
+\begin{verbatim}
+int main(){int i=0;int s=0;while(i<4){s=s+i;i=i+1;}return s;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} 0+1+2+3=6.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 6; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 17. 17\_dangling.c}\label{caso-17.-17_dangling.c}
+
+\begin{verbatim}
+int main(){int x=0;if(1)if(0)x=1;else x=2;return x;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} else al if interior.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 2; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 18.
+18\_default\_global.c}\label{caso-18.-18_default_global.c}
+
+\begin{verbatim}
+int g;
+int main(){return g;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Global sin inicializador se pone en0
+antes de main.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 0; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 19.
+19\_early\_return.c}\label{caso-19.-19_early_return.c}
+
+\begin{verbatim}
+int f(){return 3;int x=1/0;}
+int main(){return f();}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Código después de return no se ejecuta.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 3; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 20.
+20\_global\_const.c}\label{caso-20.-20_global_const.c}
+
+\begin{verbatim}
+int g=2+3*4;
+int main(){return g;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Inicialización globalconstante14 antes
+de main.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 14; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 21.
+21\_negative\_div.c}\label{caso-21.-21_negative_div.c}
+
+\begin{verbatim}
+int main(){return -7/3 + -7%3;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} -2 + -1=-3.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno -3; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 22.
+22\_parameter\_duplicate.c}\label{caso-22.-22_parameter_duplicate.c}
+
+\begin{verbatim}
+int f(int x){int x=2;return x;}
+int main(){return f(1);}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Parámetro y bloque exterior comparten
+ámbito.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase semantic; código SEM001; línea 1.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 23.
+23\_wrong\_arity.c}\label{caso-23.-23_wrong_arity.c}
+
+\begin{verbatim}
+int f(int x){return x;}
+int main(){return f();}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Falta un argumento.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase semantic; código SEM010; línea 2.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 24.
+24\_undefined\_call.c}\label{caso-24.-24_undefined_call.c}
+
+\begin{verbatim}
+int main(){return desconocida(1);}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Función no definida.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase semantic; código SEM009; línea 1.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 25.
+25\_narrow\_argument.c}\label{caso-25.-25_narrow_argument.c}
+
+\begin{verbatim}
+int f(int x){return x;}
+int main(){return f(1.5);}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} float-\textgreater int rechazado.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase semantic; código SEM003; línea 2.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 26.
+26\_duplicate\_function.c}\label{caso-26.-26_duplicate_function.c}
+
+\begin{verbatim}
+int f(){return 1;}
+int f(){return 2;}
+int main(){return f();}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Firmaexterna duplicada.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase semantic; código SEM001; línea 2.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 27. 27\_self\_init.c}\label{caso-27.-27_self_init.c}
+
+\begin{verbatim}
+int main(){int x=x;return x;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Autolectura rechazada aunque el SDT
+antiguo la admita.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase semantic; código SEM008; línea 1.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 28.
+28\_global\_dynamic.c}\label{caso-28.-28_global_dynamic.c}
+
+\begin{verbatim}
+int f(){return 1;}
+int g=f();
+int main(){return g;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Inicializador global requiere expresión
+constante; no llamada.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase semantic; código SEM011; línea 2.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 29.
+29\_top\_statement\_mixed.c}\label{caso-29.-29_top_statement_mixed.c}
+
+\begin{verbatim}
+int g=1;
+g=g+1;
+int main(){return g;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Si hay funciones, declaraciones externas
+y funciones solamente.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase semantic; código SEM012; línea 2.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 30.
+30\_runtime\_callee.c}\label{caso-30.-30_runtime_callee.c}
+
+\begin{verbatim}
+int divide(int d){
+    return 10/d;
+}
+int main(){return divide(0);}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Diagnóstico apunta a / en función
+llamada, no línea del call.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase runtime; código RUN001; línea 2.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 31. 31\_infinite.c}\label{caso-31.-31_infinite.c}
+
+\begin{verbatim}
+int main(){
+while(1){;}
+}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} La condición constante1 y goto comparten
+línea2; límite200.
+
+\textbf{Configuración:} límite de instrucciones 200.
+
+\textbf{Esperado:} Fase runtime; código RUN003; línea 2.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 32.
+32\_call\_depth.c}\label{caso-32.-32_call_depth.c}
+
+\begin{verbatim}
+int f(){return f();}
+int main(){return f();}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Recursión sin caso base; marco8 se
+bloquea al crear el siguiente.
+
+\textbf{Configuración:} límite de marcos 8.
+
+\textbf{Esperado:} Fase runtime; código RUN006; línea 1.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 33. 33\_modzero.c}\label{caso-33.-33_modzero.c}
+
+\begin{verbatim}
+int main(){
+return 7%0;
+}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Modulo por cero al ejecutar línea2.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase runtime; código RUN002; línea 2.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 34.
+34\_main\_signature.c}\label{caso-34.-34_main_signature.c}
+
+\begin{verbatim}
+float main(){return 1.0;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} main debe devolver int.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase semantic; código SEM013; línea 1.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 35.
+35\_library\_no\_entry.c}\label{caso-35.-35_library_no_entry.c}
+
+\begin{verbatim}
+int f(int x){return x;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Sin main, para ejecutar hay que
+seleccionar --entry f y argumentos.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase runtime; código RUN007; línea 1.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+La ausencia de main no invalida la biblioteca. El error aparece al
+intentar ejecutarla sin elegir una entrada, después de que la estructura
+y sus tipos se validaron.
+
+\subsection*{Caso 36. 36\_no\_void.c}\label{caso-36.-36_no_void.c}
+
+\begin{verbatim}
+int main(void){return 0;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} void no se incluye: parámetros vacíos se
+escriben ().
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase syntax; código SYNTAX; línea 1.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 37. 37\_string.c}\label{caso-37.-37_string.c}
+
+\begin{verbatim}
+int main(){int x="hola";return x;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} STRING se reconoce pero se rechaza
+semánticamente.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase semantic; código SEM005; línea 1.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 38.
+38\_unmatched\_control.c}\label{caso-38.-38_unmatched_control.c}
+
+\begin{verbatim}
+int main(){int x=0;if(0)x=1;else if(1)x=2;while(x<3)if(1)x=x+1;return x;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Ejercita elseunmatched y whileunmatched.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 3; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 39.
+39\_all\_operators.c}\label{caso-39.-39_all_operators.c}
+
+\begin{verbatim}
+int main(){char c='a';float f=+c;int z=0;z=(1<2)+(1<=1)+(2>1)+(2>=2)+(1==1)+(1!=2);z=z+!0;
+  z=z+(8-3-1);z=z+(2*3);z=z+(7/3);z=z+(7%3);;{;}return z;}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} 6 comparaciones+1+4+6+2+1=20; incluye
+Typechar, float, unario+, vacios.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Retorno 20; parsing y SDT correctos.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 40. 40\_main\_call.c}\label{caso-40.-40_main_call.c}
+
+\begin{verbatim}
+int main(){return main();}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Llamada a main ejercita p65 y se detiene
+por límite de marcos.
+
+\textbf{Configuración:} límite de marcos 8.
+
+\textbf{Esperado:} Fase runtime; código RUN006; línea 1.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\subsection*{Caso 41. 41\_nonfinite.c}\label{caso-41.-41_nonfinite.c}
+
+\begin{verbatim}
+int main(){
+float x=100000000000000000000.0;
+while(x>0.0){x=x*x;}
+return 0;
+}
+\end{verbatim}
+
+\textbf{Razonamiento esperado:} Cuadrados sucesivos hacen no finito el
+float; operador en línea3.
+
+\textbf{Configuración:} entrada y presupuestos por defecto.
+
+\textbf{Esperado:} Fase runtime; código RUN005; línea 3.
+\textbf{Verificado:} coincide en el modelo de referencia.
+
+\section*{6. Migración de la regresión
+anterior}\label{migraciuxf3n-de-la-regresiuxf3n-anterior}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Caso anterior
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado anterior
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado con el modelo ampliado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+syntax/05\_code\_after\_main.c & Parsing error in line 4. & Parsing
+Success! y SDT Verified!: ahora la declaración posterior es global
+válida. \\
+syntax/08\_function\_call.c & Parsing error in line 3. & Parsing
+Success! y SDT error in line 3: la llamada tiene sintaxis válida, pero
+no existe su función. \\
+Otros 41 casos & Resúmenes de las categorías originales. & Se conserva
+el mismo resumen de fase y línea revisado. \\
+\end{longtable}
+
+No se deben borrar las dos pruebas para mantener una cifra de aprobados.
+Deben cambiarse de clasificación o actualizarse sus esperados con la
+explicación del nuevo contrato. Los tests internos que fijaban IDs de
+estados, raíz de main o rutas de hijos también deben adaptarse
+conscientemente.
+
+\section*{7. Cómo interpretar la
+cobertura}\label{cuxf3mo-interpretar-la-cobertura}
+
+Cobertura de producciones significa que cada p1-p70 apareció al menos
+una vez en los árboles de los casos analizados. No significa que cada
+combinación de tipos, cada rama de todos los programas o todos los
+estados del autómata se hayan ejecutado. Tampoco prueba ausencia de
+errores para entradas arbitrariamente largas.
+
+Por eso la evidencia combina cobertura de reglas con casos específicos
+de semántica y ejecución: capturas, shadowing, retorno temprano, llamada
+anidada, recursión, tipos, inicialización y presupuestos. Al extender el
+lenguaje se añaden oráculos antes de integrar el nuevo comportamiento y
+se revisan los anteriores que cambien de significado.
+
+\section*{8. Ejecución reproducible del
+contrato}\label{ejecuciuxf3n-reproducible-del-contrato}
+
+Desde el paquete completo de diseño se regeneran tablas con
+herramientas/generar\_modelo.py. Después
+herramientas/verificar\_modelo.py recibe la ruta a src/main del
+repositorio original y comprueba los 41 casos con sus recursos
+ampliados. herramientas/verificar\_regresion\_v1.py compara los 43
+resúmenes anteriores.
+
+Estos documentos PDF contienen el contrato, fuentes y resultados
+legibles. Los archivos ejecutables y JSON permanecen en el paquete
+técnico entregado previamente. La aplicación del desarrollador debe
+sustituir el modelo de referencia en la validación final; no basta con
+volver a ejecutar el verificador y declarar completa la web.
+
+\section*{9. Criterio de cierre de la entrega
+final}\label{criterio-de-cierre-de-la-entrega-final}
+
+En este documento, \textbf{la web} se refiere a \textbf{Team-07-Web}, la
+página existente del equipo. Al integrar el modelo de \textbf{71
+producciones y 301 estados CLR(1)}, deben regenerarse sus datos
+estáticos \texttt{compiler-data.js}, \texttt{cases-data.js} y
+\texttt{demo-results.js} a partir de los recursos y pruebas del modelo
+ampliado. También deben actualizarse sus textos, ejemplos y navegación
+para que coincidan con el backend; no deben conservarse datos del modelo
+anterior de 51 producciones y 161 estados.
+
+La integración queda comprobada cuando la aplicación real acepta
+fragmentos, globales y funciones dentro del alcance; produce los
+resultados manuales; rechaza tipos, nombres y llamadas inválidos;
+conserva líneas fuente; y detiene los errores runtime sin traceback.
+Deben quedar actualizados los recursos, los visitantes, el formato TAC,
+el linker, el ejecutor, las pruebas y los textos de la web.
+
+No es criterio de aceptación compilar «cualquier C». Si una prueba usa
+punteros, stdio, void o múltiples archivos, primero se identifica que
+queda fuera del alcance documentado. Se puede ampliar el proyecto
+después, pero cada ampliación requiere gramática, semántica, TAC y
+pruebas consistentes.
+
+\end{document}

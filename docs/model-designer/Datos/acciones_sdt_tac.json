@@ -1,0 +1,642 @@
+[
+  {
+    "id": 0,
+    "lhs": "Start",
+    "rhs": [
+      "Program"
+    ],
+    "action": "Propagar Program; raíz aumentada opcional, sin código propio."
+  },
+  {
+    "id": 1,
+    "lhs": "Program",
+    "rhs": [
+      "Units"
+    ],
+    "action": "Obtener Units.list. Determinar modo programa o fragmento. Aplicar los pases de registro, validación y generación descritos en 04 y 05. Emitir global_init y cuerpos separados; no insertar main alrededor del texto."
+  },
+  {
+    "id": 2,
+    "lhs": "Block",
+    "rhs": [
+      "{",
+      "Items",
+      "}"
+    ],
+    "action": "Abrir ámbito según block_scope. En el bloque exterior de función compartir ámbito con sus parámetros. Visitar Items en orden; cerrar ámbito. Sin instrucciones propias."
+  },
+  {
+    "id": 3,
+    "lhs": "Items",
+    "rhs": [
+      "Items",
+      "Item"
+    ],
+    "action": "Visitar Items₁ y después Item. Items.falls=Items₁.falls AND Item.falls; no invertir el orden de la lista recursiva."
+  },
+  {
+    "id": 4,
+    "lhs": "Items",
+    "rhs": [],
+    "action": "No emitir. Items.falls=true."
+  },
+  {
+    "id": 5,
+    "lhs": "Item",
+    "rhs": [
+      "Decl"
+    ],
+    "action": "Visitar Decl. Item.falls=Decl.falls. Sin código propio."
+  },
+  {
+    "id": 6,
+    "lhs": "Item",
+    "rhs": [
+      "Stmt"
+    ],
+    "action": "Visitar Stmt. Item.falls=Stmt.falls. Sin código propio."
+  },
+  {
+    "id": 7,
+    "lhs": "Decl",
+    "rhs": [
+      "Type",
+      "ID",
+      "Init",
+      ";"
+    ],
+    "action": "Resolver el símbolo de la declaración. Si local/fragmento: emitir copia de Init.addr convertido o cero tipado. Si global: reservar con cero en global_init y emitir su inicializador constante en orden fuente. Registrar line del ID. No inicializar parámetros a cero."
+  },
+  {
+    "id": 8,
+    "lhs": "Type",
+    "rhs": [
+      "int"
+    ],
+    "action": "Type.type=int. No emitir."
+  },
+  {
+    "id": 9,
+    "lhs": "Type",
+    "rhs": [
+      "float"
+    ],
+    "action": "Type.type=float. No emitir."
+  },
+  {
+    "id": 10,
+    "lhs": "Type",
+    "rhs": [
+      "char"
+    ],
+    "action": "Type.type=char. No emitir."
+  },
+  {
+    "id": 11,
+    "lhs": "Init",
+    "rhs": [
+      "=",
+      "Expr"
+    ],
+    "action": "Visitar Expr; rechazar autolectura del símbolo declarado y tipos incompatibles. Init.addr=coerce(Expr.addr,Expr.type,Init.expected). En global exigir expresión constante sin identificadores, llamadas ni asignaciones."
+  },
+  {
+    "id": 12,
+    "lhs": "Init",
+    "rhs": [],
+    "action": "Init.present=false; Init.addr=null. No emitir; p7 emite el cero tipado."
+  },
+  {
+    "id": 13,
+    "lhs": "Stmt",
+    "rhs": [
+      "Matched"
+    ],
+    "action": "Visitar Matched y propagar falls. Sin código propio."
+  },
+  {
+    "id": 14,
+    "lhs": "Stmt",
+    "rhs": [
+      "Unmatched"
+    ],
+    "action": "Visitar Unmatched y propagar falls. Sin código propio."
+  },
+  {
+    "id": 15,
+    "lhs": "Matched",
+    "rhs": [
+      "Simple"
+    ],
+    "action": "Visitar Simple y propagar falls. Sin código propio."
+  },
+  {
+    "id": 16,
+    "lhs": "Matched",
+    "rhs": [
+      "Block"
+    ],
+    "action": "Visitar Block y propagar falls. Sin código propio."
+  },
+  {
+    "id": 17,
+    "lhs": "Matched",
+    "rhs": [
+      "if",
+      "(",
+      "Expr",
+      ")",
+      "Matched",
+      "else",
+      "Matched"
+    ],
+    "action": "IFELSE(Expr,Matched₁,Matched₂). falls=Matched₁.falls OR Matched₂.falls. Diagrama D2."
+  },
+  {
+    "id": 18,
+    "lhs": "Matched",
+    "rhs": [
+      "while",
+      "(",
+      "Expr",
+      ")",
+      "Matched"
+    ],
+    "action": "WHILE(Expr,Matched). falls=true conservador. Diagrama D3."
+  },
+  {
+    "id": 19,
+    "lhs": "Unmatched",
+    "rhs": [
+      "if",
+      "(",
+      "Expr",
+      ")",
+      "Stmt"
+    ],
+    "action": "IF(Expr,Stmt). falls=true conservador. Diagrama D1."
+  },
+  {
+    "id": 20,
+    "lhs": "Unmatched",
+    "rhs": [
+      "if",
+      "(",
+      "Expr",
+      ")",
+      "Matched",
+      "else",
+      "Unmatched"
+    ],
+    "action": "IFELSE(Expr,Matched,Unmatched). falls=Matched.falls OR Unmatched.falls. Diagrama D2."
+  },
+  {
+    "id": 21,
+    "lhs": "Unmatched",
+    "rhs": [
+      "while",
+      "(",
+      "Expr",
+      ")",
+      "Unmatched"
+    ],
+    "action": "WHILE(Expr,Unmatched). falls=true conservador. Diagrama D3."
+  },
+  {
+    "id": 22,
+    "lhs": "Simple",
+    "rhs": [
+      "Expr",
+      ";"
+    ],
+    "action": "Visitar Expr para conservar sus efectos; descartar addr. Simple.falls=true. La asignación es ahora p70, no esta regla."
+  },
+  {
+    "id": 23,
+    "lhs": "Simple",
+    "rhs": [
+      "return",
+      "Expr",
+      ";"
+    ],
+    "action": "Visitar Expr; convertir solo por ensanchamiento al retorno de la función actual (int en fragmento). Emitir return con línea del token return. falls=false. Retorno termina solo esta activación."
+  },
+  {
+    "id": 24,
+    "lhs": "Simple",
+    "rhs": [
+      ";"
+    ],
+    "action": "No emitir. Simple.falls=true."
+  },
+  {
+    "id": 25,
+    "lhs": "Expr",
+    "rhs": [
+      "Equality"
+    ],
+    "action": "Visitar Equality; copiar addr y type al padre. Sin instrucción propia."
+  },
+  {
+    "id": 26,
+    "lhs": "Equality",
+    "rhs": [
+      "Equality",
+      "==",
+      "Relation"
+    ],
+    "action": "BIN(eq,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir eq al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+  },
+  {
+    "id": 27,
+    "lhs": "Equality",
+    "rhs": [
+      "Equality",
+      "!=",
+      "Relation"
+    ],
+    "action": "BIN(ne,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir ne al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+  },
+  {
+    "id": 28,
+    "lhs": "Equality",
+    "rhs": [
+      "Relation"
+    ],
+    "action": "Visitar Relation; copiar addr y type al padre. Sin instrucción propia."
+  },
+  {
+    "id": 29,
+    "lhs": "Relation",
+    "rhs": [
+      "Relation",
+      "<",
+      "Add"
+    ],
+    "action": "BIN(lt,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir lt al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+  },
+  {
+    "id": 30,
+    "lhs": "Relation",
+    "rhs": [
+      "Relation",
+      "<=",
+      "Add"
+    ],
+    "action": "BIN(le,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir le al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+  },
+  {
+    "id": 31,
+    "lhs": "Relation",
+    "rhs": [
+      "Relation",
+      ">",
+      "Add"
+    ],
+    "action": "BIN(gt,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir gt al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+  },
+  {
+    "id": 32,
+    "lhs": "Relation",
+    "rhs": [
+      "Relation",
+      ">=",
+      "Add"
+    ],
+    "action": "BIN(ge,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir ge al temporal resultado. La comparación produce int: 0 o 1. La captura conserva el valor ante efectos laterales."
+  },
+  {
+    "id": 33,
+    "lhs": "Relation",
+    "rhs": [
+      "Add"
+    ],
+    "action": "Visitar Add; copiar addr y type al padre. Sin instrucción propia."
+  },
+  {
+    "id": 34,
+    "lhs": "Add",
+    "rhs": [
+      "Add",
+      "+",
+      "Mul"
+    ],
+    "action": "BIN(add,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir add al temporal resultado. El resultado es float si algún operando es float; en otro caso es int, con char promovido a int. La captura conserva el valor ante efectos laterales."
+  },
+  {
+    "id": 35,
+    "lhs": "Add",
+    "rhs": [
+      "Add",
+      "-",
+      "Mul"
+    ],
+    "action": "BIN(sub,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir sub al temporal resultado. El resultado es float si algún operando es float; en otro caso es int, con char promovido a int. La captura conserva el valor ante efectos laterales."
+  },
+  {
+    "id": 36,
+    "lhs": "Add",
+    "rhs": [
+      "Mul"
+    ],
+    "action": "Visitar Mul; copiar addr y type al padre. Sin instrucción propia."
+  },
+  {
+    "id": 37,
+    "lhs": "Mul",
+    "rhs": [
+      "Mul",
+      "*",
+      "Unary"
+    ],
+    "action": "BIN(mul,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir mul al temporal resultado. El resultado es float si algún operando es float; en otro caso es int, con char promovido a int. La captura conserva el valor ante efectos laterales."
+  },
+  {
+    "id": 38,
+    "lhs": "Mul",
+    "rhs": [
+      "Mul",
+      "/",
+      "Unary"
+    ],
+    "action": "BIN(div,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir div al temporal resultado. La división produce float si algún operando es float; en otro caso produce int y trunca hacia cero. Divisor cero se controla en ejecución. La captura conserva el valor ante efectos laterales."
+  },
+  {
+    "id": 39,
+    "lhs": "Mul",
+    "rhs": [
+      "Mul",
+      "%",
+      "Unary"
+    ],
+    "action": "BIN(mod,L,R): visitar L; capturar L.addr en temporal de su tipo ANTES de visitar R; visitar R; homogeneizar operandos con coerce; emitir mod al temporal resultado. El resto admite solo operandos integrales, con char promovido a int, y produce int. Divisor cero se controla en ejecución. La captura conserva el valor ante efectos laterales."
+  },
+  {
+    "id": 40,
+    "lhs": "Mul",
+    "rhs": [
+      "Unary"
+    ],
+    "action": "Visitar Unary; copiar addr y type al padre. Sin instrucción propia."
+  },
+  {
+    "id": 41,
+    "lhs": "Unary",
+    "rhs": [
+      "+",
+      "Unary"
+    ],
+    "action": "Visitar Unary₁; k=promote(Unary₁.type); t=newtemp(k); gen(copy,Unary₁.addr,null,t); Unary.addr=t; Unary.type=k."
+  },
+  {
+    "id": 42,
+    "lhs": "Unary",
+    "rhs": [
+      "-",
+      "Unary"
+    ],
+    "action": "Visitar Unary₁; k=promote(Unary₁.type); t=newtemp(k); gen(neg,Unary₁.addr,null,t); Unary.addr=t; Unary.type=k."
+  },
+  {
+    "id": 43,
+    "lhs": "Unary",
+    "rhs": [
+      "!",
+      "Unary"
+    ],
+    "action": "Visitar Unary₁; t=newtemp(int); gen(not,Unary₁.addr,null,t); Unary.addr=t; Unary.type=int."
+  },
+  {
+    "id": 44,
+    "lhs": "Unary",
+    "rhs": [
+      "Primary"
+    ],
+    "action": "Visitar Primary; copiar addr y type al padre. Sin instrucción propia."
+  },
+  {
+    "id": 45,
+    "lhs": "Primary",
+    "rhs": [
+      "ID"
+    ],
+    "action": "Primary.addr=binding[ID].ir; Primary.type=binding[ID].type. Debe ser variable visible, no función usada como valor. No emitir."
+  },
+  {
+    "id": 46,
+    "lhs": "Primary",
+    "rhs": [
+      "INT"
+    ],
+    "action": "Primary.addr=valor entero del token; Primary.type=int. No emitir."
+  },
+  {
+    "id": 47,
+    "lhs": "Primary",
+    "rhs": [
+      "FLOAT"
+    ],
+    "action": "Primary.addr=valor float del token; Primary.type=float. No emitir."
+  },
+  {
+    "id": 48,
+    "lhs": "Primary",
+    "rhs": [
+      "CHAR"
+    ],
+    "action": "Primary.addr=código del carácter validado/decodificado; Primary.type=char. No emitir."
+  },
+  {
+    "id": 49,
+    "lhs": "Primary",
+    "rhs": [
+      "STRING"
+    ],
+    "action": "Rechazar STRING en SDT con SEM005; no tiene dirección ni TAC ejecutable."
+  },
+  {
+    "id": 50,
+    "lhs": "Primary",
+    "rhs": [
+      "(",
+      "Expr",
+      ")"
+    ],
+    "action": "Visitar Expr; Primary.addr=Expr.addr; Primary.type=Expr.type. Sin instrucción propia ni nuevo ámbito."
+  },
+  {
+    "id": 51,
+    "lhs": "Units",
+    "rhs": [
+      "Units",
+      "Unit"
+    ],
+    "action": "Units.list=Units_1.list concatenada con [Unit]. No emitir por sí sola."
+  },
+  {
+    "id": 52,
+    "lhs": "Units",
+    "rhs": [
+      "Unit"
+    ],
+    "action": "Units.list=[Unit]. No emitir."
+  },
+  {
+    "id": 53,
+    "lhs": "Unit",
+    "rhs": [
+      "Decl"
+    ],
+    "action": "Unit.kind=declaration; Unit.node=Decl. Validar/generar según el modo; no duplicar visitas."
+  },
+  {
+    "id": 54,
+    "lhs": "Unit",
+    "rhs": [
+      "Stmt"
+    ],
+    "action": "Unit.kind=statement; Unit.node=Stmt. Permitido solo en modo fragmento; en programa con funciones produce SEM012."
+  },
+  {
+    "id": 55,
+    "lhs": "Unit",
+    "rhs": [
+      "Function"
+    ],
+    "action": "Unit.kind=function; Unit.node=Function. Activa modo programa; no ejecutar su cuerpo durante registro."
+  },
+  {
+    "id": 56,
+    "lhs": "Function",
+    "rhs": [
+      "Type",
+      "FunctionName",
+      "(",
+      "ParamsOpt",
+      ")",
+      "Block"
+    ],
+    "action": "Pase A: registrar nombre, retorno y parámetros de todas las funciones; rechazar duplicados. Pase B: abrir ámbito de función, declarar parámetros, validar Block; guardar binding/type_of. Generación: crear región functions[name], traducir cuerpo una vez; si falls, return cero del tipo. No ejecutar el cuerpo en global_init."
+  },
+  {
+    "id": 57,
+    "lhs": "FunctionName",
+    "rhs": [
+      "ID"
+    ],
+    "action": "FunctionName.name=ID.lexeme; no emitir."
+  },
+  {
+    "id": 58,
+    "lhs": "FunctionName",
+    "rhs": [
+      "main"
+    ],
+    "action": "FunctionName.name=\"main\"; exigir firma int main() en validación; no emitir."
+  },
+  {
+    "id": 59,
+    "lhs": "ParamsOpt",
+    "rhs": [
+      "Params"
+    ],
+    "action": "ParamsOpt.list=Params.list; no emitir."
+  },
+  {
+    "id": 60,
+    "lhs": "ParamsOpt",
+    "rhs": [],
+    "action": "ParamsOpt.list=[]; no emitir."
+  },
+  {
+    "id": 61,
+    "lhs": "Params",
+    "rhs": [
+      "Params",
+      ",",
+      "Param"
+    ],
+    "action": "Params.list=Params_1.list+[Param]; conservar orden, sin emitir."
+  },
+  {
+    "id": 62,
+    "lhs": "Params",
+    "rhs": [
+      "Param"
+    ],
+    "action": "Params.list=[Param]; no emitir."
+  },
+  {
+    "id": 63,
+    "lhs": "Param",
+    "rhs": [
+      "Type",
+      "ID"
+    ],
+    "action": "Param=(Type.type,ID). Registrar en ámbito exterior del cuerpo de su función; rechazar nombres repetidos. El ejecutor enlaza argumentos a estos símbolos al crear marco, sin copia de cero."
+  },
+  {
+    "id": 64,
+    "lhs": "Primary",
+    "rhs": [
+      "ID",
+      "(",
+      "ArgsOpt",
+      ")"
+    ],
+    "action": "CALL(ID.lexeme, ArgsOpt.list): resolver firma global salvo nombre oculto por variable; verificar cantidad/tipos; evaluar argumentos izq→der, convertir y capturar cada valor en temporal inmediatamente; emitir arg contiguos y luego call a nuevo temporal del tipo retorno. Guardar línea del identificador."
+  },
+  {
+    "id": 65,
+    "lhs": "Primary",
+    "rhs": [
+      "main",
+      "(",
+      "ArgsOpt",
+      ")"
+    ],
+    "action": "CALL(\"main\", ArgsOpt.list), igual que p64; admite recursión con límite de marcos."
+  },
+  {
+    "id": 66,
+    "lhs": "ArgsOpt",
+    "rhs": [
+      "Args"
+    ],
+    "action": "ArgsOpt.list=Args.list; lista de nodos Expr, sin evaluación anticipada."
+  },
+  {
+    "id": 67,
+    "lhs": "ArgsOpt",
+    "rhs": [],
+    "action": "ArgsOpt.list=[]; no emitir."
+  },
+  {
+    "id": 68,
+    "lhs": "Args",
+    "rhs": [
+      "Args",
+      ",",
+      "Expr"
+    ],
+    "action": "Args.list=Args_1.list+[Expr]; conservar orden. CALL visita y captura cada Expr antes de evaluar la siguiente."
+  },
+  {
+    "id": 69,
+    "lhs": "Args",
+    "rhs": [
+      "Expr"
+    ],
+    "action": "Args.list=[Expr]; sin emitir por sí sola."
+  },
+  {
+    "id": 70,
+    "lhs": "Expr",
+    "rhs": [
+      "ID",
+      "=",
+      "Expr"
+    ],
+    "action": "Resolver ID; visitar Expr del lado derecho; aplicar coerce al tipo del destino; emitir copy. Expr.addr=destino; Expr.type=tipo destino. Expresión de asignación asociativa por la derecha. Guardar línea del ID."
+  }
+]

@@ -1,13 +1,22 @@
-TEAM 07 - ENTREGA DE MODEL DESIGNER
-Brandon Yáñez Barajas
+TEAM 07 - MODEL DESIGNER - MODELO VIGENTE
 
-PDF:
-01_Gramatica_y_Tokens.pdf: terminales, no terminales, producciones, precedencia y alcance.
-02_Coleccion_LR1.pdf: FIRST, CLOSURE, GOTO, 161 estados y 730 transiciones.
-03_ACTION_GOTO.pdf: tabla completa, interpretación de acciones y ejemplo de reconocimiento.
-04_Reglas_SDT.pdf: atributos, reglas por producción, tipos, ámbitos y tabla de símbolos.
+71 producciones p0-p70: p0 aumentada y 70 reglas del lenguaje.
+301 estados CLR(1), 1709 transiciones y cero conflictos.
+3210 celdas ACTION y 570 GOTO.
 
-Datos/: gramática, FIRST, colección LR(1), transiciones y tabla ACTION/GOTO en JSON; transiciones y tabla también en CSV.
-LaTeX/: fuentes de los cuatro documentos, estilo y tabla de producciones.
+01_Gramatica_y_Tokens: contrato de entrada, fragmentos, globales y funciones.
+02_Coleccion_LR1: FIRST/FOLLOW, CLOSURE/GOTO e índice completo de estados.
+03_ACTION_GOTO: construcción de tabla, operación del parser y traza.
+04_Reglas_SDT: tipos, tabla de símbolos, ámbitos y llamadas.
+05_Three_Address_Code: formato TAC y ejemplos desarrollados.
+06_Translation_Scheme: acciones de las 71 producciones y diagramas.
+07_Runtime_Error_Handling: errores, límites y posiciones de ejecución.
+08_Final_Test_Cases: 41 oráculos del modelo y migración de casos anteriores.
 
-Las cuatro entregas usan las mismas producciones 0-50 y los mismos estados 0-160. Se mantiene CLR(1) y el cálculo de lookaheads mediante FIRST(beta a).
+Cada documento está en PDF, Markdown y LaTeX editable (autocontenido).
+Datos/ contiene los recursos completos en JSON y CSV.
+Tablas_CLR1_Actualizadas.xlsx permite consultar las tablas en seis hojas.
+
+Los documentos 01-08 son el contrato de diseño y distinguen su verificación
+con la referencia. La comprobación posterior del compilador real se presenta
+en 09_Verificacion_Integracion.md y en los resultados de tests/cases.
