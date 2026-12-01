@@ -44,6 +44,10 @@
     "description": "else if y while con cuerpo Unmatched (p20, p21) y + unario (p41)."
   },
   {
+    "file": "valid/12_global_after_main.c",
+    "description": "Declaración global después de main (antes syntax/05, gramática de 71 producciones)."
+  },
+  {
     "file": "syntax/01_missing_semicolon_declaration.c",
     "description": "Falta ';' al final de una declaración (línea 2)."
   },
@@ -60,20 +64,12 @@
     "description": "Falta la '}' final del programa."
   },
   {
-    "file": "syntax/05_code_after_main.c",
-    "description": "Código después de que termina main."
-  },
-  {
     "file": "syntax/06_missing_expression.c",
     "description": "Asignación sin valor."
   },
   {
     "file": "syntax/07_compound_assignment.c",
     "description": "'+=' no está en el subconjunto."
-  },
-  {
-    "file": "syntax/08_function_call.c",
-    "description": "Llamadas a funciones no están en el subconjunto."
   },
   {
     "file": "syntax/09_missing_return_type.c",
@@ -117,7 +113,7 @@
   },
   {
     "file": "semantic/07_string_initialization.c",
-    "description": "SEM004: una cadena no se asigna a int."
+    "description": "SEM005: una cadena no se asigna a int."
   },
   {
     "file": "semantic/08_narrowing_initialization.c",
@@ -133,7 +129,7 @@
   },
   {
     "file": "semantic/11_string_condition.c",
-    "description": "SEM006: la condición del while no es numérica."
+    "description": "SEM005: una cadena como condición del while."
   },
   {
     "file": "semantic/12_return_float.c",
@@ -142,6 +138,10 @@
   {
     "file": "semantic/13_first_error_only.c",
     "description": "Hay dos errores; solo se reporta el primero (línea 3)."
+  },
+  {
+    "file": "semantic/14_undefined_function_call.c",
+    "description": "SEM009: llamada a una función que no existe (antes syntax/08)."
   },
   {
     "file": "lexical/01_invalid_character.c",

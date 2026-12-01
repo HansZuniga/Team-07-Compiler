@@ -99,10 +99,10 @@ def semantic_error(parser, source):
     return info.value
 
 
-# Every example from the team document "4. Reglas SDT" (body of main).
+# Examples from the team document "4. Reglas SDT" (body of main).
 DOCUMENT_EXAMPLES = [
     ("int x=10; return x;", None),
-    ('int x="hello";', "SEM004"),
+    ('int x="hello";', "SEM005"),
     ("char c='a';", None),
     ("char c=65;", "SEM004"),
     ("char c='a'+1;", "SEM004"),
@@ -128,7 +128,6 @@ def test_examples_from_the_team_document(parser, body, code):
     "body",
     [
         "int x = 1;\n{ float x = 2.5; }\nreturn x;",      # shadowing
-        "int x = x;",                                      # inserted first
         "float f = 'a' + 1;",                              # widening
         "int x; x = -'a';",                                # promote(char) = int
         "int x = !2.5;",                                   # ! gives int
@@ -156,16 +155,18 @@ def test_valid_programs(parser, body):
         ("int a = b;", "SEM002", 2, "b"),
         ("int a;\nif (a) { zz = 1; }", "SEM002", 3, "zz"),
         ("int a;\na = 2.5;", "SEM003", 3, "a"),
-        ('char c;\nc = "s";', "SEM003", 3, "c"),
+        ("char c;\nc = 1;", "SEM003", 3, "c"),
+        ('char c;\nc = "s";', "SEM005", 3, '"s"'),
         ("int a = 1.5;", "SEM004", 2, "a"),
         ("float f = 1.5;\nint m = f % 2;", "SEM005", 3, "%"),
-        ('int a = 1 + "s";', "SEM005", 2, "+"),
-        ('int a = -"s";', "SEM005", 2, "-"),
-        ('int a = "x" == "y";', "SEM005", 2, "=="),
-        ('if ("a") ;', "SEM006", 2, "if"),
-        ('while ("a") ;', "SEM006", 2, "while"),
+        ('int a = 1 + "s";', "SEM005", 2, '"s"'),
+        ('int a = -"s";', "SEM005", 2, '"s"'),
+        ('int a = "x" == "y";', "SEM005", 2, '"x"'),
+        ('if ("a") ;', "SEM005", 2, '"a"'),
+        ('while ("a") ;', "SEM005", 2, '"a"'),
         ("return 2.5;", "SEM007", 2, "return"),
-        ('return "s";', "SEM007", 2, "return"),
+        ('return "s";', "SEM005", 2, '"s"'),
+        ("int x = x;", "SEM008", 2, "x"),
     ],
 )
 def test_semantic_errors(parser, body, code, line, lexeme):
@@ -182,10 +183,10 @@ def test_only_the_first_error_is_reported(parser):
 
 @pytestmark_team
 def test_error_details_include_code_and_description(parser):
-    error = semantic_error(parser, in_main('int x = "hello";'))
+    error = semantic_error(parser, in_main("int x = 2.5;"))
     assert error.details() == (
         "SDT error in line 2 (column 5, 'x'): "
-        "SEM004 cannot initialize int 'x' with string"
+        "SEM004 cannot initialize int 'x' with float"
     )
 
 
@@ -206,8 +207,8 @@ def test_symbol_table_of_the_document_example(parser):
         for s in records
     ]
     assert rows == [
-        ("x", INT, 0, 2, True, INT, "10"),
-        ("y", FLOAT, 0, 3, True, FLOAT, None),    # expression, no literal
+        ("x", INT, 1, 2, True, INT, "10"),
+        ("y", FLOAT, 1, 3, True, FLOAT, None),    # expression, no literal
     ]
 
 
@@ -216,8 +217,8 @@ def test_symbol_table_keeps_closed_scopes(parser):
     source = in_main("int x = 1;\n{ float x = 2.5; }\nreturn x;")
     records = analyze(parser, source).symbols.records
     assert [(s.name, s.data_type, s.scope_id) for s in records] == [
-        ("x", INT, 0),
-        ("x", FLOAT, 1),
+        ("x", INT, 1),
+        ("x", FLOAT, 2),
     ]
 
 
@@ -228,6 +229,17 @@ def test_symbol_table_is_available_after_an_error(parser):
 
 
 @pytestmark_team
-def test_long_program_does_not_hit_the_recursion_limit(parser):
-    body = "int x = 0;\n" + "x = x + 1;\n" * 3000
-    assert analyze(parser, in_main(body)).message == "SDT Verified!"
+@pytest.mark.parametrize(
+    "source",
+    [
+        "int main() {\nint x = 0;\n" + "x = x + 1;\n" * 3000 + "}",
+        "int x = 0;\n" + "x = x + 1;\n" * 3000,
+        "int g;\n" + "".join(f"int f{i}() {{ return g; }}\n" for i in range(2000)),
+        "return 1" + " + 1" * 3000 + ";",
+        "return " + "(" * 3000 + "1" + ")" * 3000 + ";",
+        "return " + "- " * 3000 + "1;",
+    ],
+    ids=["statements", "units", "functions", "sum", "parentheses", "unary"],
+)
+def test_long_program_does_not_hit_the_recursion_limit(parser, source):
+    assert analyze(parser, source).message == "SDT Verified!"
