@@ -1,0 +1,379 @@
+\needspace{6\baselineskip}\subsection*{\texttt{execution/01\_fragment\_decl.c}}
+Fragment without return: ends with 0.
+\begin{lstlisting}[style=ccode]
+int x=10;
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 0}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/02\_fragment\_assign.c}}
+Fragment: 10+2 = 12.
+\begin{lstlisting}[style=ccode]
+int x=10; x=x+2; return x;
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 12}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/03\_global\_main.c}}
+main reads the global x = 10.
+\begin{lstlisting}[style=ccode]
+int x=10;
+int main(){return x;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 10}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/04\_function\_params.c}}
+Parameters: 2+3 = 5.
+\begin{lstlisting}[style=ccode]
+int sumar(int a,int b){return a+b;}
+int main(){return sumar(2,3);}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 5}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/05\_professor\_function.c}}
+Professor\textquotesingle{}s example, entry function with a=4: 4+1 = 5. Options: \texttt{-{}-entry function -{}-args [4]}.
+\begin{lstlisting}[style=ccode]
+int function(int a){return a=a+1;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 5}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/06\_forward\_call.c}}
+Call to a function defined later: 3*2 = 6.
+\begin{lstlisting}[style=ccode]
+int main(){return doble(3);}
+int doble(int x){return x*2;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 6}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/07\_recursion.c}}
+Recursion: 5*4*3*2*1 = 120; every call keeps its own n.
+\begin{lstlisting}[style=ccode]
+int fact(int n){if(n<=1)return 1;return n*fact(n-1);}
+int main(){return fact(5);}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 120}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/08\_global\_shadow.c}}
+Global, parameter and local all named x: f(2) = 3 and 3+2 = 5.
+\begin{lstlisting}[style=ccode]
+int x=10;
+int f(int x){return x+1;}
+int main(){int x=2;return f(x)+x;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 5}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/09\_float\_call.c}}
+Argument 7 is widened to float: 7/2 = 3.5, so it returns 1.
+\begin{lstlisting}[style=ccode]
+float mitad(float x){return x/2;}
+int main(){float z=mitad(7);if(z==3.5)return 1;else return 0;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 1}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/10\_global\_write.c}}
+Two calls modify the same global: 1 \textrightarrow{} 2 \textrightarrow{} 3.
+\begin{lstlisting}[style=ccode]
+int g=1;
+int inc(){g=g+1;return g;}
+int main(){inc();inc();return g;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 3}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/11\_nested\_calls.c}}
+Nested calls: 1+2 = 3, 3+4 = 7, 3+7 = 10.
+\begin{lstlisting}[style=ccode]
+int add(int a,int b){return a+b;}
+int main(){return add(add(1,2),add(3,4));}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 10}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/12\_left\_value\_snapshot.c}}
+The left operand is saved before the assignment: 1+2 = 3.
+\begin{lstlisting}[style=ccode]
+int main(){int x=1;return x+(x=2);}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 3}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/13\_argument\_snapshot.c}}
+The first argument is saved before the assignment: 1+2 = 3.
+\begin{lstlisting}[style=ccode]
+int add(int a,int b){return a+b;}
+int main(){int x=1;return add(x,x=2);}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 3}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/14\_widen\_char.c}}
+char \textquotesingle{}a\textquotesingle{} = 97, widened to int.
+\begin{lstlisting}[style=ccode]
+char letra(char c){return c;}
+int main(){return letra('a');}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 97}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/15\_empty\_main.c}}
+Empty main returns 0.
+\begin{lstlisting}[style=ccode]
+int main(){}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 0}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/16\_while.c}}
+while: 0+1+2+3 = 6.
+\begin{lstlisting}[style=ccode]
+int main(){int i=0;int s=0;while(i<4){s=s+i;i=i+1;}return s;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 6}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/17\_dangling.c}}
+The else belongs to the inner if: x = 2.
+\begin{lstlisting}[style=ccode]
+int main(){int x=0;if(1)if(0)x=1;else x=2;return x;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 2}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/18\_default\_global.c}}
+Global without initializer: 0.
+\begin{lstlisting}[style=ccode]
+int g;
+int main(){return g;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 0}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/19\_early\_return.c}}
+Code after return is not executed: 3.
+\begin{lstlisting}[style=ccode]
+int f(){return 3;int x=1/0;}
+int main(){return f();}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 3}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/20\_global\_const.c}}
+Constant global: 2+3*4 = 14.
+\begin{lstlisting}[style=ccode]
+int g=2+3*4;
+int main(){return g;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 14}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/21\_negative\_div.c}}
+Truncation toward zero: -7/3 = -2, -7\%3 = -1, sum -3.
+\begin{lstlisting}[style=ccode]
+int main(){return -7/3 + -7%3;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: -3}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/38\_unmatched\_control.c}}
+else if and while with an if without else: x reaches 3.
+\begin{lstlisting}[style=ccode]
+int main(){int x=0;if(0)x=1;else if(1)x=2;while(x<3)if(1)x=x+1;return x;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 3}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/39\_all\_operators.c}}
+Comparisons 6, !0 1, 8-3-1 = 4, 2*3 = 6, 7/3 = 2, 7\%3 = 1: 20.
+\begin{lstlisting}[style=ccode]
+int main(){char c='a';float f=+c;int z=0;z=(1<2)+(1<=1)+(2>1)+(2>=2)+(1==1)+(1!=2);z=z+!0;
+   z=z+(8-3-1);z=z+(2*3);z=z+(7/3);z=z+(7%3);;{;}return z;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 20}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/42\_left\_associativity.c}}
+Left associativity: (8-3)-1 = 4, not 8-(3-1) = 6.
+\begin{lstlisting}[style=ccode]
+int main() {
+    return 8 - 3 - 1;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 4}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/43\_while\_zero\_iterations.c}}
+The body never runs: x stays 5.
+\begin{lstlisting}[style=ccode]
+int main() {
+    int x = 5;
+    while (0) x = 1;
+    return x;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 5}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/44\_nested\_while.c}}
+3 iterations times 4 iterations = 12; j restarts at 0 on every declaration.
+\begin{lstlisting}[style=ccode]
+int main() {
+    int n;
+    int i;
+    while (i < 3) {
+        int j;
+        while (j < 4) {
+            n = n + 1;
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    return n;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 12}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/45\_block\_shadowing.c}}
+The block\textquotesingle{}s x (6) does not change the outer x: 1.
+\begin{lstlisting}[style=ccode]
+int main() {
+    int x = 1;
+    {
+        int x = 5;
+        x = x + 1;
+    }
+    return x;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 1}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/46\_without\_initializer.c}}
+Uninitialized variables are zero: 0 + 1 + 0 = 1; includes an empty statement.
+\begin{lstlisting}[style=ccode]
+int main() {
+    int a;
+    float f;
+    char c;
+    ;
+    return a + (f == 0.0) + c;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 1}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/47\_division\_signs.c}}
+7/-3 = -2, 7\%-3 = 1, -7/-3 = 2: -200 + 10 + 2 = -188.
+\begin{lstlisting}[style=ccode]
+int main() {
+    return (7 / -3) * 100 + (7 % -3) * 10 + (-7 / -3);
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: -188}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/48\_widening\_chain.c}}
+char \textquotesingle{}A\textquotesingle{} = 65 \textrightarrow{} int 65 \textrightarrow{} float 65.0; 65.0/2 = 32.5, comparison 1.
+\begin{lstlisting}[style=ccode]
+int main() {
+    char c = 'A';
+    int i = c;
+    float f = i;
+    return f / 2 == 32.5;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 1}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/49\_unary\_operators.c}}
+5 + 3 - 0 + 1 = 9.
+\begin{lstlisting}[style=ccode]
+int main() {
+    return -(-5) + +3 - !7 + !0;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 9}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/50\_else\_if.c}}
+The second branch is taken: 20.
+\begin{lstlisting}[style=ccode]
+int main() {
+    int x = 2;
+    if (x == 1) return 10;
+    else if (x == 2) return 20;
+    else return 30;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 20}
+
+\needspace{6\baselineskip}\subsection*{\texttt{execution/51\_branch\_not\_taken.c}}
+The division by zero is never executed: 4.
+\begin{lstlisting}[style=ccode]
+int main() {
+    if (0) return 1 / 0;
+    else return 4;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Return value: 4}
+
+\needspace{6\baselineskip}\subsection*{\texttt{runtime/30\_runtime\_callee.c}}
+The line is the one of / in the callee, not the call.
+\begin{lstlisting}[style=ccode]
+int divide(int d){
+      return 10/d;
+}
+int main(){return divide(0);}
+\end{lstlisting}
+\textbf{Result:} \texttt{Runtime error in line 2 / RUN001: Division by zero.}
+
+\needspace{6\baselineskip}\subsection*{\texttt{runtime/31\_infinite.c}}
+Endless loop with a 200-instruction limit. Options: \texttt{-{}-max-instructions 200}.
+\begin{lstlisting}[style=ccode]
+int main(){
+while(1){;}
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Runtime error in line 2 / RUN003: Instruction limit exceeded (200).}
+
+\needspace{6\baselineskip}\subsection*{\texttt{runtime/32\_call\_depth.c}}
+Recursion without base case, 8-frame limit. Options: \texttt{-{}-max-frames 8}.
+\begin{lstlisting}[style=ccode]
+int f(){return f();}
+int main(){return f();}
+\end{lstlisting}
+\textbf{Result:} \texttt{Runtime error in line 1 / RUN006: Call frame limit exceeded (8).}
+
+\needspace{6\baselineskip}\subsection*{\texttt{runtime/33\_modzero.c}}
+Modulo by zero.
+\begin{lstlisting}[style=ccode]
+int main(){
+return 7%0;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Runtime error in line 2 / RUN002: Modulo by zero.}
+
+\needspace{6\baselineskip}\subsection*{\texttt{runtime/35\_library\_no\_entry.c}}
+No main and no entry function selected.
+\begin{lstlisting}[style=ccode]
+int f(int x){return x;}
+\end{lstlisting}
+\textbf{Result:} \texttt{Runtime error in line 1 / RUN007: There is no main function; select an entry.}
+
+\needspace{6\baselineskip}\subsection*{\texttt{runtime/40\_main\_call.c}}
+main calls itself, 8-frame limit. Options: \texttt{-{}-max-frames 8}.
+\begin{lstlisting}[style=ccode]
+int main(){return main();}
+\end{lstlisting}
+\textbf{Result:} \texttt{Runtime error in line 1 / RUN006: Call frame limit exceeded (8).}
+
+\needspace{6\baselineskip}\subsection*{\texttt{runtime/41\_nonfinite.c}}
+Successive squares leave the float range.
+\begin{lstlisting}[style=ccode]
+int main(){
+float x=100000000000000000000.0;
+while(x>0.0){x=x*x;}
+return 0;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Runtime error in line 3 / RUN005: Float value is not finite.}
+
+\needspace{6\baselineskip}\subsection*{\texttt{runtime/52\_negative\_zero.c}}
+-0.0 is also zero; the line is the one of the / operator.
+\begin{lstlisting}[style=ccode]
+int main() {
+    float x = 1.5;
+    x = x /
+        -0.0;
+    return 0;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Runtime error in line 3 / RUN001: Division by zero.}
+
+\needspace{6\baselineskip}\subsection*{\texttt{runtime/53\_global\_initializer.c}}
+Fails while initializing the global, before main.
+\begin{lstlisting}[style=ccode]
+int g =
+    1 / 0;
+int main() {
+    return g;
+}
+\end{lstlisting}
+\textbf{Result:} \texttt{Runtime error in line 2 / RUN001: Division by zero.}
+

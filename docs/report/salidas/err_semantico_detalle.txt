@@ -1,0 +1,8 @@
+Parsing Success!
+
+NAME         TYPE    SCOPE  LINE  INITIALIZER
+----------------------------------------------------
+x            int     1      2     float 2.5
+
+SDT error in line 2 (column 8, 'x'): SEM004 cannot initialize int 'x' with float
+SDT error in line 2

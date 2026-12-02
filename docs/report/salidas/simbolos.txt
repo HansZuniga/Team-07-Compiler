@@ -1,0 +1,9 @@
+Parsing Success!
+
+NAME         TYPE    SCOPE  LINE  INITIALIZER
+----------------------------------------------------
+x            int     0      1     int 10
+x            int     1      2     -
+x            int     2      3     int 2
+
+SDT Verified!

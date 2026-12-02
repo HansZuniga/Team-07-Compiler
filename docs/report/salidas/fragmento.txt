@@ -1,0 +1,9 @@
+Parsing Success!
+SDT Verified!
+
+NAME         TYPE    SCOPE  VALUE
+----------------------------------------
+x            int     0      12
+y            float   0      2.5
+
+Return value: 12

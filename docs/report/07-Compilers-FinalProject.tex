@@ -1,0 +1,1516 @@
+% =====================================================================
+%  07-Compilers-FinalProject.tex
+%  Technical report - Final Project: Compiler for a subset of C
+%  Team 07 - Compilers, Group 5 - Faculty of Engineering, UNAM
+%  Build: pdflatex (x3) or latexmk -pdf 07-Compilers-FinalProject.tex
+%  Folders used: programas/, salidas/, tablas/ and the shot_*.png images
+% =====================================================================
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,textcomp}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx,longtable,multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{1.5pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\renewcommand{\cftsecfont}{\bfseries\small}
+\renewcommand{\cftsecpagefont}{\bfseries\small}
+\renewcommand{\cftsubsecfont}{\small}
+\renewcommand{\cftsubsecpagefont}{\small}
+\renewcommand{\floatpagefraction}{0.6}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\bottomfraction}{0.6}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\let\oldsection\section
+\renewcommand{\section}{\Needspace{12\baselineskip}\oldsection}
+\let\oldsubsection\subsection
+\renewcommand{\subsection}{\Needspace{7\baselineskip}\oldsubsection}
+% Paragraphs are never split between two pages
+\interlinepenalty=10000
+% Headings stay with the text that follows them
+\makeatletter\@beginparpenalty=10000 \@secpenalty=0\makeatother
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{navy}{RGB}{33,54,75}
+\definecolor{codebg}{rgb}{0.97,0.97,0.97}
+\definecolor{okgreen}{RGB}{40,130,60}
+\definecolor{errred}{RGB}{190,40,50}
+\definecolor{boxblue}{RGB}{225,236,248}
+\definecolor{boxgreen}{RGB}{226,242,228}
+\definecolor{boxyellow}{RGB}{252,244,214}
+\definecolor{boxred}{RGB}{250,226,226}
+
+\lstdefinestyle{ccode}{
+  language=C, backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  stringstyle=\color{red!60!black},
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt,
+  breaklines=true, frame=single, showstringspaces=false, tabsize=4, upquote=true
+}
+\lstdefinestyle{console}{
+  backgroundcolor=\color{codebg}, basicstyle=\ttfamily\footnotesize,
+  breaklines=true, frame=single, showstringspaces=false,
+  columns=fullflexible, keepspaces=true, upquote=true
+}
+\lstset{style=console}
+% Code listings are never split between two pages
+\AddToHook{env/lstlisting/before}{\par\nopagebreak\noindent\begin{minipage}{\linewidth}}
+\AddToHook{env/lstlisting/after}{\end{minipage}\par}
+
+\newcommand{\tok}[1]{\texttt{#1}}
+\newcommand{\ok}[1]{\textcolor{okgreen}{\texttt{#1}}}
+\newcommand{\bad}[1]{\textcolor{errred}{\texttt{#1}}}
+\newcommand{\salida}[1]{\par\noindent\begin{minipage}{\linewidth}\lstinputlisting{salidas/#1.txt}\end{minipage}\par}
+\newcommand{\programa}[1]{\par\nopagebreak\noindent\begin{minipage}{\linewidth}\lstinputlisting[style=ccode]{programas/#1.c}\end{minipage}\par}
+% Long outputs (more than 18 lines) may continue on the next page to avoid large blank areas
+\newcommand{\salidalarga}[1]{\par\nopagebreak\lstinputlisting{salidas/#1.txt}}
+\newcommand{\programalargo}[1]{\par\nopagebreak\lstinputlisting[style=ccode]{programas/#1.c}}
+\makeatletter\newcommand{\tabla}[1]{\@@input tablas/#1.tex }\makeatother
+\newcommand{\notebox}[2]{\par\noindent\fcolorbox{navy}{#1}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#2}}\par}
+
+\newcommand{\Npruebas}{826}
+\newcommand{\Ncasos}{85}
+
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Team 07 -- Final Project: Compiler}
+\fancyhead[R]{\small Compilers, Group 5}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\hypersetup{
+  colorlinks=true, linkcolor=navy, citecolor=blue, urlcolor=blue,
+  linktoc=all, bookmarksnumbered=true,
+  pdftitle={07-Compilers-FinalProject},
+  pdfauthor={Team 07 - Compilers, Group 5, FI UNAM}
+}
+
+\begin{document}
+\sloppy
+
+% =====================================================================
+%  COVER PAGE
+% =====================================================================
+\begin{titlepage}
+  \centering
+  {\Large\bfseries National Autonomous University of Mexico\par}
+  \vspace{0.3cm}
+  {\large Faculty of Engineering\par}
+  \vspace{1.4cm}
+  {\large Compilers\par}
+  {\large Group 5\par}
+  \vspace{1.2cm}
+  {\color{navy}\rule{\linewidth}{1pt}\par}
+  \vspace{0.4cm}
+  {\Huge\bfseries Final Project\par}
+  \vspace{0.2cm}
+  {\Large Compiler for a Subset of C\par}
+  \vspace{0.2cm}
+  {\large Lexer $\cdot$ CLR(1) Parser $\cdot$ SDT $\cdot$ Three-Address Code
+  $\cdot$ Linker $\cdot$ Executor\par}
+  \vspace{0.2cm}
+  {\large Technical Report\par}
+  \vspace{0.4cm}
+  {\color{navy}\rule{\linewidth}{1pt}\par}
+  \vspace{1.2cm}
+  {\large\bfseries Team 07\par}
+  \vspace{0.6cm}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Account number} & \textbf{Role} \\
+    \midrule
+    321193692 & Presenter \\        % Arzate Rios Adrian Axel
+    321203018 & Technical Writer \\ % Bojorquez Covarrubias Evans Martin
+    321135344 & Developer \\        % Parra Bello Carlos Enrique
+    321237125 & Model Designer \\   % Yanez Barajas Brandon
+    321132422 & Project Manager \\  % Zuniga Garcia Hans David
+    \bottomrule
+  \end{tabular}
+
+  \vfill
+  {\large Repository: \url{https://github.com/HansZuniga/Team-07-Compiler}\par}
+  \vspace{0.3cm}
+  {\large Package: \texttt{unam.fi.compilers.g5.07}\par}
+  \vspace{1cm}
+  {\large December 1, 2026\par}
+\end{titlepage}
+
+{\setlength{\parskip}{0pt}\small
+\tableofcontents}
+\newpage
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+
+A compiler translates a program written in a source language into an
+equivalent program in a target language, and reports the errors it finds in
+the process \cite{aho2006}. Its work is divided into two parts. The
+\textbf{analysis} part (front end) breaks the source program into tokens,
+checks its structure against a grammar and verifies its meaning; the
+\textbf{synthesis} part (back end) builds the target program from an
+intermediate representation \cite{notas}. The symbol table and the error
+handler are shared by all the phases.
+
+In the two previous projects, Team~07 built the analysis part for a subset of
+C: a lexical analyzer \cite{lexerrepo} and then a bottom-up \textbf{CLR(1)
+parser} with a \textbf{Syntax-Directed Translation (SDT)} stage for the
+semantic analysis \cite{parserrepo}. This report documents the
+\textbf{Final Project}: a complete \textbf{compiler} that continues that chain
+with the first phase of the synthesis part. The validated parse tree is
+translated into \textbf{three-address code} stored as \textbf{quadruples}; a
+\textbf{linker} resolves every label to an instruction address and an
+\textbf{executor} (a small virtual machine) runs the program and shows its
+results, as the project statement requires: \emph{``a linker will build,
+execute them and show results''} \cite{finalpdf}.
+
+Everything was built with the theory seen in class, without parser generators
+or parsing libraries: the compiler uses only the Python standard library, and
+\texttt{pytest} is used only to test it. The report first states the
+objectives, the problem and the reasons for building a compiler; then it
+reviews the theory of intermediate code from the course notes, describes the
+supported language, the architecture and every new phase, and closes with the
+error handling, the tests, the results obtained and the conclusions. Every
+listing and screenshot in this document was produced by running the code of
+the repository.
+
+% =====================================================================
+\section{Objectives}
+% =====================================================================
+
+The objectives are written with the verbs of Bloom's taxonomy, from the
+cognitive level they require (remember, understand, apply, analyze, evaluate,
+create).
+
+\textbf{General objective.} \emph{Design} and \emph{build} a compiler for a
+subset of C that receives a source code file, \emph{analyzes} it lexically,
+syntactically and semantically, \emph{generates} three-address code from the
+validated parse tree, \emph{links} it and \emph{executes} it to show the
+results, applying only the theoretical concepts of the course.
+
+\textbf{Specific objectives.}
+\begin{enumerate}[label=\arabic*.]
+  \item \emph{Integrate} the lexer and the CLR(1) parser of the previous
+        projects as the analysis phases of the compiler.
+  \item \emph{Extend} the grammar and the SDT so that the language accepts
+        functions with parameters, calls, recursion and global variables, as
+        in the professor's example.
+  \item \emph{Verify} names, scopes and types with syntax-directed
+        translation before any code is generated.
+  \item \emph{Design} a three-address instruction set and the translation
+        scheme that produces it for each production of the grammar.
+  \item \emph{Implement} the intermediate code generator, the linker and the
+        executor as object-oriented abstract data types.
+  \item \emph{Classify} and \emph{report} the errors of the four phases
+        (lexical, syntax, semantic and runtime) with the line where they
+        occur.
+  \item \emph{Evaluate} the compiler by comparing its output with results
+        calculated before running it, using automated tests.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Bloom level of each objective.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Bloom level} & \textbf{Verbs used} & \textbf{Objectives} \\
+\midrule
+Apply    & integrate, implement      & 1, 5 \\
+Analyze  & verify, classify, analyze & 3, 6 \\
+Evaluate & evaluate                  & 7 \\
+Create   & design, build, extend, generate & General, 2, 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Problem definition}
+% =====================================================================
+
+The statement of the Final Project \cite{finalpdf} asks each team to build a
+compiler, an interpreter or an assembler based on the topics of the
+theoretical sessions. Table~\ref{tab:req} lists its requirements and how this
+project satisfies each one.
+
+\begin{table}[htbp]
+\centering
+\caption{Requirements of the statement and how they are met.}\label{tab:req}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.4cm}X@{}}
+\toprule
+\textbf{Requirement} & \textbf{How it is met} \\
+\midrule
+Build a compiler, interpreter or assembler & A compiler
+  (Section~\ref{sec:why}). \\
+Input: a source code file & \texttt{main.py -{}-file program.c}; the text can
+  also be passed with \texttt{-{}-text}. \\
+Strings are passed through analyzers & Lexer, CLR(1) parser and SDT
+  (Section~\ref{sec:reused}). \\
+A linker builds, executes and shows results & \texttt{Linker} resolves labels
+  and \texttt{Executor} runs the program and prints the returned value and the
+  variables (Sections~\ref{sec:linker} and~\ref{sec:runs}). \\
+Professor's example \texttt{int function(int a)\{ return a = a+1; \}} & Accepted
+  and executed: with $a=4$ it returns 5 (Section~\ref{sec:prof}). \\
+Package \texttt{unam.fi.compilers.g5.07} & Folder
+  \texttt{mx/unam/fi/compilers/g5/07/} with \texttt{resources}, \texttt{src},
+  \texttt{tests}, \texttt{examples}. \\
+Public repository & \url{https://github.com/HansZuniga/Team-07-Compiler} \\
+Report \texttt{07-Compilers-FinalProject.pdf} & This document. \\
+\textbf{Extra:} only theory, data structures, error handler, OOP TDAs &
+  Section~\ref{sec:extra}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Needspace{11\baselineskip}
+The problem, then, is to take a program such as
+\begin{lstlisting}[style=ccode]
+int factorial(int n) {
+    if (n <= 1)
+        return 1;
+    return n * factorial(n - 1);
+}
+int main() { return factorial(5); }
+\end{lstlisting}
+reject it with the phase and line of the first error if it is not valid,
+and otherwise translate it into an intermediate program, link it, execute it
+and show \ok{Return value: 120}.
+
+% =====================================================================
+\section{Type of project: why a compiler}\label{sec:why}
+% =====================================================================
+
+The statement allows three kinds of translators. The team chose a
+\textbf{compiler} because it is the option that best fits the architecture
+already built:
+
+\begin{itemize}
+  \item \textbf{It continues the chain of phases.} The lexer produces the
+        tokens that the CLR(1) parser consumes, and the parser produces the
+        tree that the SDT verifies. A compiler adds the next phase of the
+        theory, intermediate code generation, which consumes exactly what the
+        SDT produces: a verified tree with the type of every expression and
+        the declaration of every name.
+  \item \textbf{It completes the analysis--synthesis model of the course.}
+        The previous projects covered the front end. Three-address code is
+        the machine-independent representation that separates the front end
+        from the back end \cite{aho2006,notas}.
+  \item \textbf{It separates analysis from execution.} A type error is
+        detected before a single instruction is executed. An interpreter
+        that walks the tree could execute half of the program before finding
+        an error in the other half.
+  \item \textbf{The program is translated once.} A loop is executed many
+        times, but its text is analyzed and translated only once; an
+        interpreter of the tree would revisit the same nodes on every
+        iteration.
+  \item \textbf{It covers the linker requirement.} The statement asks for a
+        linker that builds, executes and shows results; the linker and the
+        virtual machine are the natural last stages of a compiler.
+\end{itemize}
+
+The target of the compiler is three-address code executed by the team's own
+virtual machine, not the machine code of a physical processor. That is why
+the assembler option, which works directly with processor registers, was not
+chosen.
+
+% =====================================================================
+\section{Theoretical background}\label{sec:theory}
+% =====================================================================
+
+This section summarizes the theory of the course notes \cite{notas} that the
+new phases apply. The theory of CLR(1) parsing (LR(1) items, CLOSURE, GOTO and
+the ACTION/GOTO table) was presented in the previous report \cite{parserrepo}
+and is not repeated.
+
+\subsection{Phases of a compiler}
+
+From the source code to the executable program, the notes describe four
+programs: the \textbf{preprocessor} expands directives such as
+\texttt{\#include} and macros and gives pure high-level code to the
+\textbf{compiler}; the compiler translates it to assembly; the
+\textbf{assembler} turns the mnemonics into relocatable machine code; and the
+\textbf{linker/loader} takes the memory addresses, joins the modules and
+loads them so that the code can be executed.
+
+Inside the compiler, the phases are grouped in two parts:
+
+\begin{table}[htbp]
+\centering
+\caption{Phases of a compiler and their output, for \texttt{x = a + b * c;}}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+\textbf{Part} & \textbf{Phase} & \textbf{Output} \\
+\midrule
+\multirow{3}{*}{Analysis (front end)} & Lexical & Tokens: \texttt{x} Identifier, \texttt{=} Operator, \ldots \\
+ & Syntax & Parse tree of \texttt{id = id + id * id ;} \\
+ & Semantic & Semantically verified tree (types, declarations) \\
+\midrule
+\multirow{3}{*}{Synthesis (back end)} & Intermediate code & \texttt{t0 = b * c; t1 = a + t0; x = t1;} \\
+ & Optimization & \texttt{t0 = b * c; x = a + t0;} \\
+ & Code generation & \texttt{mov}, \texttt{imul}, \texttt{add} on registers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The Team~07 compiler implements the three analysis phases and the
+intermediate code phase. The roles of the assembler and the linker/loader are
+taken by the team's \texttt{Linker}, which resolves addresses, and by the
+\texttt{Executor}, which loads and runs the result (Figure~\ref{fig:arch}).
+
+\subsection{Symbol table}
+
+The symbol table is the data structure that stores the names of the program
+(variables and functions) with their attributes: type, scope, line of
+declaration and, in later phases, address. All the phases use it: the lexer
+identifies the entries, the parser and the semantic analyzer add and check
+attributes, \textbf{intermediate code generation adds temporary variables},
+and code generation adds addresses \cite{notas}.
+
+In a language that is \emph{not} block structured each name has a single
+instance and the operations are \texttt{insert()} and \texttt{lookup()}. C is
+a \textbf{block-structured} language: the same name can be declared again in
+an inner block, so the table also needs \texttt{set()} and \texttt{reset()}
+(called \texttt{enterScope}/\texttt{exitScope} in other texts). The team's
+\texttt{SymbolTable} is a stack of scopes: \texttt{declare} and
+\texttt{lookup} play the roles of \texttt{insert()} and \texttt{lookup()},
+and \texttt{open\_scope}/\texttt{close\_scope} the roles of \texttt{set()}
+and \texttt{reset()} (Section~\ref{sec:reused}).
+
+\subsection{Syntax-directed translation and attributes}
+
+A \textbf{Syntax-Directed Definition} (SDD) associates attributes with the
+grammar symbols and semantic rules with the productions; a
+\textbf{translation scheme} (SDT) places actions inside the productions, so
+the order in which they run is fixed by the parser. A \textbf{synthesized}
+attribute is computed from the children of a node; an \textbf{inherited}
+attribute comes from the parent or from left siblings. An S-attributed
+definition uses only synthesized attributes and is the natural choice for
+bottom-up parsers such as CLR(1); every S-attributed definition is also
+L-attributed, but not the other way around \cite{aho2006,notas}.
+
+The attributes used to generate intermediate code are the ones listed in the
+notes: \texttt{type}, \texttt{place} (the name that holds the value of an
+expression) and \texttt{code}.
+
+\subsection{Intermediate representations}
+
+An intermediate representation (IR) sits between the source program and the
+target code. It lets the \emph{front end} be reused for different machines
+and lets a \emph{middle end} optimize the program before the \emph{back end}
+produces machine code; Java bytecode executed by the JVM is a well-known
+example \cite{notas}. IRs are classified as:
+
+\begin{itemize}
+  \item \textbf{Graphical:} the abstract syntax tree (AST), where operators
+        are internal nodes and operands are leaves, and the directed acyclic
+        graph (DAG), which shares repeated subexpressions.
+  \item \textbf{Linear:} postfix notation (\texttt{a b + c *}) and
+        \textbf{three-address code} (TAC).
+\end{itemize}
+
+\subsection{Three-address code}
+
+In three-address code each instruction has at most one operator on its right
+side and at most three addresses: two operands and a result. A complex
+expression is broken into a sequence of instructions that store partial
+results in \textbf{temporary variables} created with \texttt{newTemp()}. The
+code is generated in \emph{post-order}: first the operands, then the
+operator, with a new temporary for each operator \cite{aho2006,notas}.
+The usual forms are:
+
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+\textbf{Form} & \textbf{Meaning} & \textbf{Form} & \textbf{Meaning} \\
+\midrule
+\texttt{x = y op z} & binary operation & \texttt{goto L} & unconditional jump \\
+\texttt{x = op y} & unary operation & \texttt{if x relop y goto L} & conditional jump \\
+\texttt{x = y} & copy & \texttt{ifFalse x goto L} & jump if false \\
+\texttt{param x} & argument of a call & \texttt{x = call f, n} & call with $n$ arguments \\
+\texttt{return x} & return of a value & \texttt{x = A[i]}, \texttt{x = *p} & indexed and pointer access \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \texttt{x = (a + b) * (c - d) / e} the notes give:
+\begin{lstlisting}
+t1 = a + b
+t2 = c - d
+t3 = t1 * t2
+t4 = t3 / e
+x  = t4
+\end{lstlisting}
+
+\textbf{Implementations of three-address code.} The same code can be stored
+in three ways (Table~\ref{tab:quad}):
+\begin{itemize}
+  \item \textbf{Quadruples} $(op, arg_1, arg_2, result)$: the result is an
+        explicit name, so instructions can be moved without changing the
+        others. This is the representation used by Team~07.
+  \item \textbf{Triples} $(op, arg_1, arg_2)$: the result is the position of
+        the instruction, \texttt{(0)}, \texttt{(1)}, \ldots; moving an
+        instruction forces every reference to it to change.
+  \item \textbf{Indirect triples}: triples plus a list that gives their
+        order; reordering means reordering the list only.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Quadruples and triples for \texttt{x = (a + b) * (c - d) / e}.}\label{tab:quad}
+\begin{tabular}{@{}rcccc@{\qquad\qquad}rccc@{}}
+\toprule
+\multicolumn{5}{c}{\textbf{Quadruples}} & \multicolumn{4}{c}{\textbf{Triples}} \\
+\# & op & arg1 & arg2 & result & \# & op & arg1 & arg2 \\
+\midrule
+0 & \texttt{+} & a & b & t1 & (0) & \texttt{+} & a & b \\
+1 & \texttt{-} & c & d & t2 & (1) & \texttt{-} & c & d \\
+2 & \texttt{*} & t1 & t2 & t3 & (2) & \texttt{*} & (0) & (1) \\
+3 & \texttt{/} & t3 & e & t4 & (3) & \texttt{/} & (2) & e \\
+4 & \texttt{=} & t4 & -- & x & (4) & \texttt{=} & (3) & x \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Translation of control flow}
+
+Three-address code has no structured statements: decisions and loops are
+expressed with \textbf{labels} and \textbf{jumps}. The templates of the notes
+for \texttt{if}, \texttt{if-else} and \texttt{while} are the ones the
+generator applies (Section~\ref{sec:scheme}). In \texttt{if-else} a
+\texttt{goto} at the end of the true branch avoids falling into the
+\texttt{else}; in \texttt{while} the label of the beginning is placed before
+the condition so that it is evaluated again on every iteration.
+
+When the target of a jump is not known yet, a one-pass generator can leave it
+empty and fill it later (\textbf{backpatching}, with the lists
+\texttt{truelist} and \texttt{falselist}) \cite{aho2006,notas}. The Team~07
+compiler avoids it: the generator creates symbolic labels (\texttt{L1},
+\texttt{L2}) and the \textbf{linker} replaces them by addresses in a second
+pass, which is the same idea as resolving the addresses of a program before
+loading it.
+
+\subsection{Generating three-address code with an SDT}
+
+The notes translate expressions with the attribute \texttt{place} and two
+functions: \texttt{newTemp()}, which returns a fresh temporary, and
+\texttt{gen()}, which appends an instruction:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Production} & \textbf{Semantic action} \\
+\midrule
+$F \rightarrow \textbf{id}$ & \texttt{F.place = id.name} \\
+$F \rightarrow (\,E\,)$ & \texttt{F.place = E.place} \\
+$T \rightarrow T_1 * F$ & \texttt{T.place = newTemp(); gen(T.place = T1.place * F.place)} \\
+$E \rightarrow E_1 + T$ & \texttt{E.place = newTemp(); gen(E.place = E1.place + T.place)} \\
+$S \rightarrow \textbf{id} = E$ & \texttt{gen(id.name = E.place)} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Chain productions such as $T \rightarrow F$ only copy \texttt{place}. The
+generator of Section~\ref{sec:scheme} is this scheme applied to the 71
+productions of the team's grammar; its attribute \texttt{addr} plays the role
+of \texttt{place}.
+
+\subsection{Errors and the runtime environment}
+
+The notes distinguish \textbf{compile-time errors} (lexical, syntax and
+semantic) from \textbf{runtime errors}, such as a division by zero or an
+overflow, which depend on the values the program computes. A program in
+memory is divided into text, data, BSS, heap and stack; each function call
+creates an \textbf{activation record} (frame) on the stack with its
+parameters and local variables, which is what allows recursion
+\cite{aho2006,notas}. The executor of Section~\ref{sec:linker} models the
+stack of frames explicitly.
+
+% =====================================================================
+\section{Supported language}\label{sec:scope}
+% =====================================================================
+
+The compiler accepts a subset of C wide enough to write the professor's
+example and complete programs with functions and loops.
+
+\textbf{Accepted.} Types \tok{int}, \tok{float} and \tok{char}; declarations
+with or without initializer; assignment as an expression
+(\tok{a = b = 3}); \tok{if}, \tok{if/else} (the dangling \tok{else} belongs to
+the nearest \tok{if}) and \tok{while}; nested blocks; functions with
+parameters, calls, recursion and calls to functions defined later; global
+variables; \tok{return}; operators \tok{+ - * / \%}, \tok{== != < <= > >=} and
+unary \tok{+ - !}; parentheses; integer, floating, character and string
+literals.
+
+\textbf{Two modes.} A file without functions is a \emph{fragment}: its
+statements are executed in order, as in the statement's examples. A file
+with at least one function is a \emph{program}: it may contain only functions
+and global declarations, and it starts in \tok{main}. A program without
+\tok{main} (a library, such as the professor's example) can be compiled; to
+execute it the entry function is chosen with \tok{-{}-entry} and its arguments
+with \tok{-{}-args}.
+
+\textbf{Not accepted.} \tok{printf} and input/output, arrays, pointers,
+\tok{for}, \tok{void}, \tok{\&\&}, \tok{||} and compound assignments such as
+\tok{+=}. Strings are recognized by the lexer, but the SDT rejects them as
+values. The results of a program are observed through the value returned by
+the entry function and, with \tok{-{}-vars}, the final value of its variables.
+
+\textbf{Scope decision.} The first plan of the project (issue~\#1) kept the
+grammar of the Parser \& SDT project and left functions out. Since the
+statement uses \tok{int function(int a)\{ return a = a+1; \}} as the reading
+example of a compiler, the team decided to extend the grammar to accept it.
+Table~\ref{tab:changes} summarizes what changed with respect to the previous
+report.
+
+\begin{table}[htbp]
+\centering
+\caption{Changes with respect to the Parser \& SDT project.}\label{tab:changes}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+\textbf{Topic} & \textbf{Parser \& SDT} & \textbf{Final Project} \\
+\midrule
+Productions & 51 (p0--p50) & \textbf{71 (p0--p70)} \\
+LR(1) states & 161 & \textbf{301}, 0 conflicts \\
+Input & Only \tok{int main() \{...\}} & Fragments, globals, functions with parameters and calls \\
+Assignment & Statement & Expression (p70) \\
+String as a condition & SEM006 & SEM005 (SEM006 no longer exists) \\
+Semantic errors & SEM001--SEM007 & SEM001--SEM005, SEM007--SEM013 \\
+Phases & Lexer, parser, SDT & Plus intermediate code, linker and executor \\
+Tests / cases & 256 / 42 & \textbf{\Npruebas{} / \Ncasos} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Architecture}\label{sec:arch}
+% =====================================================================
+
+The compiler is a pipeline of phases. Each phase receives the result of the
+previous one, and each one stops at its first error and reports only that
+error.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=11mm,
+  box/.style={draw=navy,fill=boxblue,rounded corners=2pt,minimum height=9mm,
+              text width=24mm,align=center,font=\small},
+  io/.style={draw=navy,fill=boxgreen,rounded corners=2pt,minimum height=9mm,
+              text width=16mm,align=center,font=\small},
+  >={Stealth}]
+  \node[io] (src) {source file\\\texttt{.c}};
+  \node[box,right=of src] (lex) {Lexer\\\texttt{lexer.py}};
+  \node[box,right=of lex] (par) {CLR(1) parser\\\texttt{clr1\_parser.py}};
+  \node[box,right=of par] (sdt) {SDT\\\texttt{sdt.py}};
+  \node[box,below=12mm of sdt] (gen) {TAC generator\\\texttt{codegen.py}};
+  \node[box,left=of gen] (lnk) {Linker\\\texttt{linker.py}};
+  \node[box,left=of lnk] (exe) {Executor\\\texttt{executor.py}};
+  \node[io,left=of exe] (res) {results};
+  \draw[->] (src)--(lex); \draw[->] (lex)--node[above,font=\scriptsize]{tokens}(par);
+  \draw[->] (par)--node[above,font=\scriptsize]{tree}(sdt);
+  \draw[->] (sdt)--node[right,font=\scriptsize]{verified tree}(gen);
+  \draw[->] (gen)--node[above,font=\scriptsize]{quads}(lnk);
+  \draw[->] (lnk)--node[above,font=\scriptsize]{addresses}(exe);
+  \draw[->] (exe)--(res);
+  \node[draw=navy,dashed,rounded corners,fit=(lex)(par)(sdt),inner sep=6pt,
+        label={[font=\scriptsize]above:analysis (reused, extended)}] {};
+  \node[draw=navy,dashed,rounded corners,fit=(gen)(lnk)(exe),inner sep=6pt,
+        label={[font=\scriptsize]below:synthesis and execution (new)}] {};
+\end{tikzpicture}
+\caption{Phases of the Team 07 compiler.}\label{fig:arch}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Modules of \texttt{src/main/} and their abstract data types.}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.6cm}X@{}}
+\toprule
+\textbf{Module} & \textbf{Classes} & \textbf{Receives $\rightarrow$ delivers} \\
+\midrule
+\tok{lexer.py} & \tok{Lexer}, \tok{Token} & Text $\rightarrow$ tokens with type, lexeme, line and column \\
+\tok{token\_stream.py} & \tok{Terminal} & Tokens $\rightarrow$ grammar terminals plus \tok{\$} \\
+\tok{clr1\_parser.py} & \tok{Parser}, \tok{ParsingTable}, \tok{ParseNode} & Terminals $\rightarrow$ parse tree \\
+\tok{sdt.py} & \tok{SemanticAnalyzer}, \tok{SymbolTable}, \tok{Symbol}, \tok{FunctionSymbol} & Tree $\rightarrow$ types, bindings and symbols \\
+\tok{tac.py} & \tok{Quadruple}, \tok{TACFunction}, \tok{TACProgram} & Data structures of the intermediate code \\
+\tok{codegen.py} & \tok{CodeGenerator} & Verified tree $\rightarrow$ quadruples \\
+\tok{linker.py} & \tok{Linker} & Labels $\rightarrow$ instruction addresses \\
+\tok{executor.py} & \tok{Executor}, \tok{Frame} & Linked quadruples $\rightarrow$ result \\
+\tok{main.py} & -- & Command-line interface \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The source line travels through all the phases: the lexer stores it in each
+token, the parser stores it in the leaves of the tree, the generator copies it
+into every quadruple and the linker keeps it when it replaces labels. That is
+why a runtime error can say in which line of the source program it happened.
+
+\textbf{Command-line interface.} The options of the previous projects keep
+their output unchanged (\tok{-{}-terminals}, \tok{-{}-parse}, \tok{-{}-trace},
+\tok{-{}-tree}, \tok{-{}-sdt}, \tok{-{}-symbols}); the new ones are listed in Table~\ref{tab:cli}.
+
+\begin{table}[htbp]
+\centering
+\caption{New command-line options.}\label{tab:cli}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Option} & \textbf{Effect} \\
+\midrule
+\tok{-{}-run} & Compile, link and execute; print the returned value \\
+\tok{-{}-tac} & Print the three-address code (with \tok{-{}-run}, also execute it) \\
+\tok{-{}-exec-trace} & Print every instruction executed by the virtual machine \\
+\tok{-{}-vars} & Print the final value of the variables \\
+\tok{-{}-entry F}, \tok{-{}-args JSON} & Entry function and its arguments (default: \tok{main}) \\
+\tok{-{}-max-instructions N}, \tok{-{}-max-frames N} & Runtime limits (defaults: 100000 and 64) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{How to run the compiler}
+
+The compiler needs only Python~3 (it was run with Python~3.13); \tok{pytest}
+is needed only to run the tests. From the folder of the package:
+
+\begin{lstlisting}
+cd mx/unam/fi/compilers/g5/07
+python src/main/main.py --file examples/factorial.c --run --tac
+python -m pip install pytest      # only for the tests
+python -m pytest                  # 826 unit tests
+python tests/cases/run_cases.py   # 85 end-to-end cases
+\end{lstlisting}
+
+% =====================================================================
+\section{Reused analysis phases}\label{sec:reused}
+% =====================================================================
+
+The analysis phases come from the previous projects and are documented in
+their reports \cite{lexerrepo,parserrepo}. This section summarizes them with
+the program \tok{precedencia.c}, used again in Section~\ref{sec:tac}:
+\programa{precedencia}
+
+\subsection{Lexical analysis}
+
+The lexer classifies the lexemes in the token classes of the course
+(keyword, identifier, constant, literal, operator, punctuation) and keeps the
+line and column of each one (\tok{main.py -{}-file precedencia.c}):
+\salidalarga{tokens}
+
+\subsection{CLR(1) syntax analysis}
+
+The CLR(1) driver is the one of the previous project; only its tables
+changed. The grammar grew from 51 to 71 productions (Appendix~\ref{app:grammar})
+to accept functions, parameters, calls, globals and assignment as an
+expression. The Model Designer rebuilt the canonical collection of LR(1)
+items and the ACTION/GOTO table \cite{md}; the numbers were recomputed with
+an independent program and checked against the JSON table loaded by the
+parser:
+
+\begin{table}[htbp]
+\centering
+\caption{Size of the CLR(1) automaton of the 71-production grammar.}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Productions & 71 & ACTION cells & 3210 \\
+States & 301 & GOTO cells & 570 \\
+Transitions & 1709 & Conflicts & 0 \\
+LR(1) items & 31092 & Steps for \tok{precedencia.c} & 59 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+CLR(1) remains the right method for this grammar: each item carries its own
+lookahead, so a reduction is placed only under the terminals that can
+actually follow it in that context. LR(0) reduces without looking ahead and
+SLR(1) uses FOLLOW sets, which are global to the nonterminal; both would
+produce conflicts that the canonical construction avoids. Figure~\ref{fig:trace} shows
+the beginning and the end of the real trace (\tok{-{}-trace}).
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{\linewidth}\lstinputlisting{salidas/traza_parser_corta.txt}\end{minipage}
+\caption{Beginning and end of the CLR(1) trace of \tok{precedencia.c}.}\label{fig:trace}
+\end{figure}
+
+\subsection{SDT and symbol table}
+
+In program mode the SDT works in three passes: (1) it registers the
+signatures of all the functions and the global variables, which is what
+allows calling a function defined later; (2) it checks the global
+initializers, which must be constant; and (3) it checks the body of each
+function. For every expression it stores its type, and for every name the
+declaration it refers to. The code generator reuses these results and never
+resolves a name again.
+
+Scopes are numbered as follows: scope 0 is global; each function opens one
+scope shared by its parameters and its outer block; each inner block opens
+another one. The real table of \tok{shadowing.c}, with three different
+variables called \tok{x}:
+\programa{shadowing}
+\salida{simbolos}
+
+Types may be widened but never narrowed, when initializing, assigning,
+passing arguments and returning (Table~\ref{tab:conv}).
+
+\begin{table}[htbp]
+\centering
+\caption{Allowed conversions (\emph{destination} $\backslash$ \emph{source}).}\label{tab:conv}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Destination $\backslash$ source & \tok{char} & \tok{int} & \tok{float} \\
+\midrule
+\tok{char} & yes & no & no \\
+\tok{int} & yes & yes & no \\
+\tok{float} & yes & yes & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Intermediate code: three-address code and quadruples}\label{sec:tac}
+% =====================================================================
+
+This section describes the intermediate representation produced by the compiler: the instruction set, the naming rules, the container of the program and several examples generated from real programs.
+
+\subsection{Instruction set}
+
+The Model Designer defined the instruction set in document~05 \cite{md}.
+Each instruction is a quadruple $(op, arg_1, arg_2, result)$ implemented by
+the class \tok{Quadruple}; the source \tok{line} is kept as metadata, not as a
+fifth operand.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-address instruction set of the compiler.}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+\textbf{Operation} & \textbf{Printed form} & \textbf{Meaning} \\
+\midrule
+\tok{copy} & \tok{x = y} & Copy a value (also unary \tok{+}) \\
+\tok{add sub mul div mod} & \tok{t = a op b} & Arithmetic; \tok{div} and \tok{mod} follow the rules of C \\
+\tok{lt le gt ge eq ne} & \tok{t = a < b} & Comparison; the result is 0 or 1 \\
+\tok{neg}, \tok{not} & \tok{t = - a}, \tok{t = ! a} & Sign change, logical negation \\
+\tok{itof} & \tok{t = itof a} & Conversion of \tok{int}/\tok{char} to \tok{float} \\
+\tok{label} & \tok{L:} & Jump target \\
+\tok{goto} & \tok{goto L} & Unconditional jump \\
+\tok{ifFalse} & \tok{ifFalse a goto L} & Jump if \tok{a} is zero \\
+\tok{arg} & \tok{arg i, a} & Argument number \tok{i} of the next call \\
+\tok{call} & \tok{t = call f, n} & Call \tok{f} with $n$ arguments \\
+\tok{return} & \tok{return a} & Return a value to the caller \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Names.} Temporaries are \tok{t1, t2, \ldots}; labels are
+\tok{L1, L2, \ldots}; a variable is renamed \tok{name\_(scope+1)}: \tok{x\_1}
+is a global, \tok{x\_2} and \tok{x\_3} are other variables called \tok{x}. In
+this way shadowing never makes two variables share a name in the
+intermediate code. A \tok{char} is represented by its code (\tok{'a'} is 97).
+
+\textbf{Container.} The class \tok{TACProgram} holds the type of every name
+(\tok{types}), the list of \tok{globals}, the region \tok{global\_init}, the
+code of every function (\tok{TACFunction}) and the \tok{entrypoint}. Globals
+are first reserved with zero and then initialized, in that order.
+
+\subsection{Quadruples of an expression}
+
+The program \tok{precedencia.c} produces the quadruples of Table~\ref{tab:quads} (taken
+from the \tok{TACProgram} object generated by the compiler).
+
+\begin{table}[htbp]
+\centering
+\caption{Quadruples of \tok{int x = 2 + 3 * 4; return x;}}\label{tab:quads}
+\begin{tabular}{@{}rlllll@{}}
+\toprule
+\textbf{\#} & \textbf{op} & \textbf{arg1} & \textbf{arg2} & \textbf{result} & \textbf{line} \\
+\midrule
+1 & \tok{copy} & \tok{2} & -- & \tok{t1} & 2 \\
+2 & \tok{copy} & \tok{3} & -- & \tok{t2} & 2 \\
+3 & \tok{mul} & \tok{t2} & \tok{4} & \tok{t3} & 2 \\
+4 & \tok{add} & \tok{t1} & \tok{t3} & \tok{t4} & 2 \\
+5 & \tok{copy} & \tok{t4} & -- & \tok{x\_2} & 2 \\
+6 & \tok{return} & \tok{x\_2} & -- & -- & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Needspace{10\baselineskip}
+The option \tok{-{}-tac} prints the same code in its readable form, with the
+line of each instruction:
+\salida{tac_precedencia}
+The multiplication is generated before the addition because it is deeper in
+the parse tree (\tok{Mul} is below \tok{Add}): the post-order traversal
+reaches it first. The copies \tok{t1 = 2} and \tok{t2 = 3} are not an
+optimization error: they are the \emph{left operand snapshots} explained in
+Section~\ref{sec:scheme}.
+
+\subsection{Worked examples}
+
+The following listings are the examples A--F of the Model Designer's
+document~05; the generator reproduces them instruction by instruction and
+line by line, which is checked in \tok{tests/test\_codegen.py}. Each one is
+the real output of \tok{-{}-run -{}-tac}.
+
+\textbf{Widening from \tok{char} to \tok{float}.} The \tok{char} is read as
+its code, and \tok{itof} converts it before the addition with a
+\tok{float}:
+\programa{ensanchamiento}
+\salida{tac_ensanchamiento}
+
+\textbf{Selection \tok{if/else}.}
+\programa{if_else}
+\salidalarga{tac_if_else}
+
+\textbf{Loop \tok{while}} ($0+1+2+3=6$):
+\programa{ciclo}
+\salidalarga{tac_ciclo}
+
+\Needspace{10\baselineskip}
+\textbf{Scopes and shadowing.} The global \tok{x\_1}, the parameter
+\tok{x\_2} and the local \tok{x\_3} are three different names ($f(2)+2 = 3+2 = 5$):
+\salidalarga{tac_shadowing}
+
+\textbf{Function with parameters.}
+\programa{funcion}
+\salida{tac_funcion}
+
+% =====================================================================
+\section{Translation scheme and code generator}\label{sec:scheme}
+% =====================================================================
+
+The Model Designer wrote the code-generation action of each of the 71
+productions in document~06 \cite{md}; the class \tok{CodeGenerator} implements
+it. The main attribute is \tok{addr}, the place where the value of an
+expression is found (a literal, a variable or a temporary), equivalent to
+\tok{place} in the notes. Chain productions (\tok{Expr} $\rightarrow$
+\tok{Equality}, \tok{Add} $\rightarrow$ \tok{Mul}, \ldots) only propagate
+\tok{addr} and emit nothing, as $T \rightarrow F$ in the scheme of the notes.
+The generator uses \tok{newtemp(type)}, \tok{newlabel()} and \tok{emit()},
+the equivalents of \tok{newTemp()} and \tok{gen()}.
+
+\subsection{Binary operators}
+
+For a production such as \tok{Add} $\rightarrow$ \tok{Add + Mul}:
+\begin{lstlisting}
+lv = generate(left operand)
+t  = newtemp(type of left);  emit(copy, lv, -, t)    <- before the right operand
+rv = generate(right operand)
+convert t and rv to the common type (itof if one of them is float)
+s  = newtemp(type of result);  emit(op, t, rv, s)
+E.addr = s
+\end{lstlisting}
+
+The left operand is copied \textbf{before} the right one is generated, so an
+assignment inside the right operand cannot change it. Since assignment is an
+expression in this language, the difference is observable:
+\programa{efectos}
+\salida{tac_efectos}
+Without the copy \tok{t1 = x\_2}, the addition would read $2+2=4$. Evaluating
+from left to right is a rule of our language; standard C does not guarantee
+the result of that expression, so the test documents the team's choice and
+not a property of C.
+
+\subsection{Assignment and calls}
+
+\tok{id = Expr} generates the expression, converts its value to the type of
+the variable and emits \tok{copy}; the value of the whole assignment is the
+variable, so \tok{return a = a + 1} returns the new value. In a call, every
+argument is evaluated, converted to the type of its parameter and copied to a
+temporary; then all the \tok{arg} instructions are emitted together and,
+finally, \tok{call}. Thanks to that, a nested call such as
+\tok{f(1, g(2, 3))} never mixes its arguments with those of the outer call.
+
+\subsection{Control flow}
+
+\begin{minipage}[t]{0.31\linewidth}
+\textbf{if}
+\begin{lstlisting}
+c = Expr
+ifFalse c goto Lend
+  body
+Lend:
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\textbf{if/else}
+\begin{lstlisting}
+c = Expr
+ifFalse c goto Lelse
+  true branch
+goto Lend
+Lelse:
+  false branch
+Lend:
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\textbf{while}
+\begin{lstlisting}
+Lbegin:
+c = Expr
+ifFalse c goto Lend
+  body
+goto Lbegin
+Lend:
+\end{lstlisting}
+\end{minipage}
+
+\medskip
+These are the templates of Section~\ref{sec:theory} with \tok{ifFalse}. The
+\emph{dangling else} needs no special action in the generator: the grammar
+already resolved it with the nonterminals \tok{Matched} and \tok{Unmatched},
+so the tree always attaches the \tok{else} to the nearest \tok{if}.
+
+\textbf{Implicit return.} The attribute \tok{falls} tells whether the end of
+a statement can be reached. If the end of a function can be reached, the
+generator appends \tok{return 0} of the return type, so that execution never
+runs past the end of a function.
+
+\begin{table}[htbp]
+\centering
+\caption{Generation actions of representative productions (document 06).}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.6cm}X@{}}
+\toprule
+\textbf{Production} & \textbf{Action} \\
+\midrule
+\tok{Primary} $\rightarrow$ \tok{ID} & \tok{addr} = TAC name of the bound declaration \\
+\tok{Primary} $\rightarrow$ \tok{INT | FLOAT | CHAR} & \tok{addr} = literal (a \tok{char} as its code) \\
+\tok{Primary} $\rightarrow$ \tok{( Expr )} & \tok{addr} = \tok{Expr.addr}; no code \\
+\tok{Mul} $\rightarrow$ \tok{Mul * Unary} & Binary operator scheme with \tok{mul} \\
+\tok{Unary} $\rightarrow$ \tok{- Unary} & \tok{t = newtemp; emit(neg, Unary.addr, -, t)} \\
+\tok{Expr} $\rightarrow$ \tok{ID = Expr} (p70) & Convert, \tok{emit(copy, Expr.addr, -, id)}; \tok{addr} = id \\
+\tok{Decl} $\rightarrow$ \tok{Type ID Init ;} & Initializer or zero copied to the variable \\
+\tok{Matched} $\rightarrow$ \tok{while ( Expr ) Matched} & \texttt{while} template with two new labels \\
+\tok{Stmt} $\rightarrow$ \tok{return Expr ;} & Convert to the return type; \tok{emit(return, addr)} \\
+\tok{Primary} $\rightarrow$ \tok{ID ( ArgsOpt )} & Arguments, \tok{arg}s, \tok{call} into a new temporary \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Linker and executor}\label{sec:linker}
+% =====================================================================
+
+After the intermediate code is generated, two more phases turn it into results: the linker resolves the labels and the executor runs the linked instructions.
+
+\subsection{Linker}
+
+The \tok{Linker} turns symbolic labels into instruction addresses. Each
+region (\tok{global\_init} and each function) is linked separately in two
+passes:
+\begin{enumerate}
+  \item build the \textbf{label table} \emph{label} $\rightarrow$
+        \emph{address} (index of the instruction in its region);
+  \item replace the target of every \tok{goto} and \tok{ifFalse} by its
+        address, and check that every called function exists.
+\end{enumerate}
+Since each function is linked on its own, a jump can never enter another
+function: the only transfer between functions is \tok{call}/\tok{return}.
+For the \tok{if/else} example, the real objects before and after linking
+are (addresses start at 0):
+
+\begin{table}[htbp]
+\centering
+\caption{Effect of the linker on \tok{if\_else.c}.}
+\begin{tabular}{@{}rll@{}}
+\toprule
+\textbf{Address} & \textbf{Before linking} & \textbf{After linking} \\
+\midrule
+3 & \tok{(ifFalse, t2, None, 'L1')} & \tok{(ifFalse, t2, None, 8)} \\
+7 & \tok{(goto, None, None, 'L2')} & \tok{(goto, None, None, 12)} \\
+8 & \tok{(label, None, None, 'L1')} & unchanged; the executor skips it \\
+12 & \tok{(label, None, None, 'L2')} & unchanged; the executor skips it \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The linker reports \tok{LINK001} (label defined twice), \tok{LINK002} (jump
+to a label that does not exist in its region) and \tok{LINK003} (call to a
+function that does not exist). These errors would be a fault of the
+generator, never of the source program, because the SDT already rejected
+calls to undefined functions (SEM009); no test case produces them.
+
+\subsection{Executor}
+
+The \tok{Executor} is a virtual machine with a global memory and an explicit
+\textbf{stack of frames}. Each \tok{Frame} is an activation record: it has
+its own variables and temporaries, the arguments prepared for the next call,
+its program counter and the temporary of the caller that will receive the
+returned value. A \tok{call} pushes a frame and a \tok{return} pops it, so
+every activation of a recursive function keeps its own values, and the
+recursion of the source program does not use the recursion of Python.
+
+\textbf{Division as in C.} Integer division truncates toward zero and the
+remainder has the sign of the dividend, so that
+$a = (a / b)\cdot b + a \,\%\, b$. Python's operators round toward
+$-\infty$, so the executor implements the rule of C:
+
+\begin{table}[htbp]
+\centering
+\caption{Integer division and remainder.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Expression & Our compiler (as C) & Python (\tok{//}, \tok{\%}) \\
+\midrule
+\tok{-7 / 3} & $-2$ & $-3$ \\
+\tok{-7 \% 3} & $-1$ & $2$ \\
+\tok{7 \% -3} & $1$ & $-2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Needspace{19\baselineskip}
+\textbf{Execution trace.} \tok{-{}-exec-trace} prints every executed
+instruction with the step, the function and the row. For
+\tok{precedencia.c}:
+\salida{traza_ejecucion}
+
+Figure~\ref{fig:exectrace} shows the trace of a fragment: the statements run in order in the
+region \tok{\_\_fragment\_\_}, and the division
+\tok{x / 4.0} converts \tok{x} with \tok{itof} first.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.66\linewidth]{shot_exec_trace.png}
+\caption{\tok{-{}-exec-trace} of \tok{examples/fragment.c}.}\label{fig:exectrace}
+\end{figure}
+
+% =====================================================================
+\section{Error handling}\label{sec:errors}
+% =====================================================================
+
+Four phases detect errors in the source program. Each one stops at the first
+error, prints the phase and the line, and never shows an internal Python
+error in the cases tested.
+
+\begin{table}[htbp]
+\centering
+\caption{Errors reported by the compiler.}
+{\small
+\begin{tabular}{@{}lp{6.0cm}p{6.4cm}@{}}
+\toprule
+\textbf{Code} & \textbf{Error} & \textbf{Example} \\
+\midrule
+-- & Lexical: \tok{Lexical error in line n} & \tok{int x = 1 @ 2;} \\
+-- & Syntax: \tok{Parsing error in line n} & \tok{int x = ;} \\
+\midrule
+SEM001 & Name declared twice in the same scope & \tok{int x; int x;} \\
+SEM002 & Undeclared variable or out of scope & \tok{y = 1;} \\
+SEM003 & Incompatible assignment or argument & \tok{char c; c = c + 1;} \\
+SEM004 & Incompatible initialization & \tok{int x = 2.5;} \\
+SEM005 & String or invalid operand & \tok{float f; int m = f \% 2;} \\
+SEM007 & Incompatible \tok{return} & \tok{return 2.5;} in \tok{int main} \\
+SEM008 & Variable read in its own initializer & \tok{int x = x;} \\
+SEM009 & The called name is not a function & \tok{foo(1);} \\
+SEM010 & Wrong number of arguments & \tok{f(1, 2)} when \tok{f} has one parameter \\
+SEM011 & Non-constant global initializer & \tok{int g = f();} \\
+SEM012 & Statement outside a function & \tok{x = 1;} next to \tok{main} \\
+SEM013 & Invalid signature of \tok{main} & \tok{float main()} \\
+\midrule
+RUN001 & Division by zero (also \tok{-0.0}) & \tok{10 / 0} \\
+RUN002 & Modulo by zero & \tok{7 \% 0} \\
+RUN003 & Instruction limit exceeded (100000) & \tok{while (1) ;} \\
+RUN004 & Reserved, never emitted & every variable starts at zero \\
+RUN005 & \tok{float} value is not finite & successive squares overflow \\
+RUN006 & Call frame limit exceeded (64) & recursion without base case \\
+RUN007 & No entry function or invalid arguments & library without \tok{main} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+A semantic error prints \tok{Parsing Success!} followed by
+\tok{SDT error in line n}; its code and description are shown with
+\tok{-{}-symbols}. A runtime error prints \tok{Parsing Success!},
+\tok{SDT Verified!}, \tok{Runtime error in line n} and its code. The line of a
+runtime error is the line of the instruction that failed: in
+Figure~\ref{fig:errors} the division by zero is reported in line~2, inside the
+called function, and not in the line of the call.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{shot_errors.png}
+\caption{One error of each phase.}\label{fig:errors}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{shot_semantic_detail.png}
+\caption{Detail of a semantic error with \tok{-{}-symbols}.}
+\end{figure}
+
+The runtime limits stop programs that would never finish. The instruction
+budget is shared by \tok{global\_init} and all the functions; it stops an
+endless loop reproducibly, although it cannot prove that a loop is infinite
+(a correct but very long program would also exceed it). The frame limit
+stops unbounded recursion before Python's own stack is exhausted.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{shot_runtime.png}
+\caption{Runtime errors: modulo by zero, instruction limit, frame limit and
+missing entry function.}
+\end{figure}
+
+% =====================================================================
+\section{Extra points}\label{sec:extra}
+% =====================================================================
+
+The statement gives extra points for four aspects. Table~\ref{tab:extra}
+shows where each one is in the code.
+
+\begin{table}[htbp]
+\centering
+\caption{Evidence for the extra points.}\label{tab:extra}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}X@{}}
+\toprule
+\textbf{Extra point} & \textbf{Evidence in the code} \\
+\midrule
+Only the theory seen in class & CLR(1) collection and table built by the
+  team; parser driver, SDT, TAC generator, linker and executor written from
+  scratch. The compiler imports only the Python standard library; no PLY,
+  Lark, ANTLR, Bison or similar tools. \tok{pytest} is used only for the
+  tests. \\
+Data structures & Parser stack of states and nodes; parse tree; symbol table
+  as a stack of scopes; ACTION/GOTO dictionaries; list of quadruples; label
+  table; stack of call frames. \\
+Error handler & Errors in four phases (lexical, syntax, semantic and
+  runtime) with their line; 12 semantic and 6 active runtime error codes;
+  configurable instruction and frame limits. \\
+OOP abstract data types & \tok{Lexer}, \tok{Token}, \tok{Terminal},
+  \tok{ParseNode}, \tok{ParsingTable}, \tok{Parser}, \tok{Symbol},
+  \tok{FunctionSymbol}, \tok{SymbolTable}, \tok{SemanticAnalyzer},
+  \tok{Quadruple}, \tok{TACFunction}, \tok{TACProgram}, \tok{CodeGenerator},
+  \tok{Linker}, \tok{Executor}, \tok{Frame}, \tok{ExecutionError}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Complete executions}\label{sec:runs}
+% =====================================================================
+
+This section shows complete runs of the compiler on the example programs of the repository, from the source code to the result.
+
+\subsection{The professor's example}\label{sec:prof}
+
+The reading example of the statement is a function without \tok{main}, so it
+is compiled as a library and executed with \tok{function} as the entry point
+and $a = 4$:
+\programa{library}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{shot_prof.png}
+\caption{The professor's example: $a = 4$, \tok{a = a + 1} gives 5.}
+\end{figure}
+
+\subsection{Recursion: factorial}
+
+$5! = 5\cdot4\cdot3\cdot2\cdot1 = 120$. Each activation of \tok{factorial}
+has its own frame, so \tok{n\_2} keeps its value while the inner calls run.
+\programa{factorial}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{shot_factorial.png}
+\caption{\tok{examples/factorial.c} with \tok{-{}-run -{}-tac}.}
+\end{figure}
+
+\subsection{Globals, loop, call and conversion; fragment}
+
+In \tok{average.c}, $1+2+3+4=10$ and $10/4 = 2.5 > 2$, so \tok{main} returns
+10. The \tok{int} argument \tok{total} is widened to \tok{float} when it is
+passed. In the fragment, $x = 10$, $y = 10 / 4.0 = 2.5$ and then $x = 12$.
+\programalargo{average}
+\programa{fragment}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{shot_vars.png}
+\caption{\tok{average.c} and \tok{fragment.c} with \tok{-{}-run -{}-vars}.}
+\end{figure}
+
+% =====================================================================
+\section{Tests and results}\label{sec:tests}
+% =====================================================================
+
+This section explains how the compiler was tested and presents the results obtained in the final version of the repository.
+
+\subsection{Method}
+
+\begin{itemize}
+  \item \textbf{Unit tests} with \tok{pytest}: one or more tests for each
+        rule or module.
+  \item \textbf{End-to-end cases:} a \tok{.c} file and a \tok{.expected}
+        file with the exact output. \tok{tests/cases/run\_cases.py} runs the
+        real program (\tok{-{}-sdt} for the analysis categories and \tok{-{}-run}
+        for the execution ones) and compares the outputs character by
+        character.
+  \item \textbf{Expected results calculated before running:} in
+        \tok{execution/} and \tok{runtime/}, cases 01--41 use the programs
+        and results calculated by hand in the Model Designer's document~08
+        \cite{md}; cases 42--53 were also calculated before being executed.
+        The text of the messages is defined by the implementation.
+\end{itemize}
+
+\subsection{Results}
+
+\textbf{\Npruebas{} of \Npruebas{} tests} and \textbf{\Ncasos{} of \Ncasos{}
+cases} pass. The suite was run on Windows~11 with Python~3.13.7 and on Linux
+with Python~3.13.18, with the same result.
+
+\begin{table}[htbp]
+\centering
+\caption{Unit tests by file.}
+\begin{tabular}{@{}lp{8.2cm}r@{}}
+\toprule
+\textbf{File} & \textbf{What it tests} & \textbf{Tests} \\
+\midrule
+\tok{test\_cases.py} & The \Ncasos{} end-to-end cases & 94 \\
+\tok{test\_cli.py} & Complete command-line interface & 46 \\
+\tok{test\_clr1\_parser.py} & CLR(1) engine & 46 \\
+\tok{test\_codegen.py} & Intermediate code generator & 107 \\
+\tok{test\_executor.py} & Executor and runtime errors & 257 \\
+\tok{test\_lexer.py} & Lexer & 29 \\
+\tok{test\_lexer\_extensions.py} & Lexer: float, char, while and literals & 32 \\
+\tok{test\_linker.py} & Linker & 12 \\
+\tok{test\_parser\_team\_table.py} & Team grammar and table & 19 \\
+\tok{test\_sdt.py} & SDT: types, scopes and symbol table & 65 \\
+\tok{test\_sdt\_functions.py} & SDT: functions, globals and the 41 cases of document 08 & 86 \\
+\tok{test\_token\_stream.py} & Lexer-to-parser bridge & 33 \\
+\midrule
+\textbf{Total} & & \textbf{\Npruebas} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{shot_pytest.png}
+\caption{\tok{python -m pytest}: \Npruebas{} tests passed.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{End-to-end cases by category.}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Folder} & \textbf{Category} & \textbf{Cases} \\
+\midrule
+\tok{valid/} & Valid syntax and semantics & 12 \\
+\tok{syntax/} & Invalid syntax & 10 \\
+\tok{semantic/} & Invalid semantics & 14 \\
+\tok{lexical/} & Lexical errors & 7 \\
+\tok{execution/} & Correct execution & 33 \\
+\tok{runtime/} & Runtime errors & 9 \\
+\midrule
+\textbf{Total} & & \textbf{\Ncasos} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{shot_cases.png}
+\caption{\tok{run\_cases.py}: last 45 cases (execution and runtime) and the
+summary, \Ncasos/\Ncasos{} cases passed.}
+\end{figure}
+
+Together, the cases use the 70 productions of the language (p1--p70; p0 is
+the augmented production). Using every production does not mean that every
+combination of productions was tested, but it guarantees that no rule of the
+grammar or of the translation scheme is left without at least one execution.
+
+\Needspace{20\baselineskip}
+\subsection{The \Ncasos{} cases and their result}
+
+The last column shows the final part of the output obtained, which matched
+the expected one in all the cases. Appendix~\ref{app:cases} contains the
+source code of the 42 execution and runtime cases.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{Case} & \textbf{What it tests} & \textbf{Result} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Case} & \textbf{What it tests} & \textbf{Result} \\
+\endhead
+\bottomrule
+\endfoot
+\tabla{casos}
+\end{longtable}}
+
+% =====================================================================
+\section{Analysis and limitations}\label{sec:limits}
+% =====================================================================
+
+The results show that the phases cooperate as the theory describes: the
+analysis phases reject every invalid program before any code is generated,
+and every valid program produces the value calculated by hand. Some
+decisions deserve a comment:
+
+\begin{itemize}
+  \item \textbf{Conservative copies.} The generator copies every left operand
+        and argument to a temporary. Some of those copies could be removed by
+        an optimizer, but they make the order of evaluation explicit and
+        correct when an assignment appears inside an expression.
+  \item \textbf{Labels instead of backpatching.} Symbolic labels resolved by
+        the linker keep the generator simple and make the linker a real phase
+        with its own checks.
+\end{itemize}
+
+The current version has the following limitations:
+\begin{itemize}
+  \item It is a subset of C: there is no \tok{printf}, arrays, pointers,
+        \tok{for}, \tok{void}, \tok{\&\&} or \tok{||}. The results are
+        observed with \tok{return} or \tok{-{}-vars}.
+  \item Only the first error is reported; there is no error recovery.
+  \item \tok{int} has no fixed width: there is no overflow as in C, and very
+        large numbers can make the execution slow.
+  \item A program nested too deeply (for example, 1500 nested blocks) is
+        rejected with \tok{Compiler limit exceeded}.
+  \item The instruction limit stops long loops, but it does not prove that
+        they are infinite.
+  \item There is no optimization phase: the copies described above are kept.
+  \item The target is a virtual machine, not the instruction set of a real
+        processor.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusions}\label{sec:conclusions}
+% =====================================================================
+
+The team built a complete compiler for a subset of C that receives a source
+file, analyzes it, translates it into three-address code, links it and
+executes it, showing the result. The objectives were met: the compiler passes
+the \Npruebas{} unit tests and the \Ncasos{} end-to-end cases, and its
+results match the values calculated before running it.
+
+\begin{itemize}
+  \item \textbf{The separation into phases paid off.} The grammar grew from
+        51 to 71 productions without changing a single line of the CLR(1)
+        driver: only its tables changed. In the same way, the new phases were
+        added after the SDT without modifying the earlier ones.
+  \item \textbf{The SDT is the bridge between analysis and synthesis.}
+        Storing the type of each expression and the declaration of each name
+        during the semantic analysis allowed the generator to translate the
+        tree without resolving names again, exactly as the theory describes
+        intermediate code generation as another syntax-directed translation.
+  \item \textbf{Quadruples were the right representation.} Their explicit
+        result names make the code easy to print, test and link, and the
+        line kept in each quadruple allows runtime errors to be reported in
+        the line of the operator.
+  \item \textbf{The theory was applied, not only described.} Temporaries,
+        labels, control-flow templates, activation records and the
+        separation between compile-time and runtime errors are all visible
+        in the outputs of the compiler.
+\end{itemize}
+
+\textbf{Future work.} Arrays (with the address formulas of the notes),
+\tok{for}, logical operators with short-circuit evaluation and backpatching,
+input and output, an optimization phase over the three-address code (removal
+of redundant copies, DAG of common subexpressions) and generation of assembly
+for a real processor.
+
+% =====================================================================
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+% =====================================================================
+
+\bibitem{aho2006}
+A.~V. Aho, M.~S. Lam, R. Sethi, and J.~D. Ullman, \emph{Compilers:
+Principles, Techniques, and Tools}, 2nd~ed. Boston, MA, USA: Pearson
+Addison-Wesley, 2006.
+
+\bibitem{hopcroft2007}
+J.~E. Hopcroft, R. Motwani, and J.~D. Ullman, \emph{Introduction to Automata
+Theory, Languages, and Computation}, 3rd~ed. Boston, MA, USA: Pearson
+Addison-Wesley, 2007.
+
+\bibitem{knuth1965}
+D.~E. Knuth, ``On the translation of languages from left to right,''
+\emph{Information and Control}, vol.~8, no.~6, pp.~607--639, 1965.
+
+\bibitem{notas}
+R.~A. D\'avila P\'erez, ``Notas para tercer parcial,'' class notes,
+Compilers, Group~5, Faculty of Engineering, National Autonomous University of
+Mexico, Mexico City, Mexico, 2026.
+
+\bibitem{finalpdf}
+Compilers, Group~5, ``Final Project: Compiler/Interpreter/Assembler,''
+project statement, Faculty of Engineering, National Autonomous University of
+Mexico, Mexico City, Mexico, 2026.
+
+\bibitem{md}
+B. Y\'a\~nez Barajas (Team~07, Model Designer), ``Documents 01--08: grammar
+and tokens, LR(1) collection, ACTION/GOTO table, SDT rules, three-address
+code, translation scheme, runtime error handling and final test cases,''
+\texttt{docs/model-designer/}, 2026.
+
+\bibitem{pytest}
+pytest-dev, ``pytest documentation.'' Accessed: Nov.~30, 2026. [Online].
+Available: \url{https://docs.pytest.org/}
+
+\bibitem{lexerrepo}
+Team~07, ``Team-07: Lexical analyzer,'' GitHub repository, 2026. [Online].
+Available: \url{https://github.com/HansZuniga/Team-07}
+
+\bibitem{parserrepo}
+Team~07, ``Team-07-Parser-SDT: Parser and syntax-directed translation,''
+GitHub repository, 2026. [Online]. Available:
+\url{https://github.com/HansZuniga/Team-07-Parser-SDT}
+
+\bibitem{repo}
+Team~07, ``Team-07-Compiler: Final Project,'' GitHub repository, 2026.
+[Online]. Available: \url{https://github.com/HansZuniga/Team-07-Compiler}
+
+\end{thebibliography}
+
+% =====================================================================
+\appendix
+\section{Grammar: 71 productions}\label{app:grammar}
+% =====================================================================
+
+{\small
+\begin{longtable}{@{}ll@{}}
+\toprule
+\textbf{No.} & \textbf{Production} \\
+\midrule
+\endhead
+\tabla{producciones}
+\bottomrule
+\end{longtable}}
+
+% =====================================================================
+\section{Execution and runtime error cases}\label{app:cases}
+% =====================================================================
+
+Source code of the 42 new cases of the folders \tok{execution/} and
+\tok{runtime/}. The number is the one in the file name.
+
+\input{tablas/detalle_casos}
+
+\end{document}

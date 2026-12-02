@@ -1,0 +1,91 @@
+\midrule\multicolumn{3}{l}{\textbf{Valid syntax and semantics} (\texttt{valid/})} \\ \midrule
+\texttt{01\_\allowbreak{}minimal} & Minimal program: main with an empty block. & \texttt{SDT Verified!} \\
+\texttt{02\_\allowbreak{}declarations} & int/float/char declarations with and without initializer. & \texttt{SDT Verified!} \\
+\texttt{03\_\allowbreak{}expressions} & Precedence, parentheses, unary operators, \% and comparisons. & \texttt{SDT Verified!} \\
+\texttt{04\_\allowbreak{}if\_\allowbreak{}else} & if, if/else and nested if without braces (dangling else). & \texttt{SDT Verified!} \\
+\texttt{05\_\allowbreak{}while} & while with and without braces, and nested. & \texttt{SDT Verified!} \\
+\texttt{06\_\allowbreak{}scopes} & Nested blocks, shadowing and visible outer variables. & \texttt{SDT Verified!} \\
+\texttt{07\_\allowbreak{}widening} & Allowed widening: char \textrightarrow{} int \textrightarrow{} float. & \texttt{SDT Verified!} \\
+\texttt{08\_\allowbreak{}document\_\allowbreak{}example} & Example from the team\textquotesingle{}s SDT rules document. & \texttt{SDT Verified!} \\
+\texttt{09\_\allowbreak{}empty\_\allowbreak{}statements} & Empty statements and empty blocks. & \texttt{SDT Verified!} \\
+\texttt{10\_\allowbreak{}full\_\allowbreak{}program} & Complete program using the whole subset. & \texttt{SDT Verified!} \\
+\texttt{11\_\allowbreak{}unmatched\_\allowbreak{}and\_\allowbreak{}unary\_\allowbreak{}plus} & else if and while with an Unmatched body (p20, p21) and unary + (p41). & \texttt{SDT Verified!} \\
+\texttt{12\_\allowbreak{}global\_\allowbreak{}after\_\allowbreak{}main} & Global declaration after main (formerly syntax/05; 71-production grammar). & \texttt{SDT Verified!} \\
+\midrule\multicolumn{3}{l}{\textbf{Invalid syntax} (\texttt{syntax/})} \\ \midrule
+\texttt{01\_\allowbreak{}missing\_\allowbreak{}semicolon\_\allowbreak{}declaration} & Missing \textquotesingle{};\textquotesingle{} at the end of a declaration (line 2). & \texttt{Parsing error in line 2} \\
+\texttt{02\_\allowbreak{}missing\_\allowbreak{}semicolon\_\allowbreak{}before\_\allowbreak{}brace} & Missing \textquotesingle{};\textquotesingle{} in the return before \textquotesingle{}\}\textquotesingle{} (line 3). & \texttt{Parsing error in line 3} \\
+\texttt{03\_\allowbreak{}missing\_\allowbreak{}parenthesis} & Missing \textquotesingle{})\textquotesingle{} in the if condition. & \texttt{Parsing error in line 3} \\
+\texttt{04\_\allowbreak{}missing\_\allowbreak{}closing\_\allowbreak{}brace} & Missing final \textquotesingle{}\}\textquotesingle{} of the program. & \texttt{Parsing error in line 3} \\
+\texttt{06\_\allowbreak{}missing\_\allowbreak{}expression} & Assignment without a value. & \texttt{Parsing error in line 3} \\
+\texttt{07\_\allowbreak{}compound\_\allowbreak{}assignment} & \textquotesingle{}+=\textquotesingle{} is not part of the subset. & \texttt{Parsing error in line 3} \\
+\texttt{09\_\allowbreak{}missing\_\allowbreak{}return\_\allowbreak{}type} & main without \textquotesingle{}int\textquotesingle{} at the beginning. & \texttt{Parsing error in line 1} \\
+\texttt{10\_\allowbreak{}else\_\allowbreak{}without\_\allowbreak{}if} & else without if. & \texttt{Parsing error in line 3} \\
+\texttt{11\_\allowbreak{}declaration\_\allowbreak{}without\_\allowbreak{}name} & Declaration without identifier. & \texttt{Parsing error in line 2} \\
+\texttt{12\_\allowbreak{}unbalanced\_\allowbreak{}parentheses} & Extra parenthesis in an expression. & \texttt{Parsing error in line 3} \\
+\midrule\multicolumn{3}{l}{\textbf{Invalid semantics} (\texttt{semantic/})} \\ \midrule
+\texttt{01\_\allowbreak{}duplicate\_\allowbreak{}declaration} & SEM001: x declared twice in the same block. & \texttt{SDT error in line 3} \\
+\texttt{02\_\allowbreak{}undeclared\_\allowbreak{}variable} & SEM002: y was never declared. & \texttt{SDT error in line 3} \\
+\texttt{03\_\allowbreak{}out\_\allowbreak{}of\_\allowbreak{}scope} & SEM002: z only exists inside its block. & \texttt{SDT error in line 5} \\
+\texttt{04\_\allowbreak{}undeclared\_\allowbreak{}in\_\allowbreak{}expression} & SEM002: undeclared variable inside an expression. & \texttt{SDT error in line 3} \\
+\texttt{05\_\allowbreak{}assignment\_\allowbreak{}type\_\allowbreak{}mismatch} & SEM003: a float does not fit in an int (narrowing). & \texttt{SDT error in line 3} \\
+\texttt{06\_\allowbreak{}char\_\allowbreak{}plus\_\allowbreak{}one} & SEM003: char + 1 is int and does not fit in char. & \texttt{SDT error in line 3} \\
+\texttt{07\_\allowbreak{}string\_\allowbreak{}initialization} & SEM005: a string cannot be assigned to an int. & \texttt{SDT error in line 2} \\
+\texttt{08\_\allowbreak{}narrowing\_\allowbreak{}initialization} & SEM004: invalid int value for a char. & \texttt{SDT error in line 2} \\
+\texttt{09\_\allowbreak{}modulo\_\allowbreak{}with\_\allowbreak{}float} & SEM005: \% does not accept float. & \texttt{SDT error in line 3} \\
+\texttt{10\_\allowbreak{}string\_\allowbreak{}in\_\allowbreak{}arithmetic} & SEM005: a string inside an addition. & \texttt{SDT error in line 3} \\
+\texttt{11\_\allowbreak{}string\_\allowbreak{}condition} & SEM005: a string as the while condition. & \texttt{SDT error in line 3} \\
+\texttt{12\_\allowbreak{}return\_\allowbreak{}float} & SEM007: main returns int, not float. & \texttt{SDT error in line 3} \\
+\texttt{13\_\allowbreak{}first\_\allowbreak{}error\_\allowbreak{}only} & Two errors; only the first one is reported (line 3). & \texttt{SDT error in line 3} \\
+\texttt{14\_\allowbreak{}undefined\_\allowbreak{}function\_\allowbreak{}call} & SEM009: call to a function that does not exist (formerly syntax/08). & \texttt{SDT error in line 3} \\
+\midrule\multicolumn{3}{l}{\textbf{Lexical errors} (\texttt{lexical/})} \\ \midrule
+\texttt{01\_\allowbreak{}invalid\_\allowbreak{}character} & \textquotesingle{}@\textquotesingle{} does not belong to the language. & \texttt{Lexical error in line 3} \\
+\texttt{02\_\allowbreak{}malformed\_\allowbreak{}number} & Malformed number: 12abc. & \texttt{Lexical error in line 2} \\
+\texttt{03\_\allowbreak{}unterminated\_\allowbreak{}string} & String without closing quote. & \texttt{Lexical error in line 3} \\
+\texttt{04\_\allowbreak{}malformed\_\allowbreak{}char} & Character literal with two characters. & \texttt{Lexical error in line 2} \\
+\texttt{05\_\allowbreak{}logical\_\allowbreak{}and} & \textquotesingle{}\&\&\textquotesingle{} is not in the subset: \textquotesingle{}\&\textquotesingle{} is a lexical error. & \texttt{Lexical error in line 3} \\
+\texttt{06\_\allowbreak{}before\_\allowbreak{}syntax\_\allowbreak{}error} & Syntax error (line 2) and lexical error (line 4): the lexer stops everything before the parser. & \texttt{Lexical error in line 4} \\
+\texttt{07\_\allowbreak{}before\_\allowbreak{}semantic\_\allowbreak{}error} & Semantic error (line 2) and lexical error (line 3): parser and SDT never run. & \texttt{Lexical error in line 3} \\
+\midrule\multicolumn{3}{l}{\textbf{Correct execution} (\texttt{execution/})} \\ \midrule
+\texttt{01\_\allowbreak{}fragment\_\allowbreak{}decl} & Fragment without return: ends with 0. & \texttt{Return value: 0} \\
+\texttt{02\_\allowbreak{}fragment\_\allowbreak{}assign} & Fragment: 10+2 = 12. & \texttt{Return value: 12} \\
+\texttt{03\_\allowbreak{}global\_\allowbreak{}main} & main reads the global x = 10. & \texttt{Return value: 10} \\
+\texttt{04\_\allowbreak{}function\_\allowbreak{}params} & Parameters: 2+3 = 5. & \texttt{Return value: 5} \\
+\texttt{05\_\allowbreak{}professor\_\allowbreak{}function} & Professor\textquotesingle{}s example, entry function with a=4: 4+1 = 5. & \texttt{Return value: 5} \\
+\texttt{06\_\allowbreak{}forward\_\allowbreak{}call} & Call to a function defined later: 3*2 = 6. & \texttt{Return value: 6} \\
+\texttt{07\_\allowbreak{}recursion} & Recursion: 5*4*3*2*1 = 120; every call keeps its own n. & \texttt{Return value: 120} \\
+\texttt{08\_\allowbreak{}global\_\allowbreak{}shadow} & Global, parameter and local all named x: f(2) = 3 and 3+2 = 5. & \texttt{Return value: 5} \\
+\texttt{09\_\allowbreak{}float\_\allowbreak{}call} & Argument 7 is widened to float: 7/2 = 3.5, so it returns 1. & \texttt{Return value: 1} \\
+\texttt{10\_\allowbreak{}global\_\allowbreak{}write} & Two calls modify the same global: 1 \textrightarrow{} 2 \textrightarrow{} 3. & \texttt{Return value: 3} \\
+\texttt{11\_\allowbreak{}nested\_\allowbreak{}calls} & Nested calls: 1+2 = 3, 3+4 = 7, 3+7 = 10. & \texttt{Return value: 10} \\
+\texttt{12\_\allowbreak{}left\_\allowbreak{}value\_\allowbreak{}snapshot} & The left operand is saved before the assignment: 1+2 = 3. & \texttt{Return value: 3} \\
+\texttt{13\_\allowbreak{}argument\_\allowbreak{}snapshot} & The first argument is saved before the assignment: 1+2 = 3. & \texttt{Return value: 3} \\
+\texttt{14\_\allowbreak{}widen\_\allowbreak{}char} & char \textquotesingle{}a\textquotesingle{} = 97, widened to int. & \texttt{Return value: 97} \\
+\texttt{15\_\allowbreak{}empty\_\allowbreak{}main} & Empty main returns 0. & \texttt{Return value: 0} \\
+\texttt{16\_\allowbreak{}while} & while: 0+1+2+3 = 6. & \texttt{Return value: 6} \\
+\texttt{17\_\allowbreak{}dangling} & The else belongs to the inner if: x = 2. & \texttt{Return value: 2} \\
+\texttt{18\_\allowbreak{}default\_\allowbreak{}global} & Global without initializer: 0. & \texttt{Return value: 0} \\
+\texttt{19\_\allowbreak{}early\_\allowbreak{}return} & Code after return is not executed: 3. & \texttt{Return value: 3} \\
+\texttt{20\_\allowbreak{}global\_\allowbreak{}const} & Constant global: 2+3*4 = 14. & \texttt{Return value: 14} \\
+\texttt{21\_\allowbreak{}negative\_\allowbreak{}div} & Truncation toward zero: -7/3 = -2, -7\%3 = -1, sum -3. & \texttt{Return value: -3} \\
+\texttt{38\_\allowbreak{}unmatched\_\allowbreak{}control} & else if and while with an if without else: x reaches 3. & \texttt{Return value: 3} \\
+\texttt{39\_\allowbreak{}all\_\allowbreak{}operators} & Comparisons 6, !0 1, 8-3-1 = 4, 2*3 = 6, 7/3 = 2, 7\%3 = 1: 20. & \texttt{Return value: 20} \\
+\texttt{42\_\allowbreak{}left\_\allowbreak{}associativity} & Left associativity: (8-3)-1 = 4, not 8-(3-1) = 6. & \texttt{Return value: 4} \\
+\texttt{43\_\allowbreak{}while\_\allowbreak{}zero\_\allowbreak{}iterations} & The body never runs: x stays 5. & \texttt{Return value: 5} \\
+\texttt{44\_\allowbreak{}nested\_\allowbreak{}while} & 3 iterations times 4 iterations = 12; j restarts at 0 on every declaration. & \texttt{Return value: 12} \\
+\texttt{45\_\allowbreak{}block\_\allowbreak{}shadowing} & The block\textquotesingle{}s x (6) does not change the outer x: 1. & \texttt{Return value: 1} \\
+\texttt{46\_\allowbreak{}without\_\allowbreak{}initializer} & Uninitialized variables are zero: 0 + 1 + 0 = 1; includes an empty statement. & \texttt{Return value: 1} \\
+\texttt{47\_\allowbreak{}division\_\allowbreak{}signs} & 7/-3 = -2, 7\%-3 = 1, -7/-3 = 2: -200 + 10 + 2 = -188. & \texttt{Return value: -188} \\
+\texttt{48\_\allowbreak{}widening\_\allowbreak{}chain} & char \textquotesingle{}A\textquotesingle{} = 65 \textrightarrow{} int 65 \textrightarrow{} float 65.0; 65.0/2 = 32.5, comparison 1. & \texttt{Return value: 1} \\
+\texttt{49\_\allowbreak{}unary\_\allowbreak{}operators} & 5 + 3 - 0 + 1 = 9. & \texttt{Return value: 9} \\
+\texttt{50\_\allowbreak{}else\_\allowbreak{}if} & The second branch is taken: 20. & \texttt{Return value: 20} \\
+\texttt{51\_\allowbreak{}branch\_\allowbreak{}not\_\allowbreak{}taken} & The division by zero is never executed: 4. & \texttt{Return value: 4} \\
+\midrule\multicolumn{3}{l}{\textbf{Runtime errors} (\texttt{runtime/})} \\ \midrule
+\texttt{30\_\allowbreak{}runtime\_\allowbreak{}callee} & The line is the one of / in the callee, not the call. & \texttt{Runtime error in line 2 / RUN001: Division by zero.} \\
+\texttt{31\_\allowbreak{}infinite} & Endless loop with a 200-instruction limit. & \texttt{Runtime error in line 2 / RUN003: Instruction limit exceeded (200).} \\
+\texttt{32\_\allowbreak{}call\_\allowbreak{}depth} & Recursion without base case, 8-frame limit. & \texttt{Runtime error in line 1 / RUN006: Call frame limit exceeded (8).} \\
+\texttt{33\_\allowbreak{}modzero} & Modulo by zero. & \texttt{Runtime error in line 2 / RUN002: Modulo by zero.} \\
+\texttt{35\_\allowbreak{}library\_\allowbreak{}no\_\allowbreak{}entry} & No main and no entry function selected. & \texttt{Runtime error in line 1 / RUN007: There is no main function; select an entry.} \\
+\texttt{40\_\allowbreak{}main\_\allowbreak{}call} & main calls itself, 8-frame limit. & \texttt{Runtime error in line 1 / RUN006: Call frame limit exceeded (8).} \\
+\texttt{41\_\allowbreak{}nonfinite} & Successive squares leave the float range. & \texttt{Runtime error in line 3 / RUN005: Float value is not finite.} \\
+\texttt{52\_\allowbreak{}negative\_\allowbreak{}zero} & -0.0 is also zero; the line is the one of the / operator. & \texttt{Runtime error in line 3 / RUN001: Division by zero.} \\
+\texttt{53\_\allowbreak{}global\_\allowbreak{}initializer} & Fails while initializing the global, before main. & \texttt{Runtime error in line 2 / RUN001: Division by zero.} \\

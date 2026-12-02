@@ -1,0 +1,63 @@
+STEP   STACK (states)               INPUT    ACTION
+------------------------------------------------------------------------------
+1      0                            int      shift 32
+2      0 32                         main     reduce 8 (Type -> int), goto 24
+3      0 24                         main     shift 74
+4      0 24 74                      (        reduce 58 (FunctionName -> main), goto 72
+5      0 24 72                      (        shift 132
+6      0 24 72 132                  )        reduce 60 (ParamsOpt -> epsilon), goto 195
+7      0 24 72 132 195              )        shift 227
+8      0 24 72 132 195 227          {        shift 36
+9      0 24 72 132 195 227 36       int      reduce 4 (Items -> epsilon), goto 80
+10     0 24 72 132 195 227 36 80    int      shift 152
+11     ... 2 132 195 227 36 80 152  ID       reduce 8 (Type -> int), goto 147
+12     ... 2 132 195 227 36 80 147  ID       shift 203
+13     ... 2 195 227 36 80 147 203  =        shift 133
+14     ... 5 227 36 80 147 203 133  INT      shift 15
+15     ... 27 36 80 147 203 133 15  +        reduce 46 (Primary -> INT), goto 18
+16     ... 27 36 80 147 203 133 18  +        reduce 44 (Unary -> Primary), goto 25
+17     ... 27 36 80 147 203 133 25  +        reduce 40 (Mul -> Unary), goto 17
+18     ... 27 36 80 147 203 133 17  +        reduce 36 (Add -> Mul), goto 6
+19     ... 227 36 80 147 203 133 6  +        shift 58
+20     ...  36 80 147 203 133 6 58  INT      shift 15
+21     ...  80 147 203 133 6 58 15  *        reduce 46 (Primary -> INT), goto 18
+22     ...  80 147 203 133 6 58 18  *        reduce 44 (Unary -> Primary), goto 25
+23     ...  80 147 203 133 6 58 25  *        reduce 40 (Mul -> Unary), goto 101
+24     ... 80 147 203 133 6 58 101  *        shift 66
+25     ... 147 203 133 6 58 101 66  INT      shift 15
+26     ...  203 133 6 58 101 66 15  ;        reduce 46 (Primary -> INT), goto 18
+27     ...  203 133 6 58 101 66 18  ;        reduce 44 (Unary -> Primary), goto 126
+28     ... 203 133 6 58 101 66 126  ;        reduce 37 (Mul -> Mul * Unary), goto 101
+29     ... 80 147 203 133 6 58 101  ;        reduce 34 (Add -> Add + Mul), goto 6
+30     ... 227 36 80 147 203 133 6  ;        reduce 33 (Relation -> Add), goto 20
+31     ... 27 36 80 147 203 133 20  ;        reduce 28 (Equality -> Relation), goto 10
+32     ... 27 36 80 147 203 133 10  ;        reduce 25 (Expr -> Equality), goto 197
+33     ... 7 36 80 147 203 133 197  ;        reduce 11 (Init -> = Expr), goto 241
+34     ... 5 227 36 80 147 203 241  ;        shift 256
+35     ... 7 36 80 147 203 241 256  return   reduce 7 (Decl -> Type ID Init ;), goto 141
+36     ... 2 132 195 227 36 80 141  return   reduce 5 (Item -> Decl), goto 143
+37     ... 2 132 195 227 36 80 143  return   reduce 3 (Items -> Items Item), goto 80
+38     0 24 72 132 195 227 36 80    return   shift 153
+39     ... 2 132 195 227 36 80 153  ID       shift 14
+40     ... 32 195 227 36 80 153 14  ;        reduce 45 (Primary -> ID), goto 18
+41     ... 32 195 227 36 80 153 18  ;        reduce 44 (Unary -> Primary), goto 25
+42     ... 32 195 227 36 80 153 25  ;        reduce 40 (Mul -> Unary), goto 17
+43     ... 32 195 227 36 80 153 17  ;        reduce 36 (Add -> Mul), goto 6
+44     ... 132 195 227 36 80 153 6  ;        reduce 33 (Relation -> Add), goto 20
+45     ... 32 195 227 36 80 153 20  ;        reduce 28 (Equality -> Relation), goto 10
+46     ... 32 195 227 36 80 153 10  ;        reduce 25 (Expr -> Equality), goto 205
+47     ... 2 195 227 36 80 153 205  ;        shift 243
+48     ... 5 227 36 80 153 205 243  }        reduce 23 (Simple -> return Expr ;), goto 145
+49     ... 2 132 195 227 36 80 145  }        reduce 15 (Matched -> Simple), goto 144
+50     ... 2 132 195 227 36 80 144  }        reduce 13 (Stmt -> Matched), goto 146
+51     ... 2 132 195 227 36 80 146  }        reduce 6 (Item -> Stmt), goto 143
+52     ... 2 132 195 227 36 80 143  }        reduce 3 (Items -> Items Item), goto 80
+53     0 24 72 132 195 227 36 80    }        shift 156
+54     ... 2 132 195 227 36 80 156  $        reduce 2 (Block -> { Items }), goto 249
+55     0 24 72 132 195 227 249      $        reduce 56 (Function -> Type FunctionName ( ParamsOpt ) Block), goto 13
+56     0 13                         $        reduce 55 (Unit -> Function), goto 26
+57     0 26                         $        reduce 52 (Units -> Unit), goto 27
+58     0 27                         $        reduce 1 (Program -> Units), goto 19
+59     0 19                         $        accept
+
+Parsing Success!

@@ -1,0 +1,25 @@
+STEP   STACK (states)               INPUT    ACTION
+------------------------------------------------------------------------------
+1      0                            int      shift 32
+2      0 32                         main     reduce 8 (Type -> int), goto 24
+3      0 24                         main     shift 74
+4      0 24 74                      (        reduce 58 (FunctionName -> main), goto 72
+5      0 24 72                      (        shift 132
+6      0 24 72 132                  )        reduce 60 (ParamsOpt -> epsilon), goto 195
+7      0 24 72 132 195              )        shift 227
+8      0 24 72 132 195 227          {        shift 36
+9      0 24 72 132 195 227 36       int      reduce 4 (Items -> epsilon), goto 80
+10     0 24 72 132 195 227 36 80    int      shift 152
+11     ... 2 132 195 227 36 80 152  ID       reduce 8 (Type -> int), goto 147
+12     ... 2 132 195 227 36 80 147  ID       shift 203
+13     ... 2 195 227 36 80 147 203  =        shift 133
+14     ... 5 227 36 80 147 203 133  INT      shift 15
+15     ... 27 36 80 147 203 133 15  +        reduce 46 (Primary -> INT), goto 18
+16     ... 27 36 80 147 203 133 18  +        reduce 44 (Unary -> Primary), goto 25
+...
+56     0 13                         $        reduce 55 (Unit -> Function), goto 26
+57     0 26                         $        reduce 52 (Units -> Unit), goto 27
+58     0 27                         $        reduce 1 (Program -> Units), goto 19
+59     0 19                         $        accept
+
+Parsing Success!

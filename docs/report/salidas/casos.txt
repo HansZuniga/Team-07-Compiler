@@ -1,0 +1,87 @@
+OK   valid/01_minimal.c                            Parsing Success! / SDT Verified!
+OK   valid/02_declarations.c                       Parsing Success! / SDT Verified!
+OK   valid/03_expressions.c                        Parsing Success! / SDT Verified!
+OK   valid/04_if_else.c                            Parsing Success! / SDT Verified!
+OK   valid/05_while.c                              Parsing Success! / SDT Verified!
+OK   valid/06_scopes.c                             Parsing Success! / SDT Verified!
+OK   valid/07_widening.c                           Parsing Success! / SDT Verified!
+OK   valid/08_document_example.c                   Parsing Success! / SDT Verified!
+OK   valid/09_empty_statements.c                   Parsing Success! / SDT Verified!
+OK   valid/10_full_program.c                       Parsing Success! / SDT Verified!
+OK   valid/11_unmatched_and_unary_plus.c           Parsing Success! / SDT Verified!
+OK   valid/12_global_after_main.c                  Parsing Success! / SDT Verified!
+OK   syntax/01_missing_semicolon_declaration.c     Parsing error in line 2
+OK   syntax/02_missing_semicolon_before_brace.c    Parsing error in line 3
+OK   syntax/03_missing_parenthesis.c               Parsing error in line 3
+OK   syntax/04_missing_closing_brace.c             Parsing error in line 3
+OK   syntax/06_missing_expression.c                Parsing error in line 3
+OK   syntax/07_compound_assignment.c               Parsing error in line 3
+OK   syntax/09_missing_return_type.c               Parsing error in line 1
+OK   syntax/10_else_without_if.c                   Parsing error in line 3
+OK   syntax/11_declaration_without_name.c          Parsing error in line 2
+OK   syntax/12_unbalanced_parentheses.c            Parsing error in line 3
+OK   semantic/01_duplicate_declaration.c           Parsing Success! / SDT error in line 3
+OK   semantic/02_undeclared_variable.c             Parsing Success! / SDT error in line 3
+OK   semantic/03_out_of_scope.c                    Parsing Success! / SDT error in line 5
+OK   semantic/04_undeclared_in_expression.c        Parsing Success! / SDT error in line 3
+OK   semantic/05_assignment_type_mismatch.c        Parsing Success! / SDT error in line 3
+OK   semantic/06_char_plus_one.c                   Parsing Success! / SDT error in line 3
+OK   semantic/07_string_initialization.c           Parsing Success! / SDT error in line 2
+OK   semantic/08_narrowing_initialization.c        Parsing Success! / SDT error in line 2
+OK   semantic/09_modulo_with_float.c               Parsing Success! / SDT error in line 3
+OK   semantic/10_string_in_arithmetic.c            Parsing Success! / SDT error in line 3
+OK   semantic/11_string_condition.c                Parsing Success! / SDT error in line 3
+OK   semantic/12_return_float.c                    Parsing Success! / SDT error in line 3
+OK   semantic/13_first_error_only.c                Parsing Success! / SDT error in line 3
+OK   semantic/14_undefined_function_call.c         Parsing Success! / SDT error in line 3
+OK   lexical/01_invalid_character.c                Lexical error in line 3
+OK   lexical/02_malformed_number.c                 Lexical error in line 2
+OK   lexical/03_unterminated_string.c              Lexical error in line 3
+OK   lexical/04_malformed_char.c                   Lexical error in line 2
+OK   lexical/05_logical_and.c                      Lexical error in line 3
+OK   lexical/06_before_syntax_error.c              Lexical error in line 4
+OK   lexical/07_before_semantic_error.c            Lexical error in line 3
+OK   execution/01_fragment_decl.c                  Parsing Success! / SDT Verified! / Return value: 0
+OK   execution/02_fragment_assign.c                Parsing Success! / SDT Verified! / Return value: 12
+OK   execution/03_global_main.c                    Parsing Success! / SDT Verified! / Return value: 10
+OK   execution/04_function_params.c                Parsing Success! / SDT Verified! / Return value: 5
+OK   execution/05_professor_function.c             Parsing Success! / SDT Verified! / Return value: 5
+OK   execution/06_forward_call.c                   Parsing Success! / SDT Verified! / Return value: 6
+OK   execution/07_recursion.c                      Parsing Success! / SDT Verified! / Return value: 120
+OK   execution/08_global_shadow.c                  Parsing Success! / SDT Verified! / Return value: 5
+OK   execution/09_float_call.c                     Parsing Success! / SDT Verified! / Return value: 1
+OK   execution/10_global_write.c                   Parsing Success! / SDT Verified! / Return value: 3
+OK   execution/11_nested_calls.c                   Parsing Success! / SDT Verified! / Return value: 10
+OK   execution/12_left_value_snapshot.c            Parsing Success! / SDT Verified! / Return value: 3
+OK   execution/13_argument_snapshot.c              Parsing Success! / SDT Verified! / Return value: 3
+OK   execution/14_widen_char.c                     Parsing Success! / SDT Verified! / Return value: 97
+OK   execution/15_empty_main.c                     Parsing Success! / SDT Verified! / Return value: 0
+OK   execution/16_while.c                          Parsing Success! / SDT Verified! / Return value: 6
+OK   execution/17_dangling.c                       Parsing Success! / SDT Verified! / Return value: 2
+OK   execution/18_default_global.c                 Parsing Success! / SDT Verified! / Return value: 0
+OK   execution/19_early_return.c                   Parsing Success! / SDT Verified! / Return value: 3
+OK   execution/20_global_const.c                   Parsing Success! / SDT Verified! / Return value: 14
+OK   execution/21_negative_div.c                   Parsing Success! / SDT Verified! / Return value: -3
+OK   execution/38_unmatched_control.c              Parsing Success! / SDT Verified! / Return value: 3
+OK   execution/39_all_operators.c                  Parsing Success! / SDT Verified! / Return value: 20
+OK   execution/42_left_associativity.c             Parsing Success! / SDT Verified! / Return value: 4
+OK   execution/43_while_zero_iterations.c          Parsing Success! / SDT Verified! / Return value: 5
+OK   execution/44_nested_while.c                   Parsing Success! / SDT Verified! / Return value: 12
+OK   execution/45_block_shadowing.c                Parsing Success! / SDT Verified! / Return value: 1
+OK   execution/46_without_initializer.c            Parsing Success! / SDT Verified! / Return value: 1
+OK   execution/47_division_signs.c                 Parsing Success! / SDT Verified! / Return value: -188
+OK   execution/48_widening_chain.c                 Parsing Success! / SDT Verified! / Return value: 1
+OK   execution/49_unary_operators.c                Parsing Success! / SDT Verified! / Return value: 9
+OK   execution/50_else_if.c                        Parsing Success! / SDT Verified! / Return value: 20
+OK   execution/51_branch_not_taken.c               Parsing Success! / SDT Verified! / Return value: 4
+OK   runtime/30_runtime_callee.c                   Parsing Success! / SDT Verified! / Runtime error in line 2 / RUN001: Division by zero.
+OK   runtime/31_infinite.c                         Parsing Success! / SDT Verified! / Runtime error in line 2 / RUN003: Instruction limit exceeded (200).
+OK   runtime/32_call_depth.c                       Parsing Success! / SDT Verified! / Runtime error in line 1 / RUN006: Call frame limit exceeded (8).
+OK   runtime/33_modzero.c                          Parsing Success! / SDT Verified! / Runtime error in line 2 / RUN002: Modulo by zero.
+OK   runtime/35_library_no_entry.c                 Parsing Success! / SDT Verified! / Runtime error in line 1 / RUN007: There is no main function; select an entry.
+OK   runtime/40_main_call.c                        Parsing Success! / SDT Verified! / Runtime error in line 1 / RUN006: Call frame limit exceeded (8).
+OK   runtime/41_nonfinite.c                        Parsing Success! / SDT Verified! / Runtime error in line 3 / RUN005: Float value is not finite.
+OK   runtime/52_negative_zero.c                    Parsing Success! / SDT Verified! / Runtime error in line 3 / RUN001: Division by zero.
+OK   runtime/53_global_initializer.c               Parsing Success! / SDT Verified! / Runtime error in line 2 / RUN001: Division by zero.
+
+85/85 cases passed
