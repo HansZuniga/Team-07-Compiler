@@ -1,0 +1,11 @@
+Parsing Success!
+SDT Verified!
+
+NAME         TYPE    SCOPE  VALUE
+----------------------------------------
+count        int     0      4
+i            int     2      5
+total        int     2      10
+result       float   2      2.5
+
+Return value: 10

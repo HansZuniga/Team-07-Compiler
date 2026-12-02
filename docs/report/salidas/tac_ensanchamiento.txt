@@ -1,0 +1,12 @@
+Parsing Success!
+SDT Verified!
+
+FUNCTION main ()
+   1  c_2 = 97                     line 2
+   2  t1 = c_2                     line 3
+   3  t2 = itof t1                 line 3
+   4  t3 = t2 + 2.5                line 3
+   5  y_2 = t3                     line 3
+   6  return c_2                   line 4
+
+Return value: 97

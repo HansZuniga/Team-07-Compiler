@@ -1,0 +1,71 @@
+p0 & \texttt{Start} $\rightarrow$ \texttt{Program} \\
+p1 & \texttt{Program} $\rightarrow$ \texttt{Units} \\
+p2 & \texttt{Block} $\rightarrow$ \texttt{\{} \texttt{Items} \texttt{\}} \\
+p3 & \texttt{Items} $\rightarrow$ \texttt{Items} \texttt{Item} \\
+p4 & \texttt{Items} $\rightarrow$ $\varepsilon$ \\
+p5 & \texttt{Item} $\rightarrow$ \texttt{Decl} \\
+p6 & \texttt{Item} $\rightarrow$ \texttt{Stmt} \\
+p7 & \texttt{Decl} $\rightarrow$ \texttt{Type} \texttt{ID} \texttt{Init} \texttt{;} \\
+p8 & \texttt{Type} $\rightarrow$ \texttt{int} \\
+p9 & \texttt{Type} $\rightarrow$ \texttt{float} \\
+p10 & \texttt{Type} $\rightarrow$ \texttt{char} \\
+p11 & \texttt{Init} $\rightarrow$ \texttt{=} \texttt{Expr} \\
+p12 & \texttt{Init} $\rightarrow$ $\varepsilon$ \\
+p13 & \texttt{Stmt} $\rightarrow$ \texttt{Matched} \\
+p14 & \texttt{Stmt} $\rightarrow$ \texttt{Unmatched} \\
+p15 & \texttt{Matched} $\rightarrow$ \texttt{Simple} \\
+p16 & \texttt{Matched} $\rightarrow$ \texttt{Block} \\
+p17 & \texttt{Matched} $\rightarrow$ \texttt{if} \texttt{(} \texttt{Expr} \texttt{)} \texttt{Matched} \texttt{else} \texttt{Matched} \\
+p18 & \texttt{Matched} $\rightarrow$ \texttt{while} \texttt{(} \texttt{Expr} \texttt{)} \texttt{Matched} \\
+p19 & \texttt{Unmatched} $\rightarrow$ \texttt{if} \texttt{(} \texttt{Expr} \texttt{)} \texttt{Stmt} \\
+p20 & \texttt{Unmatched} $\rightarrow$ \texttt{if} \texttt{(} \texttt{Expr} \texttt{)} \texttt{Matched} \texttt{else} \texttt{Unmatched} \\
+p21 & \texttt{Unmatched} $\rightarrow$ \texttt{while} \texttt{(} \texttt{Expr} \texttt{)} \texttt{Unmatched} \\
+p22 & \texttt{Simple} $\rightarrow$ \texttt{Expr} \texttt{;} \\
+p23 & \texttt{Simple} $\rightarrow$ \texttt{return} \texttt{Expr} \texttt{;} \\
+p24 & \texttt{Simple} $\rightarrow$ \texttt{;} \\
+p25 & \texttt{Expr} $\rightarrow$ \texttt{Equality} \\
+p26 & \texttt{Equality} $\rightarrow$ \texttt{Equality} \texttt{==} \texttt{Relation} \\
+p27 & \texttt{Equality} $\rightarrow$ \texttt{Equality} \texttt{!=} \texttt{Relation} \\
+p28 & \texttt{Equality} $\rightarrow$ \texttt{Relation} \\
+p29 & \texttt{Relation} $\rightarrow$ \texttt{Relation} \texttt{\textless{}} \texttt{Add} \\
+p30 & \texttt{Relation} $\rightarrow$ \texttt{Relation} \texttt{\textless{}=} \texttt{Add} \\
+p31 & \texttt{Relation} $\rightarrow$ \texttt{Relation} \texttt{\textgreater{}} \texttt{Add} \\
+p32 & \texttt{Relation} $\rightarrow$ \texttt{Relation} \texttt{\textgreater{}=} \texttt{Add} \\
+p33 & \texttt{Relation} $\rightarrow$ \texttt{Add} \\
+p34 & \texttt{Add} $\rightarrow$ \texttt{Add} \texttt{+} \texttt{Mul} \\
+p35 & \texttt{Add} $\rightarrow$ \texttt{Add} \texttt{-} \texttt{Mul} \\
+p36 & \texttt{Add} $\rightarrow$ \texttt{Mul} \\
+p37 & \texttt{Mul} $\rightarrow$ \texttt{Mul} \texttt{*} \texttt{Unary} \\
+p38 & \texttt{Mul} $\rightarrow$ \texttt{Mul} \texttt{/} \texttt{Unary} \\
+p39 & \texttt{Mul} $\rightarrow$ \texttt{Mul} \texttt{\%} \texttt{Unary} \\
+p40 & \texttt{Mul} $\rightarrow$ \texttt{Unary} \\
+p41 & \texttt{Unary} $\rightarrow$ \texttt{+} \texttt{Unary} \\
+p42 & \texttt{Unary} $\rightarrow$ \texttt{-} \texttt{Unary} \\
+p43 & \texttt{Unary} $\rightarrow$ \texttt{!} \texttt{Unary} \\
+p44 & \texttt{Unary} $\rightarrow$ \texttt{Primary} \\
+p45 & \texttt{Primary} $\rightarrow$ \texttt{ID} \\
+p46 & \texttt{Primary} $\rightarrow$ \texttt{INT} \\
+p47 & \texttt{Primary} $\rightarrow$ \texttt{FLOAT} \\
+p48 & \texttt{Primary} $\rightarrow$ \texttt{CHAR} \\
+p49 & \texttt{Primary} $\rightarrow$ \texttt{STRING} \\
+p50 & \texttt{Primary} $\rightarrow$ \texttt{(} \texttt{Expr} \texttt{)} \\
+p51 & \texttt{Units} $\rightarrow$ \texttt{Units} \texttt{Unit} \\
+p52 & \texttt{Units} $\rightarrow$ \texttt{Unit} \\
+p53 & \texttt{Unit} $\rightarrow$ \texttt{Decl} \\
+p54 & \texttt{Unit} $\rightarrow$ \texttt{Stmt} \\
+p55 & \texttt{Unit} $\rightarrow$ \texttt{Function} \\
+p56 & \texttt{Function} $\rightarrow$ \texttt{Type} \texttt{FunctionName} \texttt{(} \texttt{ParamsOpt} \texttt{)} \texttt{Block} \\
+p57 & \texttt{FunctionName} $\rightarrow$ \texttt{ID} \\
+p58 & \texttt{FunctionName} $\rightarrow$ \texttt{main} \\
+p59 & \texttt{ParamsOpt} $\rightarrow$ \texttt{Params} \\
+p60 & \texttt{ParamsOpt} $\rightarrow$ $\varepsilon$ \\
+p61 & \texttt{Params} $\rightarrow$ \texttt{Params} \texttt{,} \texttt{Param} \\
+p62 & \texttt{Params} $\rightarrow$ \texttt{Param} \\
+p63 & \texttt{Param} $\rightarrow$ \texttt{Type} \texttt{ID} \\
+p64 & \texttt{Primary} $\rightarrow$ \texttt{ID} \texttt{(} \texttt{ArgsOpt} \texttt{)} \\
+p65 & \texttt{Primary} $\rightarrow$ \texttt{main} \texttt{(} \texttt{ArgsOpt} \texttt{)} \\
+p66 & \texttt{ArgsOpt} $\rightarrow$ \texttt{Args} \\
+p67 & \texttt{ArgsOpt} $\rightarrow$ $\varepsilon$ \\
+p68 & \texttt{Args} $\rightarrow$ \texttt{Args} \texttt{,} \texttt{Expr} \\
+p69 & \texttt{Args} $\rightarrow$ \texttt{Expr} \\
+p70 & \texttt{Expr} $\rightarrow$ \texttt{ID} \texttt{=} \texttt{Expr} \\

@@ -1,0 +1,22 @@
+TYPE         LEXEME                    LINE   COLUMN
+----------------------------------------------------
+KEYWORD      'int'                     1      1     
+IDENTIFIER   'main'                    1      5     
+PUNCTUATION  '('                       1      9     
+PUNCTUATION  ')'                       1      10    
+PUNCTUATION  '{'                       1      12    
+KEYWORD      'int'                     2      4     
+IDENTIFIER   'x'                       2      8     
+OPERATOR     '='                       2      10    
+CONSTANT     '2'                       2      12    
+OPERATOR     '+'                       2      14    
+CONSTANT     '3'                       2      16    
+OPERATOR     '*'                       2      18    
+CONSTANT     '4'                       2      20    
+PUNCTUATION  ';'                       2      21    
+KEYWORD      'return'                  3      4     
+IDENTIFIER   'x'                       3      11    
+PUNCTUATION  ';'                       3      12    
+PUNCTUATION  '}'                       4      1     
+
+Total of tokens: 18

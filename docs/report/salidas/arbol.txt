@@ -1,0 +1,60 @@
+Program
+  Units
+    Unit
+      Function
+        Type
+          int 'int' (line 1)
+        FunctionName
+          main 'main' (line 1)
+        ( '(' (line 1)
+        ParamsOpt -> epsilon
+        ) ')' (line 1)
+        Block
+          { '{' (line 1)
+          Items
+            Items
+              Items -> epsilon
+              Item
+                Decl
+                  Type
+                    int 'int' (line 2)
+                  ID 'x' (line 2)
+                  Init
+                    = '=' (line 2)
+                    Expr
+                      Equality
+                        Relation
+                          Add
+                            Add
+                              Mul
+                                Unary
+                                  Primary
+                                    INT '2' (line 2)
+                            + '+' (line 2)
+                            Mul
+                              Mul
+                                Unary
+                                  Primary
+                                    INT '3' (line 2)
+                              * '*' (line 2)
+                              Unary
+                                Primary
+                                  INT '4' (line 2)
+                  ; ';' (line 2)
+            Item
+              Stmt
+                Matched
+                  Simple
+                    return 'return' (line 3)
+                    Expr
+                      Equality
+                        Relation
+                          Add
+                            Mul
+                              Unary
+                                Primary
+                                  ID 'x' (line 3)
+                    ; ';' (line 3)
+          } '}' (line 4)
+
+Parsing Success!

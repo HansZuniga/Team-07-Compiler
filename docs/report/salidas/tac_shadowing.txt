@@ -1,0 +1,22 @@
+Parsing Success!
+SDT Verified!
+
+GLOBAL_INIT
+   1  x_1 = 0                      line 1
+   2  x_1 = 10                     line 1
+
+FUNCTION f (x_2)
+   1  t1 = x_2                     line 2
+   2  t2 = t1 + 1                  line 2
+   3  return t2                    line 2
+
+FUNCTION main ()
+   1  x_3 = 2                      line 3
+   2  t3 = x_3                     line 3
+   3  arg 0, t3                    line 3
+   4  t4 = call f, 1               line 3
+   5  t5 = t4                      line 3
+   6  t6 = t5 + x_3                line 3
+   7  return t6                    line 3
+
+Return value: 5

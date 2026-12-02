@@ -1,0 +1,20 @@
+Parsing Success!
+SDT Verified!
+
+FUNCTION main ()
+   1  x_2 = 2                      line 2
+   2  t1 = x_2                     line 3
+   3  t2 = t1 > 1                  line 3
+   4  ifFalse t2 goto L1           line 3
+   5  t3 = x_2                     line 3
+   6  t4 = t3 + 3                  line 3
+   7  x_2 = t4                     line 3
+   8  goto L2                      line 3
+   9  L1:                          line 3
+  10  t5 = x_2                     line 4
+  11  t6 = t5 - 1                  line 4
+  12  x_2 = t6                     line 4
+  13  L2:                          line 3
+  14  return x_2                   line 5
+
+Return value: 5

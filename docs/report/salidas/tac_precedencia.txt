@@ -1,0 +1,12 @@
+Parsing Success!
+SDT Verified!
+
+FUNCTION main ()
+   1  t1 = 2                       line 2
+   2  t2 = 3                       line 2
+   3  t3 = t2 * 4                  line 2
+   4  t4 = t1 + t3                 line 2
+   5  x_2 = t4                     line 2
+   6  return x_2                   line 3
+
+Return value: 14
